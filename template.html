@@ -53,6 +53,74 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cine-s{margin:.7rem 0 0;font-size:1.05rem;color:var(--text)}
 #cine-stop{position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 34px);pointer-events:auto}
 .game-btn{margin-top:1.2rem;width:100%;justify-content:center}
+.mg-btn{width:100%;justify-content:center;margin:0 0 1.1rem;padding:.9rem 1rem;background:linear-gradient(90deg,rgba(92,200,255,.18),rgba(95,242,176,.14));border-color:var(--ice);font-size:.92rem}
+.mg-btn b{color:var(--ice-strong);margin-right:.35rem}
+.mg{position:fixed;inset:0;z-index:12;display:grid;place-items:center;background:rgba(3,7,14,.72);padding:16px}
+.mg-card{position:relative;width:min(40rem,100%);max-height:calc(100svh - 32px);overflow:auto;background:var(--panel-solid);border:1px solid var(--line-strong);box-shadow:0 30px 90px rgba(0,0,0,.6);padding:1.2rem 1.3rem 1.3rem}
+.mg-top{display:flex;align-items:center;gap:1rem;margin-bottom:.7rem}
+.mg-k{font:600 .72rem/1 var(--mono);letter-spacing:.1em;color:var(--ice)}
+.mg-clock{margin-left:auto;font:700 1.05rem/1 var(--mono);color:var(--fg);font-variant-numeric:tabular-nums}
+.mg-x{padding:.4rem .6rem}
+.mg-title{margin:0 0 .35rem;font-size:clamp(1.5rem,3vw,2rem)}
+.mg-how{margin:0 0 1rem;color:var(--text);font-size:1rem}
+.mg-status{margin:.8rem 0 0;min-height:1.3em;color:var(--muted);font-size:.92rem}
+.mg-stage{position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.mg-stage button{font:inherit;cursor:pointer}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* 1 cables */
+.g1{position:relative;display:flex;justify-content:space-between;padding:.4rem 0}
+.g1 svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.g1-col{display:grid;gap:.7rem;z-index:1}
+.port{width:64px;height:46px;border:2px solid var(--c);background:#07101c;position:relative}
+.port::after{content:"";position:absolute;inset:12px 18px;background:var(--c);opacity:.85}
+.port.sel{box-shadow:0 0 0 3px var(--fg)}
+.port.ok{background:color-mix(in srgb,var(--c) 30%,#07101c)}
+/* 2 sucursales y 3 notebooks */
+.grid{display:grid;gap:.5rem}
+.g2{grid-template-columns:repeat(7,1fr)}
+.node{aspect-ratio:1;border:1px solid var(--line-strong);background:#0b2a22;display:grid;place-items:center;font:700 .8rem var(--mono);color:#5ff2b0}
+.node.down{background:#3a1010;color:#ff8a78;border-color:#ff6a55;animation:pulse .7s infinite alternate}
+@keyframes pulse{to{box-shadow:0 0 14px rgba(255,106,85,.7)}}
+.meter{height:8px;background:var(--line);margin-top:.9rem}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .2s}
+.g3{grid-template-columns:repeat(5,1fr)}
+.lap{aspect-ratio:1.4;border:1px solid var(--line);background:#0d1726;color:var(--muted);font:600 .72rem var(--mono)}
+.lap.pend{background:#3a2a0a;border-color:#ffb547;color:#ffb547}
+.lap.done{background:#0b2a22;border-color:var(--ok);color:var(--ok)}
+/* 4 paquete */
+.g4{display:flex;justify-content:space-between;align-items:center;gap:.4rem;padding:2.2rem 0 1rem;position:relative}
+.hop{flex:1;min-width:0;padding:.8rem .3rem;border:1px solid var(--line-strong);background:#0d1726;color:var(--fg);font:600 .78rem/1.25 var(--font);text-align:center}
+.hop.hit{background:#0b2a22;border-color:var(--ok)}
+.pkt{position:absolute;top:.6rem;width:16px;height:16px;border-radius:50%;background:var(--ice);box-shadow:0 0 14px var(--ice);transition:left linear,opacity .25s}
+.lives{font:700 .9rem var(--mono);color:#ff8a78}
+/* 5 rack */
+.g5{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.slots{display:grid;gap:.4rem;align-content:end;border:2px solid #2b3a52;padding:.5rem;background:#070d16;min-height:14rem}
+.slot{height:3rem;border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--muted);font:600 .72rem var(--mono)}
+.slot.full{border-style:solid;border-color:var(--ok);color:var(--fg);background:#0b2a22}
+.devs{display:grid;gap:.5rem;align-content:start}
+.dev{padding:.7rem .8rem;border:1px solid var(--line-strong);background:#0d1726;color:var(--fg);text-align:left}
+.dev small{display:block;color:var(--muted);font-size:.76rem;margin-top:.2rem}
+.dev.used{opacity:.3;pointer-events:none}
+/* 6 memotest */
+.g6{grid-template-columns:repeat(4,1fr)}
+.card{aspect-ratio:1.3;border:1px solid var(--line-strong);background:linear-gradient(135deg,#123352,#0a1424);color:transparent;font:700 .82rem var(--font)}
+.card.open{background:#0d1726;color:var(--fg)}
+.card.match{background:#0b2a22;border-color:var(--ok);color:var(--ok)}
+/* 7 quiz */
+.q-sit{margin:0 0 .9rem;padding:.9rem 1rem;border-left:3px solid var(--ice);background:var(--raise);color:var(--fg);font-size:1.02rem}
+.q-opts{display:grid;gap:.5rem}
+.q-opts button{padding:.85rem 1rem;border:1px solid var(--line-strong);background:#0d1726;color:var(--fg);text-align:left}
+.q-opts button.right{border-color:var(--ok);background:#0b2a22}
+.q-opts button.wrong{border-color:#ff6a55;background:#3a1010}
+/* resultado */
+.mg-res{text-align:center;padding:.6rem 0 .2rem}
+.mg-res .big{font-weight:800;font-stretch:112%;font-size:clamp(2rem,6vw,3rem);line-height:1;color:var(--fg);margin:.2rem 0 .6rem}
+.mg-res .fact{margin:1rem auto 1.2rem;max-width:34rem;padding:.9rem 1rem;border:1px solid var(--line-strong);background:var(--raise);color:var(--fg)}
+.mg-res .fact b{display:block;font:600 .7rem/1 var(--mono);letter-spacing:.1em;color:var(--ice);margin-bottom:.5rem}
+.mg-res .row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+@media (max-width:899px){.port{width:52px;height:40px}.g4{flex-wrap:wrap}.hop{flex:1 1 30%}.g5{grid-template-columns:1fr}.slots{min-height:auto}}
 .game{position:fixed;z-index:8;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%);width:min(34rem,calc(100vw - 32px));background:var(--panel-solid);border:1px solid #ff6a55;box-shadow:0 0 0 1px rgba(255,106,85,.25),0 24px 60px rgba(0,0,0,.5);padding:1rem 1.1rem 1.1rem}
 .game.ok{border-color:var(--ok);box-shadow:0 0 0 1px rgba(95,242,176,.25),0 24px 60px rgba(0,0,0,.5)}
 .g-kicker{display:flex;justify-content:space-between;margin:0 0 .6rem;font:700 .74rem/1 var(--mono);letter-spacing:.08em;color:#ff8a78}
@@ -303,6 +371,15 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 <div class="markers" id="markers"></div>
 <div class="crosshair" aria-hidden="true"></div>
 <div class="modal-bg" id="modal-bg"></div>
+<div class="mg" id="mg" hidden role="dialog" aria-modal="true" aria-labelledby="mg-title">
+  <div class="mg-card">
+    <div class="mg-top"><span class="mg-k" id="mg-k"></span><span class="mg-clock" id="mg-clock"></span><button class="btn mg-x" type="button" id="mg-x" aria-label="Cerrar">✕</button></div>
+    <h2 class="mg-title" id="mg-title"></h2>
+    <p class="mg-how" id="mg-how"></p>
+    <div class="mg-stage" id="mg-stage"></div>
+    <p class="mg-status" id="mg-status" aria-live="polite"></p>
+  </div>
+</div>
 <div class="cine" id="cine" hidden>
   <div class="cine-bar"><i id="cine-prog"></i></div>
   <div class="cine-text"><p class="cine-k" id="cine-k"></p><p class="cine-h" id="cine-h"></p><p class="cine-s" id="cine-s"></p></div>
@@ -420,7 +497,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     else if (s.kind === "skills") sub = `<p class="sub">${t("Las herramientas con las que trabajo, primero infraestructura y operación.")}</p>`;
     else if (s.kind === "projects") sub = `<p class="sub">${t("isitmyisp y {n} proyectos más.").replace("{n}", DATA.projects.length - 1)}</p>`;
     else sub = `<p class="sub">${t("Títulos, cursos y contacto.")}</p>`;
-    return `${kicker}<h2>${esc(s.h)}</h2>${sub}<div class="story-actions"><button class="btn primary" type="button" data-read>${t("Leer más")}</button>${i === N - 1 ? `<a class="btn" href="${CV}" target="_blank" rel="noopener">CV PDF</a>` : ""}</div>`;
+    return `${kicker}<h2>${esc(s.h)}</h2>${sub}${mgButton(s.id)}<div class="story-actions"><button class="btn primary" type="button" data-read>${t("Leer más")}</button>${i === N - 1 ? `<a class="btn" href="${CV}" target="_blank" rel="noopener">CV PDF</a>` : ""}</div>`;
   }
   function render(i) {
     const s = STOPS[i];
@@ -433,19 +510,18 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     }
     if (s.kind === "exp") {
       const [main, before] = s.exp.map((k) => DATA.exp[k]);
-      let html = `${kicker}<h2>${esc(s.h)}</h2>${expBlock(main)}`;
-      if (s.id === "noc") html += `<button class="btn primary game-btn" type="button" data-game>${t("Jugar: resolvé un incidente")}</button>`;
+      let html = `${kicker}<h2>${esc(s.h)}</h2>${mgButton(s.id)}${expBlock(main)}`;
       if (before) html += `<div class="sub"><h3>${t("ASCENSO INTERNO · ANTES, EN EL MISMO ORGANISMO")}</h3><p class="note" style="margin:0 0 .8rem">${t("Ascendí desde Fullstack Developer Jr. a Encargado de Infraestructura TI.")}</p>${expBlock(before, { show: 2 })}</div>`;
       return html;
     }
     if (s.kind === "skills") {
       const total = DATA.skills.reduce((n, c) => n + c.items.length, 0);
-      return `${kicker}<h2>${esc(s.h)}</h2><p class="when">${t("Ordenadas como en un rack: primero infraestructura y operación")}</p>
+      return `${kicker}<h2>${esc(s.h)}</h2>${mgButton(s.id)}<p class="when">${t("Ordenadas como en un rack: primero infraestructura y operación")}</p>
         <div class="tabs" role="tablist" aria-label="Grupos de herramientas">${DATA.skills.map((c, k) => `<button type="button" role="tab" data-cat="${k}" aria-selected="${k === skillCat}">${esc(c.title)}<span class="n">${c.items.length}</span></button>`).join("")}</div>
         <div id="cat-list" role="tabpanel">${chips(DATA.skills[skillCat].items, "big")}</div>`;
     }
     if (s.kind === "projects") {
-      return `${kicker}<h2>${esc(s.h)}</h2><p class="when">${t("{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack").replace("{n}", DATA.projects.length)}</p>
+      return `${kicker}<h2>${esc(s.h)}</h2>${mgButton(s.id)}<p class="when">${t("{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack").replace("{n}", DATA.projects.length)}</p>
         <ol class="projects">${DATA.projects.map((p, k) => `<li tabindex="0" data-proj="${k}" class="${k === projectSel ? "on" : ""}"${k >= 3 ? " hidden data-xproj" : ""}><strong>${esc(p.name)}</strong><p>${esc(p.description)}</p>${chips(p.tech)}
           <span class="links">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">demo</a>` : ""}${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">github</a>` : ""}${p.download ? `<a href="${esc(p.download)}" target="_blank" rel="noopener">docker hub</a>` : ""}</span></li>`).join("")}</ol><button class="more" type="button" data-more-proj>${t("Ver los otros {n} proyectos").replace("{n}", DATA.projects.length - 3)}</button><p class="note">${t("Más repositorios en")} <a href="https://github.com/21Enzo17" target="_blank" rel="noopener">github.com/21Enzo17</a></p>`;
     }
@@ -571,7 +647,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   // rueda: un gesto, una etapa; si el panel tiene texto para scrollear, scrollea el panel
   let acc = 0, lastWheel = 0, needGap = false, lastPanel = 0;
   addEventListener("wheel", (e) => {
-    if (mode === "walk" || panel.classList.contains("reader")) return;
+    if (mode === "walk" || panel.classList.contains("reader") || !$("mg").hidden) return;
     const now = performance.now();
     const sc = e.target instanceof Element ? e.target.closest(".scroll, .menu") : null;
     if (sc && sc.scrollHeight > sc.clientHeight + 2) {
@@ -592,7 +668,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   // swipe sobre la sala
   let t0 = null;
   addEventListener("touchstart", (e) => {
-    if (mode === "walk" || e.target.closest(".panel, .menu, .top, .walkui, .marker")) { t0 = null; return; }
+    if (mode === "walk" || e.target.closest(".panel, .menu, .top, .walkui, .marker, .mg")) { t0 = null; return; }
     t0 = [e.touches[0].clientX, e.touches[0].clientY, e.target];
   }, { passive: true });
   addEventListener("touchend", (e) => {
@@ -615,6 +691,183 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   $("modal-bg").addEventListener("click", closeStop);
   $("quality").addEventListener("change", (e) => { const v = e.target.value; if (v === "auto") scene?.setQuality(3, false); else scene?.setQuality(+v, true); });
   $("walk-btn").addEventListener("click", () => setWalk(mode !== "walk"));
+  // ===== minijuegos: uno por etapa, cortos y para cualquiera =====
+  const L2 = (es, en) => (LANG === "en" ? en : es);
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const MG = {
+    cableado: { title: L2("Conectá los cables", "Connect the cables"), how: L2("Tocá un puerto de la izquierda y después el de su mismo color a la derecha.", "Tap a port on the left, then the one with the same color on the right."),
+      fact: L2("Diseñé, instalé y mantuve redes y cableado estructurado para +25 clientes.", "I designed, installed and maintained networks and structured cabling for 25+ clients."), start: g1 },
+    "agua-potable": { title: L2("Mantené la red en línea", "Keep the network online"), how: L2("Las sucursales se caen: tocá las rojas para levantarlas antes de que contagien a otras. Ganás si sostenés más del 90 % en 20 segundos.", "Branches go down: tap the red ones to bring them back before they spread. Keep it above 90% for 20 seconds to win."),
+      fact: L2("En Agua Potable de Jujuy llevé una infraestructura que se caía cada 30 minutos a 99% de disponibilidad, con una red de 21 sucursales.", "At Agua Potable de Jujuy I took an infrastructure that went down every 30 minutes to 99% availability, across a 21-branch network."), start: g2 },
+    staging: { title: L2("Migración contrarreloj", "Migration against the clock"), how: L2("Tocá las notebooks naranjas para migrarlas. Llegá a 15 en 20 segundos.", "Tap the orange laptops to migrate them. Reach 15 in 20 seconds."),
+      fact: L2("En el Proyecto Rio Tinto participé en la migración de 1.500 equipos y di soporte a unas 2.000 personas.", "On the Rio Tinto Project I took part in migrating 1,500 devices and supported about 2,000 people."), start: g3 },
+    noc: { title: L2("Seguí el paquete", "Follow the packet"), how: L2("Un paquete viaja de tu casa a internet y se pierde en algún punto. Mirá bien y tocá el equipo donde desaparece. Son 3 rondas.", "A packet travels from your home to the internet and gets lost somewhere. Watch closely and tap where it disappears. 3 rounds."),
+      fact: L2("En el NOC de Canal 4 resolví incidentes críticos en un tiempo promedio de 10 minutos.", "At Canal 4's NOC I resolved critical incidents in an average of 10 minutes."), start: g4 },
+    bexca: { title: L2("Armá el rack", "Build the rack"), how: L2("Poné los equipos de abajo hacia arriba. Leé la pista de cada uno.", "Place the devices from bottom to top. Read each one's hint."),
+      fact: L2("Con BEXCA diseñé y lideré la instalación de la red de 3 oficinas y armé sus racks de telecomunicaciones.", "With BEXCA I designed and led the network installation for 3 offices and built their telecom racks."), start: g5 },
+    inventario: { title: L2("Memotest de herramientas", "Tool memory game"), how: L2("Encontrá los 6 pares. Tocá dos cartas por vez.", "Find the 6 pairs. Flip two cards at a time."),
+      fact: L2("Son algunas de las herramientas con las que trabajo todos los días.", "These are some of the tools I work with every day."), start: g6 },
+    proyectos: { title: L2("Es tu proveedor de internet?", "Is it your internet provider?"), how: L2("Leé cada situación y elegí de quién es la culpa.", "Read each situation and pick who is at fault."),
+      fact: L2("Eso mismo hace isitmyisp: detecta de quién es la falla y arma el informe para el reclamo al proveedor.", "That's exactly what isitmyisp does: it finds who is at fault and builds the report for the claim to the provider."), start: g7 },
+  };
+  function mgButton(id) { const g = MG[id]; return g ? `<button class="btn mg-btn" type="button" data-mg="${id}"><b>▶ ${L2("Minijuego", "Mini-game")}</b>${esc(g.title)}</button>` : ""; }
+  let mgTimer = 0, mgClean = [], mgCur = null;
+  const mgStage = () => $("mg-stage");
+  function mgReset() { clearInterval(mgTimer); mgClean.forEach((f) => f()); mgClean = []; $("mg-status").textContent = ""; $("mg-clock").textContent = ""; }
+  function mgOpen(id) {
+    const g = MG[id]; if (!g) return;
+    if (typeof stopAuto === "function") stopAuto();
+    scene?.unlock?.(); mgReset(); mgCur = id;
+    $("mg-k").textContent = `${L2("MINIJUEGO", "MINI-GAME")} · ${STOPS.find((x) => x.id === id).label.toUpperCase()}`;
+    $("mg-title").textContent = g.title; $("mg-how").textContent = g.how; $("mg-how").hidden = false;
+    $("mg").hidden = false; mgStage().innerHTML = "";
+    g.start(mgStage(), mgApi(g));
+    $("mg-x").focus();
+  }
+  function mgClose() { mgReset(); $("mg").hidden = true; mgCur = null; if (mode === "walk" && !mq.matches && panel.classList.contains("away")) scene?.relock?.(); }
+  function mgApi(g) {
+    const api = {
+      timer(sec, onEnd) {
+        const end = performance.now() + sec * 1000;
+        const tick = () => { const left = Math.max(0, end - performance.now()); $("mg-clock").textContent = (left / 1000).toFixed(1) + " s"; if (left <= 0) { clearInterval(mgTimer); onEnd ? onEnd() : api.result(false); } };
+        clearInterval(mgTimer); mgTimer = setInterval(tick, 100); tick();
+      },
+      status(msg) { $("mg-status").textContent = msg; },
+      every(ms, fn) { const h = setInterval(fn, ms); mgClean.push(() => clearInterval(h)); },
+      later(ms, fn) { const h = setTimeout(fn, ms); mgClean.push(() => clearTimeout(h)); },
+      result(win, line) {
+        mgReset(); $("mg-how").hidden = true;
+        mgStage().innerHTML = `<div class="mg-res"><p class="mg-k">${win ? L2("LO LOGRASTE", "YOU DID IT") : L2("CASI", "ALMOST")}</p><p class="big">${esc(line || (win ? L2("Bien hecho", "Well done") : L2("Se terminó el tiempo", "Time's up")))}</p>
+          <div class="fact"><b>${L2("LO QUE HICE DE VERDAD", "WHAT I ACTUALLY DID")}</b>${esc(g.fact)}</div>
+          <div class="row"><button class="btn" type="button" data-mgr="again">${L2("Jugar de nuevo", "Play again")}</button><button class="btn primary" type="button" data-mgr="close">${L2("Seguir", "Continue")}</button></div></div>`;
+        beep?.(win, win);
+      },
+    };
+    return api;
+  }
+  $("mg-x").addEventListener("click", mgClose);
+  $("mg").addEventListener("click", (e) => { const r = e.target.closest("[data-mgr]"); if (r) { if (r.dataset.mgr === "again") mgOpen(mgCur); else mgClose(); } else if (e.target === $("mg")) mgClose(); });
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-mg]"); if (b) { e.preventDefault(); mgOpen(b.dataset.mg); } });
+  addEventListener("keydown", (e) => { if ($("mg").hidden) return; if (e.key === "Escape") mgClose(); if (e.key !== "Tab") e.stopImmediatePropagation(); }, true);
+
+  // 1 · cables por color
+  function g1(st, api) {
+    const cols = ["#4aa3ff", "#5ff2b0", "#ffb547", "#ff7a8a", "#e6f0ff"], right = shuffle([0, 1, 2, 3, 4]);
+    st.innerHTML = `<div class="g1"><svg></svg><div class="g1-col">${cols.map((c, i) => `<button class="port" data-s="l" data-i="${i}" style="--c:${c}" aria-label="${L2("puerto", "port")} ${i + 1}"></button>`).join("")}</div><div class="g1-col">${right.map((i) => `<button class="port" data-s="r" data-i="${i}" style="--c:${cols[i]}" aria-label="${L2("puerto", "port")}"></button>`).join("")}</div></div>`;
+    const box = st.querySelector(".g1"), svg = st.querySelector("svg"); let sel = null, done = 0, t0 = performance.now();
+    st.onclick = (e) => {
+      const b = e.target.closest(".port"); if (!b || b.classList.contains("ok")) return;
+      if (b.dataset.s === "l") { st.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel")); sel = b; b.classList.add("sel"); return; }
+      if (!sel) return api.status(L2("Primero tocá un puerto de la izquierda.", "Tap a port on the left first."));
+      if (b.dataset.i !== sel.dataset.i) { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); return api.status(L2("Ese no es del mismo color.", "That one is not the same color.")); }
+      const R0 = box.getBoundingClientRect(), a = sel.getBoundingClientRect(), z = b.getBoundingClientRect();
+      svg.insertAdjacentHTML("beforeend", `<path d="M${a.right - R0.left} ${a.top + a.height / 2 - R0.top} C ${R0.width / 2} ${a.top + a.height / 2 - R0.top}, ${R0.width / 2} ${z.top + z.height / 2 - R0.top}, ${z.left - R0.left} ${z.top + z.height / 2 - R0.top}" stroke="${cols[+b.dataset.i]}" stroke-width="5" fill="none" stroke-linecap="round"/>`);
+      sel.classList.add("ok"); b.classList.add("ok"); sel.classList.remove("sel"); sel = null; api.status("");
+      if (++done === 5) api.result(true, L2(`Conectado en ${((performance.now() - t0) / 1000).toFixed(1)} s`, `Connected in ${((performance.now() - t0) / 1000).toFixed(1)} s`));
+    };
+    api.timer(30);
+  }
+  // 2 · sucursales que se caen
+  function g2(st, api) {
+    st.innerHTML = `<div class="grid g2">${Array.from({ length: 21 }, (_, k) => `<button class="node" data-k="${k}">${k + 1}</button>`).join("")}</div><div class="meter"><i></i></div>`;
+    const nodes = [...st.querySelectorAll(".node")], since = new Array(21).fill(0); let sum = 0, n = 0;
+    const down = (k) => { if (!nodes[k].classList.contains("down")) { nodes[k].classList.add("down"); since[k] = performance.now(); } };
+    st.onclick = (e) => { const b = e.target.closest(".node"); if (b && b.classList.contains("down")) b.classList.remove("down"); };
+    api.every(650, () => down(Math.floor(Math.random() * 21)));
+    api.every(400, () => { const now = performance.now(); nodes.forEach((b, k) => { if (b.classList.contains("down") && now - since[k] > 2600) { since[k] = now; const nb = [k - 1, k + 1, k - 7, k + 7].filter((x) => x >= 0 && x < 21); down(nb[Math.floor(Math.random() * nb.length)]); } }); });
+    api.every(100, () => { const up = nodes.filter((b) => !b.classList.contains("down")).length / 21; sum += up; n++; st.querySelector(".meter i").style.width = (up * 100).toFixed(0) + "%"; api.status(L2(`Disponibilidad promedio: ${((sum / n) * 100).toFixed(0)} %`, `Average availability: ${((sum / n) * 100).toFixed(0)}%`)); });
+    api.timer(20, () => { const avg = n ? (sum / n) * 100 : 0; api.result(avg >= 90, L2(`${avg.toFixed(0)} % de disponibilidad`, `${avg.toFixed(0)}% availability`)); });
+  }
+  // 3 · notebooks a migrar
+  function g3(st, api) {
+    st.innerHTML = `<div class="grid g3">${Array.from({ length: 20 }, (_, k) => `<button class="lap" data-k="${k}">${L2("lista", "idle")}</button>`).join("")}</div>`;
+    const laps = [...st.querySelectorAll(".lap")]; let migrated = 0;
+    const set = (b, cls, txt) => { b.className = "lap" + (cls ? " " + cls : ""); b.textContent = txt; };
+    st.onclick = (e) => { const b = e.target.closest(".lap"); if (!b || !b.classList.contains("pend")) return; set(b, "done", "✓"); migrated++; api.status(L2(`Migradas: ${migrated} de 15`, `Migrated: ${migrated} of 15`)); if (migrated >= 15) api.result(true, L2(`${migrated} notebooks migradas`, `${migrated} laptops migrated`)); else api.later(1200, () => set(b, "", L2("lista", "idle"))); };
+    api.every(550, () => { const idle = laps.filter((b) => !b.classList.contains("pend") && !b.classList.contains("done")); if (laps.filter((b) => b.classList.contains("pend")).length < 6 && idle.length) set(idle[Math.floor(Math.random() * idle.length)], "pend", L2("migrar", "migrate")); });
+    api.status(L2("Migradas: 0 de 15", "Migrated: 0 of 15"));
+    api.timer(20, () => api.result(migrated >= 15, L2(`${migrated} notebooks migradas`, `${migrated} laptops migrated`)));
+  }
+  // 4 · seguí el paquete
+  function g4(st, api) {
+    const hops = L2(["Tu casa", "Router", "Fibra del barrio", "Red del proveedor", "Internet"], ["Your home", "Router", "Neighborhood fiber", "Provider network", "Internet"]);
+    st.innerHTML = `<div class="g4"><span class="pkt"></span>${hops.map((h, k) => `<button class="hop" data-k="${k}">${h}</button>`).join("")}</div><p class="lives"></p>`;
+    const pkt = st.querySelector(".pkt"), btns = [...st.querySelectorAll(".hop")], box = st.querySelector(".g4");
+    let round = 0, lives = 3, fault = -1, waiting = false, wins = 0;
+    const center = (k) => { const R0 = box.getBoundingClientRect(), b = btns[k].getBoundingClientRect(); return b.left - R0.left + b.width / 2 - 8; };
+    const showLives = () => (st.querySelector(".lives").textContent = "♥ ".repeat(lives).trim());
+    function play() {
+      waiting = false; btns.forEach((b) => b.classList.remove("hit")); fault = 1 + Math.floor(Math.random() * 4);
+      const speed = [520, 380, 260][round];
+      pkt.style.transition = "none"; pkt.style.opacity = "1"; pkt.style.left = center(0) + "px";
+      api.status(L2(`Ronda ${round + 1} de 3: mirá el paquete…`, `Round ${round + 1} of 3: watch the packet…`));
+      let k = 0;
+      const hop = () => { k++; pkt.style.transition = `left ${speed}ms linear, opacity .25s`; pkt.style.left = center(k) + "px"; if (k === fault) api.later(speed, () => { pkt.style.opacity = "0"; waiting = true; api.status(L2("Dónde se perdió? Tocá ese equipo.", "Where did it get lost? Tap that device.")); }); else api.later(speed + 40, hop); };
+      api.later(500, hop);
+    }
+    st.onclick = (e) => {
+      const b = e.target.closest(".hop"); if (!b || !waiting) return; waiting = false;
+      if (+b.dataset.k === fault) { b.classList.add("hit"); wins++; api.status(L2("Exacto, ahí se cortaba.", "Exactly, that's where it broke.")); }
+      else { lives--; showLives(); btns[fault].classList.add("shake"); api.status(L2(`No: se perdía en «${hops[fault]}».`, `No: it got lost at “${hops[fault]}”.`)); }
+      round++;
+      if (lives <= 0) return api.later(900, () => api.result(false, L2("Se cortó el servicio", "The service went down")));
+      if (round >= 3) return api.later(900, () => api.result(wins >= 2, L2(`${wins} de 3 fallas encontradas`, `${wins} of 3 faults found`)));
+      api.later(1100, play);
+    };
+    showLives(); requestAnimationFrame(play);
+  }
+  // 5 · armá el rack
+  function g5(st, api) {
+    const order = L2([["UPS", "Es el más pesado: va abajo de todo."], ["Servidor", "Va justo arriba del UPS."], ["Switch", "Conecta todo: va sobre el servidor."], ["Patch panel", "Recibe los cables del edificio: va arriba de todo."]],
+                     [["UPS", "The heaviest: goes at the very bottom."], ["Server", "Goes right above the UPS."], ["Switch", "Connects everything: goes on top of the server."], ["Patch panel", "Receives the building's cables: goes at the very top."]]);
+    const mix = shuffle(order.map((_, k) => k));
+    st.innerHTML = `<div class="g5"><div class="slots">${[3, 2, 1, 0].map((k) => `<div class="slot" data-k="${k}">${L2("posición", "slot")} ${k + 1}</div>`).join("")}</div><div class="devs">${mix.map((k) => `<button class="dev" data-k="${k}">${order[k][0]}<small>${order[k][1]}</small></button>`).join("")}</div></div>`;
+    let next = 0, t0 = performance.now();
+    api.status(L2("Empezá por el equipo que va abajo de todo.", "Start with the device that goes at the very bottom."));
+    st.onclick = (e) => {
+      const b = e.target.closest(".dev"); if (!b) return;
+      if (+b.dataset.k !== next) { b.classList.add("shake"); setTimeout(() => b.classList.remove("shake"), 400); return api.status(+b.dataset.k > next ? L2("Ese va más arriba.", "That one goes higher.") : L2("Ese va más abajo.", "That one goes lower.")); }
+      const slot = st.querySelector(`.slot[data-k="${next}"]`); slot.classList.add("full"); slot.textContent = order[next][0]; b.classList.add("used"); next++; api.status("");
+      if (next === 4) api.result(true, L2(`Rack armado en ${((performance.now() - t0) / 1000).toFixed(1)} s`, `Rack built in ${((performance.now() - t0) / 1000).toFixed(1)} s`));
+    };
+    api.timer(30);
+  }
+  // 6 · memotest
+  function g6(st, api) {
+    const names = ["MikroTik", "Cisco", "UniFi", "Grafana", "Docker", "WireGuard"], deck = shuffle([...names, ...names]);
+    st.innerHTML = `<div class="grid g6">${deck.map((n, k) => `<button class="card" data-k="${k}" aria-label="${L2("carta", "card")}">${n}</button>`).join("")}</div>`;
+    const cards = [...st.querySelectorAll(".card")]; let open = [], pairs = 0, moves = 0, lock = false;
+    st.onclick = (e) => {
+      const b = e.target.closest(".card"); if (!b || lock || b.classList.contains("open") || b.classList.contains("match")) return;
+      b.classList.add("open"); open.push(b);
+      if (open.length < 2) return;
+      moves++;
+      const [a, c] = open; open = [];
+      if (a.textContent === c.textContent) { a.classList.add("match"); c.classList.add("match"); if (++pairs === 6) api.result(true, L2(`6 pares en ${moves} intentos`, `6 pairs in ${moves} tries`)); }
+      else { lock = true; api.later(700, () => { a.classList.remove("open"); c.classList.remove("open"); lock = false; }); }
+      api.status(L2(`Pares: ${pairs} de 6`, `Pairs: ${pairs} of 6`));
+    };
+    api.timer(45);
+  }
+  // 7 · es tu proveedor?
+  function g7(st, api) {
+    const opts = L2(["Tu Wi-Fi o router", "Tu proveedor de internet", "El sitio web"], ["Your Wi-Fi or router", "Your internet provider", "The website"]);
+    const qs = L2([["No carga ninguna página en ningún dispositivo, ni siquiera con cable.", 1], ["Con la compu conectada por cable anda perfecto, pero el celular por Wi-Fi no carga nada.", 0], ["Todo internet anda bien, menos una sola página.", 2]],
+                  [["No page loads on any device, not even with a cable.", 1], ["The computer on a cable works fine, but the phone on Wi-Fi loads nothing.", 0], ["The whole internet works, except one single page.", 2]]);
+    let q = 0, ok = 0;
+    const show = () => {
+      st.innerHTML = `<p class="q-sit">${esc(qs[q][0])}</p><div class="q-opts">${opts.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join("")}</div>`;
+      api.status(L2(`Situación ${q + 1} de 3`, `Situation ${q + 1} of 3`));
+    };
+    st.onclick = (e) => {
+      const b = e.target.closest(".q-opts button"); if (!b || st.dataset.lock) return; st.dataset.lock = "1";
+      const right = qs[q][1]; st.querySelectorAll(".q-opts button")[right].classList.add("right");
+      if (+b.dataset.k === right) ok++; else b.classList.add("wrong");
+      api.later(1100, () => { delete st.dataset.lock; q++; if (q < 3) show(); else api.result(ok >= 2, L2(`${ok} de 3 bien`, `${ok} of 3 right`)); });
+    };
+    show();
+  }
+
   // recorrido automático: "Ver en 1 minuto"
   const AUTO = { on: false, i: 0, t0: 0, timer: 0, raf: 0 };
   const AUTO_STOPS = [1, 2, 3, 4, 5, 6, 7, 8], DWELL = 6600;
