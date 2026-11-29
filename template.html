@@ -2036,7 +2036,7 @@ function start() {
     { p: V(6.6, 1.55, 3.2), t: V(10.2, 1.5, 6.4), f: 46 }, // Canal 4: pared del NOC
     { p: V(6.6, 1.65, 5.0), t: V(3.4, 0.95, 5.6), f: 46 }, // escala: mesa de migración
     { p: V(6.0, 1.45, 7.6), t: V(4.0, 1.15, 9.4), f: 42 }, // lo que construyo: rack de BEXCA
-    { p: V(6.85, 1.6, 6.7), t: V(7.05, 1.42, 11), f: 46 }, // cierre: la salida vidriada, con la formación al lado de la puerta
+    { p: V(6.85, 1.6, 6.7), t: V(7.05, 1.27, 11), f: 46 }, // cierre: la salida vidriada, con la formación al lado de la puerta
   ];
   function routeBetween(fromP, a, b) {
     const A = STOP[a], B = STOP[b], pts = [fromP.clone()];
@@ -2067,8 +2067,86 @@ function start() {
     if (reduce || !G) { obj[key] = value; dirty = true; return; }
     G.to(obj, { [key]: value, duration, delay, ease: "power1.inOut", onUpdate: () => (dirty = true) }); busy(duration + delay);
   }
+  /* ---------- backbone: fibra en el piso, del tablero de Agua Potable a la salida ---------- */
+  // un solo draw call (cinta + nodos con la numeración del panel). Se enciende hasta el nodo más lejano visitado
+  const bb = (() => {
+    const path = [[1.6, 0], [6.55, 0], [6.55, 9.0], [7.8, 9.95], [7.8, 10.86]], RAD = 0.45, Y = 0.009, HW = 0.12, NS = 0.66;
+    const v2 = (p) => new THREE.Vector2(p[0], p[1]), pts = [v2(path[0])];
+    for (let k = 1; k < path.length - 1; k++) {
+      const a = v2(path[k - 1]), p = v2(path[k]), c = v2(path[k + 1]);
+      const d1 = p.clone().sub(a).normalize(), d2 = c.clone().sub(p).normalize(), t = RAD * Math.tan(Math.acos(clamp(d1.dot(d2), -1, 1)) / 2);
+      const p0 = p.clone().addScaledVector(d1, -t), p1 = p.clone().addScaledVector(d2, t);
+      for (let j = 0; j <= 8; j++) { const u = j / 8, w = 1 - u; pts.push(new THREE.Vector2(w * w * p0.x + 2 * w * u * p.x + u * u * p1.x, w * w * p0.y + 2 * w * u * p.y + u * u * p1.y)); }
+    }
+    pts.push(v2(path[path.length - 1]));
+    const arc = [0]; for (let i = 1; i < pts.length; i++) arc.push(arc[i - 1] + pts[i].distanceTo(pts[i - 1]));
+    const arcAt = (x, z) => { let best = 1e9, s = 0; const q = new THREE.Vector2(x, z);
+      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], d = pts[i].clone().sub(a), L2 = d.lengthSq(), u = L2 ? clamp(q.clone().sub(a).dot(d) / L2, 0, 1) : 0, e = a.clone().addScaledVector(d, u).distanceTo(q);
+        if (e < best) { best = e; s = arc[i - 1] + u * Math.sqrt(L2); } } return s; };
+    const P = [], UV = [], S = [], K = [], I = [];
+    pts.forEach((p, i) => { const t = pts[Math.min(i + 1, pts.length - 1)].clone().sub(pts[Math.max(i - 1, 0)]).normalize();
+      for (const sd of [-1, 1]) { P.push(p.x - t.y * HW * sd, Y, p.y + t.x * HW * sd); UV.push(0, (sd + 1) / 2); S.push(arc[i]); K.push(-1); }
+      if (i) { const b = 2 * i; I.push(b - 2, b - 1, b, b - 1, b + 1, b); } });
+    // nodos: [parada, x, z, dirección "arriba" del número] — legibles desde la cámara que los ve
+    const air = new THREE.Vector2(11.7, -12).normalize();
+    const NODES = [[1, 3.5, 0, new THREE.Vector2(-1, 0)], [2, 6.55, 3.4, air], [3, 6.55, 5.6, air], [4, 6.55, 8.2, air], [5, 7.8, 10.6, new THREE.Vector2(0, 1)]];
+    const nodeS = NODES.map(([, x, z], k) => {
+      const U = NODES[k][3], Rt = new THREE.Vector2(-U.y, U.x), b = P.length / 3, s = arcAt(x, z);
+      for (const [cu, cv] of [[0, 0], [1, 0], [1, 1], [0, 1]]) { const ox = (cu - 0.5) * NS, oy = (cv - 0.5) * NS;
+        P.push(x + Rt.x * ox + U.x * oy, Y + 0.001, z + Rt.y * ox + U.y * oy); UV.push((k + cu) / 5, cv); S.push(s); K.push(k); }
+      I.push(b, b + 1, b + 2, b, b + 2, b + 3); return s; });
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(UV, 2));
+    g.setAttribute("aS", new THREE.Float32BufferAttribute(S, 1)); g.setAttribute("aK", new THREE.Float32BufferAttribute(K, 1)); g.setIndex(I);
+    // atlas: R = aro y número, G = disco oscuro de fondo
+    const atlas = tex(640, 128, (c) => { c.fillStyle = "#000"; c.fillRect(0, 0, 640, 128);
+      NODES.forEach(([st], k) => { const cx = k * 128 + 64, lab = st < UI.STOPS.length - 1 ? String(st + 1) : "@";
+        c.globalCompositeOperation = "source-over"; c.fillStyle = "#0f0"; c.beginPath(); c.arc(cx, 64, 58, 0, 7); c.fill();
+        c.globalCompositeOperation = "lighter"; c.strokeStyle = c.fillStyle = "#f00"; c.lineWidth = 6; c.beginPath(); c.arc(cx, 64, 52, 0, 7); c.stroke();
+        c.lineWidth = 4; for (let a = 0; a < 4; a++) { const ang = a * Math.PI / 2 + Math.PI / 4; c.beginPath(); c.moveTo(cx + Math.cos(ang) * 40, 64 + Math.sin(ang) * 40); c.lineTo(cx + Math.cos(ang) * 46, 64 + Math.sin(ang) * 46); c.stroke(); }
+        c.font = '800 60px "Archivo", sans-serif'; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(lab, cx, 67); });
+      c.globalCompositeOperation = "source-over"; });
+    atlas.colorSpace = THREE.NoColorSpace; labels.push(atlas);
+    const u = { uMap: { value: atlas }, uReach: { value: -1 }, uNode: { value: [0, 0, 0, 0, 0] }, uNext: { value: 0 }, uHead: { value: 0 } };
+    const m = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false,
+      vertexShader: `attribute float aS; attribute float aK; varying vec2 vUv; varying float vS; varying float vK;
+        void main() { vUv = uv; vS = aS; vK = aK; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform sampler2D uMap; uniform float uReach; uniform float uNode[5]; uniform float uNext; uniform float uHead;
+        varying vec2 vUv; varying float vS; varying float vK;
+        void main() {
+          vec3 dim = vec3(0.13, 0.32, 0.48), lit = vec3(0.36, 0.78, 1.0);
+          if (vK < -0.5) {
+            float a = abs(vUv.y * 2.0 - 1.0), core = 1.0 - smoothstep(0.2, 0.32, a), on = step(vS, uReach);
+            float halo = exp(-a * a * 7.0) * 0.32 * on, head = on * exp(-(uReach - vS) * 3.0) * uHead, tail = smoothstep(0.0, 1.4, vS);
+            gl_FragColor = vec4(mix(dim, lit * 1.35, on) * core + lit * (halo + head * 1.6 * core), max(core * mix(0.8, 1.0, on), halo) * tail);
+          } else {
+            int k = int(vK + 0.5); float n = uNode[k], nx = 1.0 - step(0.5, abs(vK - uNext));
+            vec4 t = texture2D(uMap, vUv);
+            vec3 ink = mix(mix(dim * 1.6, lit * 0.75, nx), lit * (0.8 + n * 0.6), min(n, 1.0));
+            gl_FragColor = vec4(ink * t.r + vec3(0.012, 0.03, 0.05) * (1.0 - t.r), max(t.r, t.g * 0.88));
+          }
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }` });
+    const mesh = new THREE.Mesh(g, m); mesh.renderOrder = 6; mesh.raycast = () => {}; scene.add(mesh);
+    const seen = [false, false, false, false, false], st = { reach: -1, head: 0 };
+    const sync = () => { u.uReach.value = st.reach; u.uHead.value = st.head; dirty = true; };
+    return function visit(stop) {
+      const k = NODES.findIndex((nd) => nd[0] === stop);
+      if (k < 0 || seen[k]) return;
+      seen[k] = true; const nxt = seen.indexOf(false); u.uNext.value = nxt < 0 ? 9 : nxt;
+      const to = Math.max(st.reach, k ? nodeS[k] : nodeS[0]), node = u.uNode.value;
+      if (reduce || !G) { st.reach = to; node[k] = 1; sync(); return; }
+      const dur = clamp((to - Math.max(st.reach, 0)) / 4.5, 0.5, 1.4), o = { v: 0 };
+      G.to(st, { reach: to, duration: dur, ease: "power1.inOut", onUpdate: sync });
+      G.fromTo(st, { head: 1 }, { head: 0, duration: 0.6, delay: dur, onUpdate: sync });
+      G.fromTo(o, { v: 0 }, { v: 1, duration: 0.9, delay: dur * 0.85, ease: "power2.out", onUpdate: () => { node[k] = o.v < 0.5 ? o.v * 4 : 2 - (o.v - 0.5) * 2; dirty = true; } });
+      busy(dur + 1);
+    };
+  })();
   function arrive(i) {
     const id = UI.STOPS[i].id;
+    bb(i);
     if (id === "agua-potable" && !fixDone && !reduce) { fixDone = true; if (G) G.killTweensOf(effects, "fix"); effects.fix = 0.72; tweenTo(effects, "fix", 1, 2.4, 0.35); }
     if (id === "escala" && !migDone) { migDone = true; tweenTo(effects, "mig", 1, 2.4, 0.2); }
     if (id === "construyo" && !buildDone) { buildDone = true; tweenTo(effects, "build", 1, 2.0, 0.15); }

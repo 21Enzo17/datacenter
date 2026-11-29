@@ -23,13 +23,13 @@ Un data center que se recorre de una punta a la otra siguiendo **el backbone**: 
 | Exterior | Reemplazar: cerros de franjas de colores, cielo, valle y cardones; sin nada minero |
 | Aparador de formación | Mejorar y reubicar: más corto, al lado de la puerta, diplomas parados |
 | Medallones | Reemplazar: una insignia CREDLY (ITN) + tarjetas rectangulares de curso ("EN CURSO", "CURSO") |
-| Recorrido | Agregar: backbone en el piso, un draw call, nodos 01–05 que se encienden |
+| Recorrido | Agregar: backbone en el piso, un draw call, nodos 2–5 y @ que se encienden |
 | Notebooks de Escala | Mejorar: tapa abierta y pantalla que pasa de ámbar a verde con la migración |
 | Casco | Reubicar: fuera del primer plano |
 | Racks de relleno | Mantener (son la sala), sin sumar más |
 
 ## Etapas (cada una con build y capturas de las 6 paradas)
 1. Bloqueantes y cierre: ventana fuera, salida vidriada + Quebrada, aparador y formación honesta, SOLID, spot y cámara de Contacto.
-2. Backbone en el piso con nodos 01–05 (sin años: el recorrido no es cronológico).
+2. Backbone en el piso con nodos numerados como el panel (2, 3, 4, 5 y @; sin años: el recorrido no es cronológico). Se enciende hasta el nodo más lejano visitado.
 3. Escala: notebooks con pantalla, casco, encuadre sin paisaje.
 4. Validación: ES/EN, celular 375, modo libre, minijuegos, consola, draw calls y GPU contra la línea base. Después se publica en el mismo artifact.
