@@ -462,7 +462,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 (() => {
   const ALL = JSON.parse(document.getElementById("dc-data").textContent);
   const LANG = (() => { try { const v = localStorage.getItem("dc-lang"); if (v === "es" || v === "en") return v; } catch (e) {} return (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en"; })();
-  const EN = {"Vista aérea": "Aerial view", "SALA DE SERVIDORES · VISTA AÉREA": "SERVER ROOM · AERIAL VIEW", "Freelance · cableado": "Freelance · cabling", "FILA A · PATCH PANEL": "ROW A · PATCH PANEL", "Todo empieza en el cable": "It all starts with the cable", "Agua Potable · pasillo frío": "Agua Potable · cold aisle", "FILA C · PASILLO FRÍO": "ROW C · COLD AISLE", "De caerse cada 30 minutos a 99% de disponibilidad": "From outages every 30 minutes to 99% availability", "Accenture · staging": "Accenture · staging", "STAGING · MESA DE MIGRACIÓN": "STAGING · MIGRATION BENCH", "Un equipo de 4, rotaciones de 14 días": "A team of 4, 14-day rotations", "Canal 4 · NOC": "Canal 4 · NOC", "NOC · PARED DE MONITOREO": "NOC · MONITORING WALL", "Más de 50.000 abonados, 24/7": "50,000+ subscribers, 24/7", "BEXCA · rack nuevo": "BEXCA · new rack", "RACK NUEVO · BEXCA": "NEW RACK · BEXCA", "Mi propia empresa": "My own company", "Inventario": "Inventory", "RACK DE INVENTARIO": "INVENTORY RACK", "Inventario de herramientas": "Tool inventory", "Proyectos": "Projects", "RACK DE PROYECTOS": "PROJECTS RACK", "Formación y contacto": "Education and contact", "SALIDA · FORMACIÓN Y CONTACTO": "EXIT · EDUCATION AND CONTACT", "de disponibilidad, partiendo de caídas cada 30 minutos": "availability, starting from outages every 30 minutes", "en la factura de conectividad": "on the connectivity bill", "sucursales en la red que supervisé": "branch offices in the network I supervised", "promedio en incidentes críticos": "average on critical incidents", "Ver 1 logro más": "See 1 more achievement", "Ver {n} logros más": "See {n} more achievements", "Leer perfil": "Read profile", "Leer más": "Read more", "Tocá a la derecha para avanzar · deslizá hacia arriba para leer": "Tap the right side to move on · swipe up to read", "Las herramientas con las que trabajo, primero infraestructura y operación.": "The tools I work with, infrastructure and operations first.", "isitmyisp y {n} proyectos más.": "isitmyisp and {n} more projects.", "Títulos, cursos y contacto.": "Degrees, courses and contact.", "Perfil": "Profile", "Entrar a la sala →": "Enter the room →", "Descargar CV (PDF)": "Download CV (PDF)", "Ver perfil completo": "See full profile", "Deslizá sobre la sala o usá las flechas": "Swipe over the room or use the arrows", "Rueda, flechas, números o el plano": "Wheel, arrows, numbers or the floor plan", "Ordenadas como en un rack: primero infraestructura y operación": "Arranged like a rack: infrastructure and operations first", "{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack": "{n} projects · the three main ones first; hover each one to find it in the rack", "Ver los otros {n} proyectos": "See the other {n} projects", "Más repositorios en": "More repositories at", "TÍTULO UNIVERSITARIO": "UNIVERSITY DEGREE", "TECNICATURA": "TECHNICAL DEGREE", "CURSOS Y FORMACIÓN": "COURSES AND TRAINING", "CONTACTO": "CONTACT", "ver certificado": "see certificate", "CV en PDF (español)": "CV in PDF (Spanish)", "CV en PDF (inglés)": "CV in PDF (English)", "ASCENSO INTERNO · ANTES, EN EL MISMO ORGANISMO": "INTERNAL PROMOTION · BEFORE, AT THE SAME ORGANIZATION", "Ascendí desde Fullstack Developer Jr. a Encargado de Infraestructura TI.": "Promoted from Fullstack Developer Jr. to IT Infrastructure Lead.", "ACCESO · SALA 1": "ACCESS · ROOM 1", "Fin del recorrido": "End of the tour", "Volver al recorrido": "Back to the tour", "Modo libre": "Free mode", "Joystick para caminar · arrastrá para mirar": "Joystick to walk · drag to look", "Mouse para mirar · WASD para caminar · Shift corre · E para ver una zona · Esc suelta el mouse": "Mouse to look · WASD to walk · Shift to run · E to view a zone · Esc releases the mouse", "Acercate a un cartel y tocá «Ver» para abrir su contenido": "Walk up to a sign and tap “View” to open it", "Acercate a un cartel y apretá E (o hacé clic) para abrir su contenido": "Walk up to a sign and press E (or click) to open it", "Mouse para mirar · WASD o flechas para caminar · Shift corre · Esc suelta el mouse": "Mouse to look · WASD or arrows to walk · Shift to run · Esc releases the mouse", "Hacé clic en la sala para mirar con el mouse · Esc otra vez para volver al recorrido": "Click the room to look with the mouse · Esc again to go back to the tour", "Arrastrá sobre la sala para mirar · WASD o flechas para caminar · Esc para volver al recorrido": "Drag over the room to look · WASD or arrows to walk · Esc to go back to the tour","Etapa": "Stop", "de": "of", "Redes e Infraestructura IT": "Networks and IT Infrastructure", "CV PDF": "CV PDF", "Contacto": "Contact", "Etapas": "Stops", "Cerrar": "Close", "Cerrar · E o Esc": "Close · E or Esc", "ETAPAS DEL RECORRIDO": "TOUR STOPS", "PLANO DE LA SALA": "FLOOR PLAN", "Sensibilidad": "Sensitivity", "Calidad": "Quality", "Auto": "Auto", "Alta": "High", "Media": "Medium", "Baja": "Low", "Mínima": "Minimum", "Ver": "View", "Correr": "Run", "Girá el teléfono para jugar mejor": "Rotate your phone for a better experience", "Seguir así": "Keep portrait", "Encendiendo la sala…": "Powering up the room…", "Cargando el motor 3D…": "Loading the 3D engine…", "Armando la sala…": "Building the room…", "Preparando los materiales…": "Preparing materials…", "Ajustando la calidad a tu equipo…": "Tuning quality for your device…", "Versión liviana: este navegador no tiene aceleración gráfica.": "Light version: this browser has no graphics acceleration.", "Ver en 3D igual": "View in 3D anyway", "Listo": "Ready", "FILA ": "ROW ", "SALA 1 · DATA CENTER": "ROOM 1 · DATA CENTER", "SALA 1 · BIENVENIDA": "ROOM 1 · WELCOME", "AGUA POTABLE · RED DE SUCURSALES": "AGUA POTABLE · BRANCH NETWORK", "/ 21 en línea": "/ 21 online", "INVENTARIO": "INVENTORY", "PROYECTOS": "PROJECTS", "FORMACIÓN": "EDUCATION", "Tráfico": "Traffic", "Latencia": "Latency", "Pérdida de paquetes": "Packet loss", "Sesiones BGP": "BGP sessions", "Temperatura de sala": "Room temperature", "Tickets abiertos": "Open tickets", "Hola, soy Enzo": "Hi, I'm Enzo", "Bienvenido a mi datacenter": "Welcome to my data center", "Jugar: resolvé un incidente": "Play: fix an incident", "INCIDENTE CRÍTICO": "CRITICAL INCIDENT", "Un servidor dejó de responder. Hacé clic en el rack con la alarma roja.": "A server stopped responding. Click the rack with the red alarm.", "Ese no es: buscá el rack con la luz roja.": "Not that one: look for the rack with the red light.", "Rack {r}: alarma «link down» en el puerto 12. Qué hacés?": "Rack {r}: “link down” alarm on port 12. What do you do?", "Reiniciar el servidor": "Restart the server", "Revisar el enlace del puerto 12": "Check the link on port 12", "Escalar al proveedor": "Escalate to the provider", "Eso no lo resuelve: el servidor responde, lo que falla es el enlace.": "That won't fix it: the server is up, the link is what's failing.", "Todavía no: primero revisá lo que está a tu alcance.": "Not yet: first check what's within your reach.", "Incidente resuelto en {s} s": "Incident resolved in {s} s", "En el NOC de Canal 4 resolví incidentes críticos en un tiempo promedio de 10 minutos.": "At Canal 4's NOC I resolved critical incidents in an average of 10 minutes.", "Se cortó el servicio. Probá de nuevo.": "The service went down. Try again.", "Jugar de nuevo": "Play again", "Seguir el recorrido": "Continue the tour", "Salir": "Exit", "Sonido: sí": "Sound: on", "Sonido: no": "Sound: off", "Ver en 1 minuto ▶": "Watch in 1 minute ▶", "Detener": "Stop"};
+  const EN = {"Vista aérea": "Aerial view", "SALA DE SERVIDORES · VISTA AÉREA": "SERVER ROOM · AERIAL VIEW", "Freelance · cableado": "Freelance · cabling", "FILA A · PATCH PANEL": "ROW A · PATCH PANEL", "Todo empieza en el cable": "It all starts with the cable", "Agua Potable · pasillo frío": "Agua Potable · cold aisle", "FILA C · PASILLO FRÍO": "ROW C · COLD AISLE", "De caerse cada 30 minutos a 99% de disponibilidad": "From outages every 30 minutes to 99% availability", "Accenture · staging": "Accenture · staging", "STAGING · MESA DE MIGRACIÓN": "STAGING · MIGRATION BENCH", "Un equipo de 4, rotaciones de 14 días": "A team of 4, 14-day rotations", "Canal 4 · NOC": "Canal 4 · NOC", "NOC · PARED DE MONITOREO": "NOC · MONITORING WALL", "Más de 50.000 abonados, 24/7": "50,000+ subscribers, 24/7", "BEXCA · rack nuevo": "BEXCA · new rack", "RACK NUEVO · BEXCA": "NEW RACK · BEXCA", "Mi propia empresa": "My own company", "Inventario": "Inventory", "RACK DE INVENTARIO": "INVENTORY RACK", "Inventario de herramientas": "Tool inventory", "Proyectos": "Projects", "RACK DE PROYECTOS": "PROJECTS RACK", "Formación y contacto": "Education and contact", "SALIDA · FORMACIÓN Y CONTACTO": "EXIT · EDUCATION AND CONTACT", "de disponibilidad, partiendo de caídas cada 30 minutos": "availability, starting from outages every 30 minutes", "en la factura de conectividad": "on the connectivity bill", "sucursales en la red que supervisé": "branch offices in the network I supervised", "promedio en incidentes críticos": "average on critical incidents", "Ver 1 logro más": "See 1 more achievement", "Ver {n} logros más": "See {n} more achievements", "Leer perfil": "Read profile", "Leer más": "Read more", "Tocá a la derecha para avanzar · deslizá hacia arriba para leer": "Tap the right side to move on · swipe up to read", "Las herramientas con las que trabajo, primero infraestructura y operación.": "The tools I work with, infrastructure and operations first.", "isitmyisp y {n} proyectos más.": "isitmyisp and {n} more projects.", "Títulos, cursos y contacto.": "Degrees, courses and contact.", "Perfil": "Profile", "Entrar a la sala →": "Enter the room →", "Descargar CV (PDF)": "Download CV (PDF)", "Ver perfil completo": "See full profile", "Deslizá sobre la sala o usá las flechas": "Swipe over the room or use the arrows", "Rueda, flechas, números o el plano": "Wheel, arrows, numbers or the floor plan", "Ordenadas como en un rack: primero infraestructura y operación": "Arranged like a rack: infrastructure and operations first", "{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack": "{n} projects · the three main ones first; hover each one to find it in the rack", "Ver los otros {n} proyectos": "See the other {n} projects", "Más repositorios en": "More repositories at", "TÍTULO UNIVERSITARIO": "UNIVERSITY DEGREE", "TECNICATURA": "TECHNICAL DEGREE", "CURSOS Y FORMACIÓN": "COURSES AND TRAINING", "CONTACTO": "CONTACT", "ver certificado": "see certificate", "CV en PDF (español)": "CV in PDF (Spanish)", "CV en PDF (inglés)": "CV in PDF (English)", "ASCENSO INTERNO · ANTES, EN EL MISMO ORGANISMO": "INTERNAL PROMOTION · BEFORE, AT THE SAME ORGANIZATION", "Ascendí desde Fullstack Developer Jr. a Encargado de Infraestructura TI.": "Promoted from Fullstack Developer Jr. to IT Infrastructure Lead.", "ACCESO · SALA 1": "ACCESS · ROOM 1", "Fin del recorrido": "End of the tour", "Volver al recorrido": "Back to the tour", "Modo libre": "Free mode", "Joystick para caminar · arrastrá para mirar": "Joystick to walk · drag to look", "Mouse para mirar · WASD para caminar · Shift corre · E para ver una zona · Esc suelta el mouse": "Mouse to look · WASD to walk · Shift to run · E to view a zone · Esc releases the mouse", "Acercate a un cartel y tocá «Ver» para abrir su contenido": "Walk up to a sign and tap “View” to open it", "Acercate a un cartel y apretá E (o hacé clic) para abrir su contenido": "Walk up to a sign and press E (or click) to open it", "Mouse para mirar · WASD o flechas para caminar · Shift corre · Esc suelta el mouse": "Mouse to look · WASD or arrows to walk · Shift to run · Esc releases the mouse", "Hacé clic en la sala para mirar con el mouse · Esc otra vez para volver al recorrido": "Click the room to look with the mouse · Esc again to go back to the tour", "Arrastrá sobre la sala para mirar · WASD o flechas para caminar · Esc para volver al recorrido": "Drag over the room to look · WASD or arrows to walk · Esc to go back to the tour","Etapa": "Stop", "de": "of", "Redes e Infraestructura IT": "Networks and IT Infrastructure", "CV PDF": "CV PDF", "Contacto": "Contact", "Etapas": "Stops", "Cerrar": "Close", "Cerrar · E o Esc": "Close · E or Esc", "ETAPAS DEL RECORRIDO": "TOUR STOPS", "PLANO DE LA SALA": "FLOOR PLAN", "Sensibilidad": "Sensitivity", "Calidad": "Quality", "Auto": "Auto", "Alta": "High", "Media": "Medium", "Baja": "Low", "Mínima": "Minimum", "Ver": "View", "Correr": "Run", "Girá el teléfono para jugar mejor": "Rotate your phone for a better experience", "Seguir así": "Keep portrait", "Encendiendo la sala…": "Powering up the room…", "Cargando el motor 3D…": "Loading the 3D engine…", "Armando la sala…": "Building the room…", "Preparando los materiales…": "Preparing materials…", "Ajustando la calidad a tu equipo…": "Tuning quality for your device…", "Versión liviana: este navegador no tiene aceleración gráfica.": "Light version: this browser has no graphics acceleration.", "Ver en 3D igual": "View in 3D anyway", "Listo": "Ready", "FILA ": "ROW ", "SALA 1 · DATA CENTER": "ROOM 1 · DATA CENTER", "SALA 1 · BIENVENIDA": "ROOM 1 · WELCOME", "AGUA POTABLE · RED DE SUCURSALES": "AGUA POTABLE · BRANCH NETWORK", "/ 21 en línea": "/ 21 online", "INVENTARIO": "INVENTORY", "PROYECTOS": "PROJECTS", "FORMACIÓN": "EDUCATION", "Tráfico": "Traffic", "Latencia": "Latency", "Pérdida de paquetes": "Packet loss", "Sesiones BGP": "BGP sessions", "Temperatura de sala": "Room temperature", "Tickets abiertos": "Open tickets", "Hola, soy Enzo": "Hi, I'm Enzo", "Bienvenido a mi datacenter": "Welcome to my data center", "Jugar: resolvé un incidente": "Play: fix an incident", "INCIDENTE CRÍTICO": "CRITICAL INCIDENT", "Un servidor dejó de responder. Hacé clic en el rack con la alarma roja.": "A server stopped responding. Click the rack with the red alarm.", "Ese no es: buscá el rack con la luz roja.": "Not that one: look for the rack with the red light.", "Rack {r}: alarma «link down» en el puerto 12. Qué hacés?": "Rack {r}: “link down” alarm on port 12. What do you do?", "Reiniciar el servidor": "Restart the server", "Revisar el enlace del puerto 12": "Check the link on port 12", "Escalar al proveedor": "Escalate to the provider", "Eso no lo resuelve: el servidor responde, lo que falla es el enlace.": "That won't fix it: the server is up, the link is what's failing.", "Todavía no: primero revisá lo que está a tu alcance.": "Not yet: first check what's within your reach.", "Incidente resuelto en {s} s": "Incident resolved in {s} s", "En el NOC de Canal 4 resolví incidentes críticos en un tiempo promedio de 10 minutos.": "At Canal 4's NOC I resolved critical incidents in an average of 10 minutes.", "Se cortó el servicio. Probá de nuevo.": "The service went down. Try again.", "Jugar de nuevo": "Play again", "Seguir el recorrido": "Continue the tour", "Salir": "Exit", "Sonido: sí": "Sound: on", "Sonido: no": "Sound: off", "Ver en 1 minuto ▶": "Watch in 1 minute ▶", "Detener": "Stop", "SALIDA": "EXIT", "CURSOS": "COURSES", "INSIGNIA · CREDLY": "BADGE · CREDLY", "EN CURSO": "IN PROGRESS", "CURSO": "COURSE", "CCNA y CCNP": "CCNA and CCNP", "Beca NetDreamTeam": "NetDreamTeam scholarship", "FCP Fibras Ópticas · DCS": "FCP Optical Fiber · DCS", "Lightera (ex Furukawa)": "Lightera (formerly Furukawa)"};
   const t = (k) => (LANG === "en" && EN[k] !== undefined ? EN[k] : k);
   const L2 = (es, en) => (LANG === "en" ? en : es);
   const loader = document.getElementById("loader");
@@ -1400,78 +1400,136 @@ function start() {
     m.position.set(x, HALL_H / 2, z); m.rotation.y = ry; m.receiveShadow = true; scene.add(m);
     contactShadow(len, 1.0, x, z, Math.abs(ry) === Math.PI / 2 ? Math.PI / 2 : 0);
   }
-  hallWall(22, 0, -9, 0); hallWall(22, 0, 11, Math.PI); hallWall(11.4, -11, -3.3, Math.PI / 2); hallWall(2.4, -11, 9.8, Math.PI / 2);
-  { // pared alrededor de la ventana (z 3.6..7.4, y 0.9..3.1)
-    const wm = std({ color: 0x0f1a2b, roughness: 0.7, metalness: 0.15 });
-    const piece = (h, y) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(6.2, h), wm); m.position.set(-11, y, 5.5); m.rotation.y = Math.PI / 2; scene.add(m); };
-    piece(0.35, 0.175); piece(HALL_H - 3.75, 3.75 + (HALL_H - 3.75) / 2);
-    contactShadow(6.2, 1.0, -11, 5.5, Math.PI / 2);
-  } hallWall(20, 11, 1, -Math.PI / 2);
+  // pared sur: entre x 5.0 y 9.2 queda el frente vidriado de la salida (oeste y este ciegas)
+  const EX0 = 5.0, EX1 = 9.2, GH = 3.45, DX0 = 7.3, DX1 = 8.3, DH = 2.4, OX = (EX0 + EX1) / 2, OZ = 11;
+  hallWall(22, 0, -9, 0); hallWall(EX0 + 11, (EX0 - 11) / 2, 11, Math.PI); hallWall(11 - EX1, (EX1 + 11) / 2, 11, Math.PI);
+  hallWall(20, -11, 1, Math.PI / 2); hallWall(20, 11, 1, -Math.PI / 2);
+  { const t = wallTex.clone(); t.needsUpdate = true; t.repeat.set((EX1 - EX0) / 8, (HALL_H - GH) / HALL_H); t.offset.y = GH / HALL_H;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(EX1 - EX0, HALL_H - GH), std({ map: t, roughness: 0.75, metalness: 0.15, envMapIntensity: 0.3 }));
+    m.position.set(OX, (GH + HALL_H) / 2, 11); m.rotation.y = Math.PI; scene.add(m); }
   const colMat = std({ color: 0x0f1a2b, roughness: 0.6, metalness: 0.3 });
-  for (const x of [-8.2, -2.7, 2.8, 8.3]) { box(0.5, HALL_H, 0.36, colMat, x, HALL_H / 2, -8.82); box(0.5, HALL_H, 0.36, colMat, x, HALL_H / 2, 10.82); }
+  for (const x of [-8.2, -2.7, 2.8, 8.3]) { box(0.5, HALL_H, 0.36, colMat, x, HALL_H / 2, -8.82); if (x < EX0) box(0.5, HALL_H, 0.36, colMat, x, HALL_H / 2, 10.82); }
   for (const z of [-6.5, -1.0]) { box(0.36, HALL_H, 0.5, colMat, -10.82, HALL_H / 2, z); }
   box(0.36, HALL_H, 0.5, colMat, 10.82, HALL_H / 2, -6.5); box(0.36, HALL_H, 0.5, colMat, 10.82, HALL_H / 2, -1.0);
   { const s = sign(UI.t("SALA 1 · DATA CENTER"), 2.2, 0.32); s.position.set(-2.1, 3.45, -8.98); scene.add(s); }
-  /* ---------- afuera: el salar visto desde lo alto, en 3D ---------- */
+  /* ---------- afuera: la Quebrada, del otro lado de la salida ---------- */
+  // Jujuy como origen, no como lugar de trabajo: cerros de franjas de colores, valle seco y cardones.
+  // Nada se ve desde la parada de Escala (mira al oeste) ni desde la vista aérea (outside se oculta arriba del techo).
   const outside = new THREE.Group(); scene.add(outside);
-  const GY = -3.2, HAZE = new THREE.Color(0xe6ad86), SALT = new THREE.Color(0xe7e0d8);
-  const fade = (c, d) => c.clone().lerp(HAZE, Math.pow(clamp((d - 25) / 520), 0.8) * 0.62);
+  const GY = -0.06, HAZE = new THREE.Color(0xc6d4e2);
+  const fade = (c, d) => c.clone().lerp(HAZE, Math.pow(clamp((d - 30) / 560), 0.75) * 0.72);
+  const pk = (t) => Math.pow(1 - Math.abs(Math.sin(t)), 1.7);
   const backTex = tex(3072, 768, (g, w, h) => {
-    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#0a1636"); sky.addColorStop(0.5, "#2f4577"); sky.addColorStop(0.78, "#9f6a62"); sky.addColorStop(0.92, "#e9a774"); sky.addColorStop(1, "#f6c896");
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, "#1d4d9a"); sky.addColorStop(0.5, "#4f86cc"); sky.addColorStop(0.84, "#a4c3e6"); sky.addColorStop(0.97, "#dbe6f0");
     g.fillStyle = sky; g.fillRect(0, 0, w, h);
-    g.fillStyle = "rgba(255,255,255,.8)"; for (let i = 0; i < 140; i++) g.fillRect(rnd() * w, rnd() * h * 0.33, 1.6, 1.6);
-    const sun = g.createRadialGradient(w * 0.6, h * 0.95, 0, w * 0.6, h * 0.95, 260); sun.addColorStop(0, "rgba(255,214,160,.85)"); sun.addColorStop(1, "rgba(255,180,120,0)"); g.fillStyle = sun; g.fillRect(0, 0, w, h);
-    const ridge = (base, amp, col, k, snow) => {
-      const pts = []; g.beginPath(); g.moveTo(0, h);
-      const pk = (t) => Math.pow(1 - Math.abs(Math.sin(t)), 1.7);
-      for (let x = 0; x <= w; x += 4) { const y = base - amp * (0.6 * pk(x * 0.0042 + k) + 0.28 * pk(x * 0.0125 + k * 2.1) + 0.12 * pk(x * 0.041 + k * 3.7)); pts.push([x, y]); g.lineTo(x, y); }
-      g.lineTo(w, h); g.fillStyle = col; g.fill();
-      if (snow) { g.fillStyle = "rgba(244,238,238,.92)"; for (const [x, y] of pts) if (y < base - amp * 0.62) g.fillRect(x, y, 4, (base - amp * 0.62 - y) * 0.7 + 2); }
-      const sh = g.createLinearGradient(0, base - amp, 0, base); sh.addColorStop(0, "rgba(255,190,150,.10)"); sh.addColorStop(1, "rgba(0,0,0,.18)"); g.fillStyle = sh; g.beginPath(); g.moveTo(0, h); for (const [x, y] of pts) g.lineTo(x, y); g.lineTo(w, h); g.fill();
-    };
-    ridge(h * 0.975, 150, "#5a4a6e", 0.7, true); ridge(h * 0.978, 96, "#7a5568", 2.2, false); ridge(h * 0.982, 54, "#9a6a5a", 4.1, false); ridge(h * 0.986, 26, "#b88466", 1.9, false);
+    for (let i = 0; i < 26; i++) { const x = rnd() * w, y = h * (0.3 + rnd() * 0.42), r = 90 + rnd() * 260;
+      const c = g.createRadialGradient(x, y, 0, x, y, r); c.addColorStop(0, "rgba(255,255,255,.32)"); c.addColorStop(1, "rgba(255,255,255,0)");
+      g.save(); g.translate(x, y); g.scale(1, 0.16); g.fillStyle = c; g.fillRect(-r, -r, r * 2, r * 2); g.restore(); }
+    const base = h * 0.967; // y = 0 en el cilindro
+    const ridge = (amp, col, k) => { g.beginPath(); g.moveTo(0, h);
+      for (let x = 0; x <= w; x += 4) g.lineTo(x, base - amp * (0.25 + 0.5 * pk(x * 0.0035 + k) + 0.25 * pk(x * 0.011 + k * 2.3)));
+      g.lineTo(w, h); g.fillStyle = col; g.fill(); };
+    ridge(300, "#a9b6d2", 0.6); ridge(210, "#929dc0", 2.4);
   });
-  const back = new THREE.Mesh(new THREE.CylinderGeometry(560, 560, 400, 96, 1, true, Math.PI * 0.97, Math.PI * 1.06), new THREE.MeshBasicMaterial({ map: backTex, fog: false, side: THREE.BackSide }));
-  back.position.set(-11, GY - 10 + 200, 5.5); outside.add(back);
-  const groundGeo = new THREE.PlaneGeometry(600, 1240, 48, 80); groundGeo.rotateX(-Math.PI / 2); groundGeo.translate(-11.2 - 300, GY, 5.5);
-  { const pos = groundGeo.attributes.position, col = [];
-    for (let i = 0; i < pos.count; i++) { const d = Math.hypot(pos.getX(i) + 11, pos.getZ(i) - 5.5); const c = fade(SALT.clone().multiplyScalar(0.9 + rnd() * 0.1), d); col.push(c.r, c.g, c.b); }
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(560, 560, 300, 96, 1, true, -Math.PI * 0.53, Math.PI * 1.06), new THREE.MeshBasicMaterial({ map: backTex, fog: false, side: THREE.BackSide }));
+  back.position.set(OX, 140, OZ); outside.add(back);
+  // piso del valle: tierra seca con variación y grava fina repetida
+  const gravel = tex(256, 256, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); for (let i = 0; i < 900; i++) { const s = 0.55 + rnd() * 0.45; g.fillStyle = `rgba(${90 * s | 0},${74 * s | 0},${60 * s | 0},${0.12 + rnd() * 0.2})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 2); } }, [140, 72]);
+  const groundGeo = new THREE.PlaneGeometry(1400, 720, 56, 36); groundGeo.rotateX(-Math.PI / 2); groundGeo.translate(OX, -0.04, OZ + 360.5);
+  { const pos = groundGeo.attributes.position, col = [], A = new THREE.Color(0xb79b76), B = new THREE.Color(0x9c8a66);
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), d = Math.hypot(x - OX, z - OZ);
+      const c = fade(A.clone().lerp(B, 0.5 + 0.5 * Math.sin(x * 0.03 + rnd()) * Math.cos(z * 0.025)).multiplyScalar(0.92 + rnd() * 0.1), d); col.push(c.r, c.g, c.b); }
     groundGeo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); }
-  const crustTex = tex(256, 256, (g, w, h) => { g.fillStyle = "#ffffff"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(120,110,105,.35)"; g.lineWidth = 1.2; for (let i = 0; i < 70; i++) { let x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (rnd() - 0.5) * 50; y += (rnd() - 0.5) * 50; g.lineTo(x, y); } g.stroke(); } }, [90, 240]);
-  outside.add(new THREE.Mesh(groundGeo, new THREE.MeshBasicMaterial({ map: crustTex, vertexColors: true, fog: false })));
-  // piletas de evaporación: cada una con su tono y un brillo de cielo en el borde lejano
-  const PCOL = [0x3fc7bd, 0x2aa7a8, 0x6fd0a0, 0x2f8fb0, 0x9ccf6e, 0x5bb8cf, 0xcfc265].map((c) => new THREE.Color(c));
-  const pondGeos = [];
-  for (let r = 0; r < 10; r++) for (let c = -6; c <= 6; c++) {
-    if (rnd() < 0.07) continue;
-    const pw = 46, pd = 30, x = -40 - r * (pw + 6), z = 5.5 + c * (pd + 5) + (r % 2) * 9;
-    const g = new THREE.PlaneGeometry(pw, pd, 1, 1); g.rotateX(-Math.PI / 2); g.translate(x, GY + 0.06, z);
-    const d = Math.hypot(x + 11, z - 5.5), base = PCOL[(r * 5 + c + 60) % PCOL.length].clone().multiplyScalar(0.82 + rnd() * 0.25);
-    const cNear = fade(base, d), cFar = fade(base.clone().lerp(new THREE.Color(0xf6d8c0), 0.32), d + 30);
-    const col = [], pos = g.attributes.position; for (let i = 0; i < pos.count; i++) { const cc = pos.getX(i) < x ? cFar : cNear; col.push(cc.r, cc.g, cc.b); }
-    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); pondGeos.push(g);
+  outside.add(new THREE.Mesh(groundGeo, new THREE.MeshBasicMaterial({ map: gravel, vertexColors: true, fog: false })));
+  // lecho seco del río, que se pierde por el valle
+  { const N = 70, pts = [], col = [], idx = [], C = new THREE.Color(0xd3cbbb);
+    for (let i = 0; i <= N; i++) { const s = 26 + i * 3.2, xc = OX + s * 0.15 + 9 * Math.sin(s * 0.03), hw = 5 + s * 0.035;
+      for (const e of [-1, 1]) { pts.push(xc + e * hw, -0.03, OZ + s); const c = fade(C, s); col.push(c.r, c.g, c.b); } }
+    for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+    outside.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))); }
+  // cerros: bandas curvas alrededor de la salida, con estratos plegados y cárcavas pintados en un canvas
+  const STRATA = ["#7d4650", "#a8574a", "#c98a55", "#d9b77a", "#e6d6b4", "#9aa07a", "#b9838c", "#8a6a5e", "#6b5a73", "#c7a28a"];
+  function hills({ R, depth, hMin, hMax, gap, k, haze }) {
+    const N = 200, M = 8, th0 = -1.75, th1 = 1.75, Hm = hMax * 1.05;
+    const prof = (t) => 0.55 * pk(t * 4.2 + k) + 0.3 * pk(t * 9.7 + k * 2.1) + 0.15 * pk(t * 23 + k * 3.3);
+    const hAt = (t) => (hMin + (hMax - hMin) * prof(t)) * (1 - gap.d * Math.exp(-Math.pow((t - gap.at) / gap.w, 2)));
+    const pos = [], uv = [], col = [], idx = [];
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, t = th0 + (th1 - th0) * u, hh = hAt(t), dh = (hAt(t + 0.004) - hh) / 0.004, r0 = R * (1 + 0.06 * Math.sin(t * 6 + k));
+      const lit = clamp(0.95 - dh * 0.012, 0.72, 1.12); // laderas que miran al sol (oeste), más claras
+      for (let j = 0; j <= M; j++) { const v = j / M, y = hh * v, r = r0 + depth * v;
+        pos.push(OX + r * Math.sin(t), GY + y, OZ + r * Math.cos(t)); uv.push(u, y / Hm); const s = lit * (0.78 + 0.22 * v); col.push(s, s, s); }
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx);
+    const t = tex(2048, 512, (g2, w, h) => {
+      g2.fillStyle = STRATA[0]; g2.fillRect(0, 0, w, h);
+      const f1 = (Math.PI * 2) / (600 + rnd() * 300), f2 = (Math.PI * 2) / (150 + rnd() * 60), p1 = rnd() * 6, p2 = rnd() * 6;
+      const fold = (x) => h * 0.22 * Math.sin(x * f1 + p1) + h * 0.05 * Math.sin(x * f2 + p2);
+      let off = h * 1.35, ci = Math.floor(rnd() * STRATA.length);
+      while (off > -h * 0.4) { const th = h * (0.035 + rnd() * 0.085), tilt = (rnd() - 0.5) * 0.06 - 0.12;
+        g2.beginPath(); for (let x = 0; x <= w; x += 8) g2.lineTo(x, off + fold(x) + tilt * x); for (let x = w; x >= 0; x -= 8) g2.lineTo(x, off - th + fold(x) + tilt * x);
+        ci = (ci + 1 + Math.floor(rnd() * 3)) % STRATA.length; g2.fillStyle = STRATA[ci]; g2.fill(); off -= th; }
+      for (let i = 0; i < 260; i++) { const x = rnd() * w, top = h * (0.15 + rnd() * 0.6), wd = 3 + rnd() * 9, sway = (rnd() - 0.5) * 30;
+        g2.fillStyle = `rgba(40,22,24,${0.12 + rnd() * 0.16})`; g2.beginPath(); g2.moveTo(x - wd, h); g2.lineTo(x + wd, h); g2.lineTo(x + sway, top); g2.fill();
+        g2.fillStyle = `rgba(255,236,214,${0.05 + rnd() * 0.07})`; g2.beginPath(); g2.moveTo(x - wd * 2.2, h); g2.lineTo(x - wd, h); g2.lineTo(x + sway - 2, top); g2.fill(); }
+      const sh = g2.createLinearGradient(0, h, 0, h * 0.55); sh.addColorStop(0, "rgba(60,44,34,.38)"); sh.addColorStop(1, "rgba(60,44,34,0)"); g2.fillStyle = sh; g2.fillRect(0, 0, w, h);
+      g2.fillStyle = `rgba(198,212,226,${haze})`; g2.fillRect(0, 0, w, h);
+    });
+    outside.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, vertexColors: true, fog: false, side: THREE.DoubleSide })));
   }
-  outside.add(new THREE.Mesh(mergeGeometries(pondGeos), new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })));
-  // planta, camino y luces de faena
-  const pg = [], pb = (w, h, d, x, y, z) => { const g = new THREE.BoxGeometry(w, h, d); g.translate(x, y, z); pg.push(g); };
-  pb(24, 8, 15, -150, GY + 4, 92); pb(15, 5, 11, -165, GY + 2.5, 70); pb(7, 16, 7, -138, GY + 8, 78); pb(40, 3, 6, -120, GY + 1.5, 108);
-  for (let k = 0; k < 5; k++) { const g = new THREE.CylinderGeometry(3.2, 3.2, 7, 18); g.translate(-128 - k * 8, GY + 3.5, 115); pg.push(g); }
-  outside.add(new THREE.Mesh(mergeGeometries(pg), new THREE.MeshLambertMaterial({ color: fade(new THREE.Color(0x9aa3ad), 150), fog: false })));
-  { const road = new THREE.PlaneGeometry(5, 175); road.rotateX(-Math.PI / 2); road.rotateY(-0.62); road.translate(-82, GY + 0.08, 58); outside.add(new THREE.Mesh(road, new THREE.MeshBasicMaterial({ color: fade(new THREE.Color(0x8c7f74), 90), fog: false }))); }
-  { const lt = tex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,230,190,1)"); gr.addColorStop(0.3, "rgba(255,180,110,.6)"); gr.addColorStop(1, "rgba(255,160,90,0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
-    const pts = []; for (let i = 0; i < 40; i++) pts.push(-120 - rnd() * 60, GY + 1 + rnd() * 12, 60 + rnd() * 60);
-    for (let i = 0; i < 14; i++) pts.push(-45 - i * 8.5, GY + 0.8, 26 + i * 4.2);
-    const gg = new THREE.BufferGeometry(); gg.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
-    outside.add(new THREE.Points(gg, new THREE.PointsMaterial({ size: 4.5, map: lt, color: new THREE.Color(1.8, 1.3, 0.85), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }))); }
-  // marco del ventanal, vidrio y luz cálida que entra
-  const winGlass = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 3.4), std({ color: 0xbfdcff, transparent: true, opacity: 0.05, roughness: 0.04, metalness: 0.1, depthWrite: false, envMapIntensity: 0.9 }));
-  winGlass.position.set(-10.99, 2.05, 5.5); winGlass.rotation.y = Math.PI / 2; scene.add(winGlass);
-  const mull = std({ color: 0x18222f, metalness: 0.85, roughness: 0.3 });
-  for (const z of [2.4, 3.95, 5.5, 7.05, 8.6]) box(0.09, 3.4, 0.07, mull, -10.97, 2.05, z);
-  box(0.09, 0.08, 6.27, mull, -10.97, 3.75, 5.5); box(0.32, 0.06, 6.27, mull, -10.86, 0.35, 5.5);
+  hills({ R: 230, depth: 110, hMin: 26, hMax: 96, gap: { at: 0.12, w: 0.2, d: 0.62 }, k: 2.6, haze: 0.34 });
+  hills({ R: 96, depth: 64, hMin: 12, hMax: 48, gap: { at: 0.16, w: 0.24, d: 1.0 }, k: 0.9, haze: 0.07 });
+  // cardones: tronco con dos brazos, costillas facetadas y sombreado horneado
+  { const parts = [], add = (g) => parts.push(g.toNonIndexed());
+    const tr = new THREE.CylinderGeometry(0.27, 0.33, 4.2, 9, 3); tr.translate(0, 2.1, 0); add(tr);
+    const cap = new THREE.SphereGeometry(0.27, 9, 3, 0, Math.PI * 2, 0, Math.PI / 2); cap.translate(0, 4.2, 0); add(cap);
+    for (const [s, y0, len] of [[1, 1.5, 1.5], [-1, 2.2, 1.05]]) {
+      const a = new THREE.CylinderGeometry(0.17, 0.19, 0.56, 9); a.rotateZ(Math.PI / 2); a.translate(s * 0.44, y0, 0); add(a);
+      const b = new THREE.CylinderGeometry(0.17, 0.19, len, 9); b.translate(s * 0.72, y0 + len / 2 - 0.06, 0); add(b);
+      const c = new THREE.SphereGeometry(0.17, 9, 3, 0, Math.PI * 2, 0, Math.PI / 2); c.translate(s * 0.72, y0 + len - 0.06, 0); add(c); }
+    const geo = mergeGeometries(parts); geo.deleteAttribute("uv"); geo.computeVertexNormals();
+    const n = geo.attributes.normal, col = [], sun = new THREE.Vector3(0.55, 0.62, -0.56).normalize(), base = new THREE.Color(0x5f7444);
+    for (let i = 0; i < n.count; i++) { const l = 0.42 + 0.7 * Math.max(0, n.getX(i) * sun.x + n.getY(i) * sun.y + n.getZ(i) * sun.z); col.push(base.r * l, base.g * l, base.b * l); }
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    const list = []; for (let i = 0; i < 400 && list.length < 70; i++) { const t = (rnd() - 0.5) * 2.6, r = 24 + Math.pow(rnd(), 0.8) * 80, x = OX + r * Math.sin(t), z = OZ + r * Math.cos(t);
+      const s = z - OZ, xc = OX + s * 0.15 + 9 * Math.sin(s * 0.03); if (Math.abs(x - xc) < 9 + s * 0.035) continue; list.push([x, z, r]); }
+    const cm = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false }), list.length), tint = new THREE.Color();
+    list.forEach(([x, z, r], i) => { const sc = 0.5 + rnd() * 0.55; dummy.position.set(x, GY, z); dummy.rotation.set(0, rnd() * 6.28, 0); dummy.scale.setScalar(sc); dummy.updateMatrix(); cm.setMatrixAt(i, dummy.matrix);
+      const k = Math.pow(clamp((r - 20) / 520), 0.75) * 0.72; tint.setRGB(1 - k + k * HAZE.r / base.r * 0.9, 1 - k + k * HAZE.g / base.g * 0.9, 1 - k + k * HAZE.b / base.b * 0.9); cm.setColorAt(i, tint); });
+    outside.add(cm); }
+  // vereda de hormigón al pie del vidrio
+  { const pt = tex(256, 256, (g, w, h) => { g.fillStyle = "#b8b2a8"; g.fillRect(0, 0, w, h); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(90,84,76,${rnd() * 0.12})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); } g.strokeStyle = "rgba(70,64,58,.55)"; g.lineWidth = 3; g.strokeRect(1.5, 1.5, w - 3, h - 3); }, [(EX1 - EX0 + 4) / 1.2, 5 / 1.2]);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(EX1 - EX0 + 4, 5), new THREE.MeshBasicMaterial({ map: pt, color: new THREE.Color(0.9, 0.88, 0.84), fog: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+    p.rotation.x = -Math.PI / 2; p.position.set(OX, -0.02, OZ + 2.5); outside.add(p); }
+  // el frente vidriado: carpintería, puerta con barral antipánico, cartel de salida y lector de credencial
+  const exitGlass = new THREE.Mesh(new THREE.PlaneGeometry(EX1 - EX0, GH), std({ color: 0xcfe4ff, transparent: true, opacity: 0.06, roughness: 0.04, metalness: 0.1, depthWrite: false, envMapIntensity: 0.9 }));
+  exitGlass.position.set(OX, GH / 2, 10.99); exitGlass.rotation.y = Math.PI; scene.add(exitGlass);
+  const mull = std({ color: 0x1c2734, metalness: 0.85, roughness: 0.3 });
+  const alu = std({ color: 0x8a9bb0, metalness: 0.85, roughness: 0.3 });
+  for (const [x, w] of [[EX0, 0.1], [6.15, 0.06], [DX0, 0.08], [DX1 + 0.08, 0.16], [EX1, 0.1]]) box(w, GH, 0.09, mull, x, GH / 2, 10.97);
+  box(EX1 - EX0, 0.1, 0.1, mull, OX, GH - 0.05, 10.97); box(EX1 - EX0, 0.06, 0.12, mull, OX, 0.03, 10.96); box(EX1 - EX0, 0.08, 0.09, mull, OX, DH + 0.04, 10.97);
+  { const cx = (DX0 + DX1) / 2, lw = DX1 - DX0 - 0.08;
+    for (const x of [DX0 + 0.06, DX1 - 0.06]) box(0.045, DH - 0.02, 0.05, alu, x, DH / 2, 10.95);
+    box(lw, 0.1, 0.05, alu, cx, 0.07, 10.95); box(lw, 0.05, 0.05, alu, cx, DH - 0.035, 10.95);
+    box(lw - 0.1, 0.045, 0.05, alu, cx, 1.0, 10.9); for (const x of [cx - lw / 2 + 0.07, cx + lw / 2 - 0.07]) box(0.05, 0.1, 0.09, mull, x, 1.0, 10.92);
+    const exitTex = tex(512, 180, (g, w, h) => { g.fillStyle = "#0b7a3e"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 6; g.strokeRect(8, 8, w - 16, h - 16);
+      g.fillStyle = "#ffffff"; g.lineCap = "round"; g.lineWidth = 13; g.strokeStyle = "#ffffff";
+      g.beginPath(); g.arc(78, 50, 14, 0, 7); g.fill(); g.beginPath(); g.moveTo(70, 70); g.lineTo(58, 112); g.moveTo(70, 70); g.lineTo(98, 92); g.moveTo(66, 82); g.lineTo(44, 86); g.moveTo(58, 112); g.lineTo(80, 128); g.moveTo(58, 112); g.lineTo(42, 144); g.moveTo(80, 128); g.lineTo(84, 150); g.stroke();
+      g.font = '800 86px "Archivo", sans-serif'; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(UI.t("SALIDA"), 300, 96);
+      g.beginPath(); g.moveTo(452, 70); g.lineTo(478, 96); g.lineTo(452, 122); g.stroke(); }); labels.push(exitTex);
+    const ex = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.21), std({ map: exitTex, emissiveMap: exitTex, emissive: 0xffffff, emissiveIntensity: 1.1, roughness: 0.5 }));
+    ex.position.set(cx, DH + 0.2, 10.9); ex.rotation.y = Math.PI; scene.add(ex); box(0.64, 0.25, 0.04, mull, cx, DH + 0.2, 10.93);
+    // lector de credencial, con su LED verde: el cierre del recorrido es una credencial de acceso
+    const rx = DX1 + 0.08, ry = 1.22; box(0.11, 0.16, 0.035, std({ color: 0x0c1118, metalness: 0.4, roughness: 0.45 }), rx, ry, 10.9);
+    box(0.07, 0.05, 0.004, std({ color: 0x2a3644, metalness: 0.2, roughness: 0.6 }), rx, ry - 0.02, 10.881);
+    box(0.03, 0.012, 0.006, hdr(0.4, 3.2, 1.2), rx, ry + 0.055, 10.88); }
   { const spillTex = tex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }); spillTex.colorSpace = THREE.NoColorSpace;
-    const spill = new THREE.Mesh(new THREE.PlaneGeometry(7.5, 4.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.62, 0.38), alphaMap: spillTex, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false }));
-    spill.rotation.x = -Math.PI / 2; spill.position.set(-9.4, 0.006, 5.5); spill.renderOrder = 4; scene.add(spill); }
+    const spill = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 4.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.9, 0.74), alphaMap: spillTex, transparent: true, opacity: 0.13, blending: THREE.AdditiveBlending, depthWrite: false }));
+    spill.rotation.x = -Math.PI / 2; spill.position.set(OX, 0.006, 10.2); spill.renderOrder = 4; scene.add(spill); }
+  // el vidrio solo deja ver afuera cuando entra en cuadro: así el paisaje no cuesta nada mirando al resto de la sala
+  const glassBox = new THREE.Box3(new THREE.Vector3(EX0, 0, 10.8), new THREE.Vector3(EX1, GH, 11.2)), exitFrus = new THREE.Frustum(), exitPV = new THREE.Matrix4();
   const ceilTex = tex(128, 128, (g, w, h) => { g.fillStyle = "#0a1220"; g.fillRect(0, 0, w, h); g.fillStyle = "#0d1626"; g.fillRect(4, 4, w - 8, h - 8); g.strokeStyle = "#05090f"; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4); }, [22 / 0.6, 20 / 0.6]);
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(22, 20), std({ map: ceilTex, roughness: 0.9, metalness: 0.1, envMapIntensity: 0.2 }));
   ceil.rotation.x = Math.PI / 2; ceil.position.set(0, HALL_H, 1); scene.add(ceil);
@@ -1528,7 +1586,6 @@ function start() {
   }
 
   // bandejas de aluminio con la fibra encendida, escalerilla y bajadas
-  const alu = std({ color: 0x8a9bb0, metalness: 0.85, roughness: 0.3 });
   for (const r of L.rows) { box(16.6, 0.06, 0.3, alu, -2.1, 2.55, r.z); box(16.4, 0.012, 0.05, hdr(0.25, 0.9, 1.7), -2.1, 2.59, r.z); }
   for (const x of [-10.6, 6.5]) box(0.3, 0.06, 7.5, alu, x, 2.55, -2.4);
   const ladder = std({ color: 0x2c3a4d, metalness: 0.7, roughness: 0.4 });
@@ -1797,34 +1854,47 @@ function start() {
     const sc = new THREE.Mesh(new THREE.PlaneGeometry(1.17, 0.66), new THREE.MeshBasicMaterial({ map: ispTex, color: new THREE.Color(0.72, 0.74, 0.78) })); sc.position.set(kx, 1.5, kz + 0.01); sc.rotation.y = Math.PI; scene.add(sc);
     const s = sign("ISITMYISP", 0.7, 0.14); s.position.set(kx, 1.98, kz + 0.04); s.rotation.y = Math.PI; scene.add(s);
     contactShadow(1.2, 0.9, kx, kz); }
-  // Formación: aparador con títulos enmarcados e insignias, iluminados contra la pared del frente
-  { const vx = 6.9, wz = 10.985; // pared del fondo, al final del pasillo recto: es la parada del cierre
-    box(2.6, 0.78, 0.46, std({ color: 0x1a1512, roughness: 0.55, metalness: 0.15 }), vx, 0.39, wz - 0.25);
-    box(2.64, 0.03, 0.48, std({ color: 0x1e1915, roughness: 0.7, metalness: 0.05, envMapIntensity: 0.2 }), vx, 0.795, wz - 0.25);
+  // Formación: aparador bajo contra el vidrio, al lado de la puerta. Títulos parados en sus marcos y una tarjeta de cursos honesta:
+  // una sola insignia (la de Credly, que existe) y el resto como cursos, sin medallones que parezcan certificaciones.
+  { const ax0 = 5.75, ax1 = 7.2, cx = (ax0 + ax1) / 2, z0 = 10.6, z1 = 10.92, cz = (z0 + z1) / 2, top = 0.81;
+    const wood = std({ color: 0x1a1512, roughness: 0.55, metalness: 0.15 }), groove = std({ color: 0x0a0807, roughness: 0.8, metalness: 0 });
+    box(ax1 - ax0, 0.78, z1 - z0, wood, cx, 0.39, cz); box(ax1 - ax0 + 0.04, 0.03, z1 - z0 + 0.02, std({ color: 0x1e1915, roughness: 0.7, metalness: 0.05, envMapIntensity: 0.2 }), cx, 0.795, cz);
+    for (const k of [1, 2]) box(0.008, 0.66, 0.004, groove, ax0 + (ax1 - ax0) * k / 3, 0.42, z0 - 0.002);
+    const pl = sign(UI.t("FORMACIÓN"), 0.46, 0.085); pl.position.set(cx, 0.62, z0 - 0.004); pl.rotation.y = Math.PI; scene.add(pl);
     const dipl = (e) => { const t = tex(900, 640, (g, w, h) => {
       g.fillStyle = "#f4efe4"; g.fillRect(0, 0, w, h); g.strokeStyle = "#b39a62"; g.lineWidth = 10; g.strokeRect(26, 26, w - 52, h - 52); g.lineWidth = 2; g.strokeRect(46, 46, w - 92, h - 92);
       g.textAlign = "center"; g.fillStyle = "#7a6a4a"; g.font = '600 26px "JetBrains Mono", monospace'; g.fillText(e.institution.toUpperCase().slice(0, 44), w / 2, 140);
       g.fillStyle = "#1b2433"; let fs = 60; g.font = `700 ${fs}px "Archivo", sans-serif`; while (g.measureText(e.degree).width > w - 140 && fs > 30) { fs -= 2; g.font = `700 ${fs}px "Archivo", sans-serif`; } g.fillText(e.degree, w / 2, 320);
       g.fillStyle = "#5b6b80"; g.font = '500 30px "Archivo", sans-serif'; g.fillText(e.period + (e.gpa ? " · " + e.gpa : ""), w / 2, 400);
       g.strokeStyle = "#b39a62"; g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2 - 160, 500); g.lineTo(w / 2 + 160, 500); g.stroke(); }); labels.push(t); return t; };
-    // el título universitario (APU) es el principal; la tecnicatura va más chica al costado
-    [[D.education[0], vx - 0.3, 1.86, 1.12], [D.education[1], vx + 0.82, 1.72, 0.6]].forEach(([e, x, y, w]) => {
-      if (!e) return; const h = w * 0.7;
-      box(w + 0.1, h + 0.1, 0.035, std({ color: 0x15120f, roughness: 0.4, metalness: 0.4 }), x, y, wz - 0.018);
-      const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: dipl(e), roughness: 0.85, metalness: 0, color: 0xd9d4ca, emissive: 0xffffff, emissiveIntensity: 0.06 })); p.position.set(x, y, wz - 0.037); p.rotation.y = Math.PI; scene.add(p);
-    });
-    const BADGES = [["CCNA", "ITN", "#1f6fb5"], ["CCNA", "CCNP", "#2a4f8a"], ["FCP", "FIBRA", "#b5631f"], ["CCNA", "UDEMY", "#5a3a8a"]];
-    BADGES.forEach(([a, b, col], k) => {
-      const t = tex(256, 256, (g, w, h) => { g.fillStyle = col; g.beginPath(); g.arc(128, 128, 124, 0, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 6; g.beginPath(); g.arc(128, 128, 104, 0, 7); g.stroke();
-        g.fillStyle = "#ffffff"; g.textAlign = "center"; g.font = '800 54px "Archivo", sans-serif'; g.fillText(a, 128, 128); g.font = '600 30px "Archivo", sans-serif'; g.fillText(b, 128, 170); }); labels.push(t);
-      const d = new THREE.Mesh(new THREE.CircleGeometry(0.13, 40), new THREE.MeshStandardMaterial({ map: t, roughness: 0.35, metalness: 0.3, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.25 }));
-      d.position.set(vx - 0.93 + k * 0.62, 1.12, wz - 0.012); d.rotation.y = Math.PI; scene.add(d);
-    });
-    const s = sign(UI.t("FORMACIÓN"), 0.9, 0.17); s.position.set(vx, 2.5, wz - 0.012); s.rotation.y = Math.PI; scene.add(s);
-    const wash = tex(128, 128, (g) => { const gr = g.createRadialGradient(64, 40, 0, 64, 64, 64); gr.addColorStop(0, "#fff"); gr.addColorStop(1, "#000"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }); wash.colorSpace = THREE.NoColorSpace;
-    const wm = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.82, 0.6), alphaMap: wash, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false });
-    for (const x of [vx - 0.3, vx + 0.82]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.8), wm); w.position.set(x, 1.9, wz - 0.005); w.rotation.y = Math.PI; scene.add(w); box(0.12, 0.05, 0.12, std({ color: 0x1d2a3d, metalness: 0.8, roughness: 0.3 }), x, HALL_H - 0.03, wz - 0.4); }
-    contactShadow(2.9, 1.0, vx, wz - 0.25); }
+    // marcos parados, apenas reclinados hacia el vidrio
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.2, Math.PI, 0, "YXZ")), up = new THREE.Vector3(0, 1, 0).applyQuaternion(q), nrm = new THREE.Vector3(0, 0, 1).applyQuaternion(q);
+    const frameMat = std({ color: 0x15120f, roughness: 0.4, metalness: 0.4 }), m4 = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1);
+    const stand = (w, h, x, z, map, emi) => {
+      const c = new THREE.Vector3(x, top, z).addScaledVector(up, h / 2 + 0.03);
+      const g = new THREE.BoxGeometry(w + 0.05, h + 0.05, 0.022); g.applyMatrix4(m4.compose(c, q, one)); addStatic(g, frameMat, 0);
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), std({ map, roughness: 0.85, metalness: 0, color: 0xd9d4ca, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: emi }));
+      p.position.copy(c).addScaledVector(nrm, 0.0115); p.quaternion.copy(q); scene.add(p); };
+    [[D.education[0], 0.52, 6.11], [D.education[1], 0.4, 6.62]].forEach(([e, w, x]) => { if (e) stand(w, w * 0.711, x, cz + 0.04, dipl(e), 0.1); });
+    const card = tex(600, 800, (g, w, h) => {
+      const rr = (x, y, ww, hh, r) => { g.beginPath(); g.roundRect(x, y, ww, hh, r); };
+      g.fillStyle = "#0c1626"; g.fillRect(0, 0, w, h); g.strokeStyle = "rgba(150,200,255,.55)"; g.lineWidth = 4; rr(14, 14, w - 28, h - 28, 18); g.stroke();
+      g.textAlign = "center"; g.fillStyle = "#8fb8e8"; g.font = '600 32px "JetBrains Mono", monospace'; g.fillText(UI.t("CURSOS"), w / 2, 78);
+      g.fillStyle = "#1f6fb5"; g.beginPath(); g.arc(w / 2, 210, 92, 0, 7); g.fill(); g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 5; g.beginPath(); g.arc(w / 2, 210, 76, 0, 7); g.stroke();
+      g.fillStyle = "#ffffff"; g.font = '800 46px "Archivo", sans-serif'; g.fillText("CCNA", w / 2, 210); g.font = '600 28px "Archivo", sans-serif'; g.fillText("ITN", w / 2, 248);
+      g.fillStyle = "#eaf2ff"; g.font = '700 32px "Archivo", sans-serif'; g.fillText("Introduction to Networks", w / 2, 346);
+      g.fillStyle = "#9fb3cc"; g.font = '500 25px "Archivo", sans-serif'; g.fillText("Cisco Networking Academy", w / 2, 382);
+      const pill = (txt, x, y, col, align) => { g.font = '700 19px "JetBrains Mono", monospace'; const tw = g.measureText(txt).width + 26, px = align === "c" ? x - tw / 2 : x - tw;
+        g.fillStyle = col; rr(px, y - 17, tw, 32, 16); g.fill(); g.fillStyle = "#06101c"; g.textAlign = "center"; g.fillText(txt, px + tw / 2, y + 6); return tw; };
+      pill(UI.t("INSIGNIA · CREDLY"), w / 2, 424, "#6fb6ff", "c");
+      g.strokeStyle = "rgba(150,200,255,.25)"; g.lineWidth = 2; g.beginPath(); g.moveTo(48, 470); g.lineTo(w - 48, 470); g.stroke();
+      [["EN CURSO", "#ffd27a", "CCNA y CCNP", "Beca NetDreamTeam"], ["CURSO", "#9fb3cc", "FCP Fibras Ópticas · DCS", "Lightera (ex Furukawa)"], ["CURSO", "#9fb3cc", "CCNA", "Udemy"]].forEach(([tag, col, a, b], i) => {
+        const y = 522 + i * 92, pw = pill(UI.t(tag), w - 44, y, col); let fs = 30; g.textAlign = "left"; g.fillStyle = "#eaf2ff";
+        do { g.font = `700 ${fs}px "Archivo", sans-serif`; fs -= 1; } while (g.measureText(UI.t(a)).width > w - 112 - pw && fs > 18);
+        g.fillText(UI.t(a), 44, y + 9); g.fillStyle = "#9fb3cc"; g.font = '500 23px "Archivo", sans-serif'; g.fillText(UI.t(b), 44, y + 44); });
+    }); labels.push(card);
+    stand(0.3, 0.4, 7.0, cz + 0.02, card, 0.55);
+    contactShadow(ax1 - ax0 + 0.25, 0.55, cx, cz - 0.05); }
 
   /* ---------- holograma de bienvenida: monograma proyectado ---------- */
   const HX = 1.0, HZ = 3.4;
@@ -1982,7 +2052,7 @@ function start() {
     { p: V(6.6, 1.55, 3.2), t: V(10.2, 1.5, 6.4), f: 46 }, // Canal 4: pared del NOC
     { p: V(6.6, 1.65, 5.0), t: V(3.4, 0.95, 5.6), f: 46 }, // escala: mesa de migración
     { p: V(6.0, 1.45, 7.6), t: V(4.0, 1.15, 9.4), f: 42 }, // lo que construyo: rack de BEXCA
-    { p: V(6.9, 1.55, 8.4), t: V(6.9, 1.45, 11), f: 44 }, // cierre: aparador de formación al fondo
+    { p: V(6.85, 1.6, 6.7), t: V(7.05, 1.42, 11), f: 46 }, // cierre: la salida vidriada, con la formación al lado de la puerta
   ];
   function routeBetween(fromP, a, b) {
     const A = STOP[a], B = STOP[b], pts = [fromP.clone()];
@@ -2104,7 +2174,7 @@ function start() {
     camera.position.copy(camP); camera.quaternion.copy(camQ);
     holo.rotation.y = Math.atan2(camP.x - HX, camP.z - HZ);
     if (alarm.on) { const pu = 0.5 + 0.5 * Math.sin(clock * 8); alarmGlow.material.opacity = 0.12 + 0.38 * pu; beacon.scale.setScalar(0.8 + 0.45 * pu); dirty = true; }
-    lamps.visible = outside.visible = camP.y < HALL_H - 0.1; cones.forEach((c) => (c.visible = lamps.visible));
+    lamps.visible = camP.y < HALL_H - 0.1; camera.updateMatrixWorld(); exitFrus.setFromProjectionMatrix(exitPV.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); outside.visible = lamps.visible && exitFrus.intersectsBox(glassBox); cones.forEach((c) => (c.visible = lamps.visible));
     fixU.uFix.value = effects.fix;
     { const n = Math.round(effects.fix * 21); if (n !== boardLit) { boardLit = n; drawBoard(n); } } migU.uFix.value = effects.mig; buildU.uFix.value = effects.build;
     buildCords.forEach((m, j) => { const f = clamp(effects.build * 13 - j); const n = m.geometry.index.count; m.geometry.setDrawRange(0, Math.floor((f * n) / 6) * 6); });
@@ -2220,7 +2290,7 @@ function start() {
   SOLID.push([SX + 0.9 - 1.52, SX + 0.9 + 1.52, SZ - 0.57, SZ + 0.57]);
   for (const cz of [SZ - 0.7, SZ + 0.75]) SOLID.push([SX - 1.7, SX - 0.8, cz - 0.27, cz + 0.27]);
   SOLID.push([NX - 2.8, NX - 1.2, NZ - 2.65, NZ + 2.65]);
-  SOLID.push([HX - 0.62, HX + 0.62, HZ - 0.62, HZ + 0.62], [-2.62, -1.98, -5.1, -4.6], [9.35, 10.45, 9.35, 10.05], [-2.2, -1.5, 9.0, 9.55], [5.5, 8.3, 10.45, 11]);
+  SOLID.push([HX - 0.62, HX + 0.62, HZ - 0.62, HZ + 0.62], [-2.62, -1.98, -5.1, -4.6], [9.35, 10.45, 9.35, 10.05], [-2.2, -1.5, 9.0, 9.55], [5.75, 7.2, 10.6, 11]);
   const blocked = (x, z) => x < -10.6 || x > 10.0 || z < -8.6 || z > 10.6 || SOLID.some((b) => x > b[0] - 0.28 && x < b[1] + 0.28 && z > b[2] - 0.28 && z < b[3] + 0.28);
   const W = { on: false, yaw: 0, pitch: 0, ty: 0, tp: 0, vx: 0, vz: 0, bob: 0, mdx: 0, mdy: 0, skip: 0, keys: new Set(), jx: 0, jy: 0, near: -1, drag: null };
   const eul = new THREE.Euler(0, 0, 0, "YXZ");
