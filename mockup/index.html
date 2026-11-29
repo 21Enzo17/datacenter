@@ -1,0 +1,413 @@
+<meta charset="utf-8">
+<title>La Cuesta · blockout</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: una mesa de trabajo de level design. Visor 3D arriba, después planta, tabla y notas. Un solo look oscuro de greybox. */
+  :root {
+    --bg: #0f1216;
+    --panel: #161a20;
+    --line: #29303a;
+    --fg: #dbe0e7;
+    --muted: #8e98a6;
+    --gold: #f2c14e;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    color-scheme: dark;
+  }
+  html, body { background: var(--bg); color: var(--fg); }
+  body { font-family: var(--body); font-size: 15px; line-height: 1.5; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 18px 48px; }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  header { display: grid; gap: 6px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--display); font-weight: 600; font-size: clamp(34px, 6vw, 54px); line-height: 1; margin: 0; letter-spacing: .01em; text-wrap: balance; }
+  h1 span { color: var(--gold); }
+  .lede { max-width: 68ch; color: var(--fg); margin: 4px 0 0; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0 10px; letter-spacing: .02em; }
+
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .viewer { position: relative; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; height: min(68vh, 620px); min-height: 360px; background: var(--panel); }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .labels { position: absolute; inset: 0; pointer-events: none; }
+  .lab { position: absolute; transform: translate(-50%, -100%); font-family: var(--mono); font-size: 11px; white-space: nowrap; color: var(--fg); background: color-mix(in srgb, var(--bg) 78%, transparent); border: 1px solid var(--line); padding: 1px 6px; border-radius: 3px; }
+  .lab b { color: var(--gold); font-weight: 500; }
+  .viewer.tour .lab { display: none; }
+  .hint { position: absolute; right: 10px; bottom: 8px; font-family: var(--mono); font-size: 11px; color: var(--muted); pointer-events: none; }
+
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+  .chips button { flex: none; font: 500 13px var(--body); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .chips button:hover { border-color: var(--muted); }
+  .chips button[aria-pressed="true"] { background: var(--gold); color: #17130a; border-color: var(--gold); }
+  .chips button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .chips .sep { flex: none; width: 1px; background: var(--line); margin: 4px 4px; }
+
+  .caption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 6px 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .caption h3 { grid-column: 1 / -1; margin: 0; font-family: var(--display); font-weight: 600; font-size: 24px; letter-spacing: .02em; }
+  .caption h3 small { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
+  .caption dl { margin: 0; display: grid; gap: 6px; }
+  .caption dt { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .caption dd { margin: 0; }
+  @media (max-width: 720px) { .caption { grid-template-columns: minmax(0, 1fr); } .viewer { height: 58vh; } }
+
+  .plan { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); overflow-x: auto; }
+  .plan svg { display: block; min-width: 720px; width: 100%; height: auto; }
+  .plan .t { fill: var(--fg); font-family: var(--mono); }
+  .plan .m { fill: var(--muted); font-family: var(--mono); }
+  .note { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+  .tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 14px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+  tr:last-child td { border-bottom: 0; }
+  td.n { font-family: var(--mono); color: var(--gold); white-space: nowrap; }
+  td .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+  td.yr { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cols section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .cols ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Portfolio 3D · mapa nuevo · blockout v0 · baja fidelidad</div>
+    <h1>La <span>Cuesta</span></h1>
+    <p class="lede">La carrera como una subida. Cada capítulo con más responsabilidad está un andén más arriba; la sala más grande, Canal 4, es el pico de escala, y arriba de todo un mirador muestra el recorrido entero. Son cajas grises a propósito: acá se evalúa el recorrido, la escala y el ritmo, no el arte.</p>
+  </header>
+
+  <div class="stage">
+    <div class="chips" id="chips" role="toolbar" aria-label="Vistas"></div>
+    <div class="viewer" id="viewer">
+      <canvas id="c" aria-label="Blockout 3D del mapa"></canvas>
+      <div class="labels" id="labels"></div>
+      <div class="hint">arrastrá para girar · rueda o pellizco para acercar</div>
+    </div>
+    <div class="caption" id="caption" aria-live="polite"></div>
+  </div>
+
+  <section>
+    <h2>Planta</h2>
+    <div class="plan" id="plan"></div>
+    <p class="note">El norte queda a la derecha: el recorrido avanza de izquierda a derecha y termina en el ventanal a la Quebrada. La línea dorada es el backbone en el piso; los círculos, dónde parás.</p>
+  </section>
+
+  <section>
+    <h2>Salas</h2>
+    <div class="tbl"><table id="rooms"><thead><tr><th>#</th><th>Sala</th><th>Años</th><th>Dato del CV</th><th>Objeto protagonista</th><th>Intención de diseño</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>Qué cambia</h2>
+      <ul>
+        <li>Hoy es una sola sala con 108 racks iguales y los capítulos amontonados en una esquina. Acá cada capítulo es su propio lugar.</li>
+        <li>El orden es cronológico y se camina en un solo sentido.</li>
+        <li>La escala se ve: techos bajos al principio, la sala más grande en Canal 4.</li>
+        <li>Agua Potable y Escala fueron en paralelo y quedan lado a lado, separadas por vidrio.</li>
+        <li>El final es más alto que todo lo anterior: mirás hacia atrás y ves el camino.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Qué se reutiliza</h2>
+      <ul>
+        <li>Backbone de fibra en el piso, ahora como camino dorado.</li>
+        <li>Notebooks que pasan de ámbar a verde y el minijuego de migración, en Escala.</li>
+        <li>Racks, LEDs y pared NOC, concentrados en Canal 4.</li>
+        <li>Salida vidriada a la Quebrada y credencial de contacto, en el mirador.</li>
+        <li>Veredicto en el lobby, modo libre, tour, ES/EN y niveles de calidad.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+// ---------- Datos (una sola fuente para 3D, planta y tabla) ----------
+const ROOMS = [
+  { id: "veredicto", n: 1, name: "Veredicto", years: "lobby", x: 0, z: -4, w: 10, d: 8, y: 0, h: 4, tint: 0x7d8797,
+    fact: "Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic",
+    prop: "Panel de veredicto frente a la entrada",
+    intent: "Desde la entrada ya se ve la torre del final por encima de todo: sabés adónde vas antes de dar un paso.",
+    view: { p: [0, 1.8, 3.5], t: [0, 4.5, -40] } },
+  { id: "origen", n: 2, name: "Origen", years: "2013 · 2020–2024", x: 0, z: -12.5, w: 10, d: 9, y: 0, h: 2.8, tint: 0xa88d6a,
+    fact: "Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi",
+    prop: "Banco de trabajo, un rack chico y una pared de 25 placas",
+    intent: "Techo bajo: es la compresión del arranque. Escala de oficina, todo al alcance de la mano.",
+    view: { p: [3.2, 1.6, -8.6], t: [-2.5, 1.1, -14] } },
+  { id: "base", n: 3, name: "Base de desarrollo", years: "2022–2024", x: 0, z: -20.5, w: 10, d: 7, y: 0, h: 5, tint: 0x857aa3,
+    fact: "Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI",
+    prop: "Escritorio de desarrollo al pie de la escalera",
+    intent: "El ascenso es literal: una escalera. El desarrollo queda como la base que te sube, no como el destino.",
+    view: { p: [-3.6, 1.7, -17.6], t: [1.8, 2.2, -23.5] } },
+  { id: "agua", n: 4, name: "Agua Potable de Jujuy", years: "2025 – abr 2026", x: -6.1, z: -32, w: 9.7, d: 16, y: 2.5, h: 3.5, tint: 0x4f86a6,
+    fact: "Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4",
+    prop: "Mesa con 21 luces que dejan de parpadear",
+    intent: "Primera responsabilidad propia, primer andén. Bahía izquierda del pasillo de vidrio.",
+    view: { p: [0, 4.3, -27.5], t: [-6, 3.2, -32] } },
+  { id: "escala", n: 5, name: "Escala · Accenture", years: "oct 2025 – abr 2026", x: 6.1, z: -32, w: 9.7, d: 16, y: 2.5, h: 3.5, tint: 0xc07a3a,
+    fact: "Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participó en la migración de 1.500 equipos · unas 2.000 personas",
+    prop: "Mesas de notebooks que pasan de ámbar a verde y la puerta de relevo, 4 y 4",
+    intent: "Misma altura que Agua y separada por vidrio: fue en paralelo y se ve en paralelo. Interior puro, sin paisaje.",
+    view: { p: [0, 4.3, -36.5], t: [6, 3.2, -32] } },
+  { id: "canal4", n: 6, name: "Canal 4 · NOC", years: "abr – ago 2026", x: 0, z: -55, w: 28, d: 18, y: 5, h: 5.5, tint: 0x3f9ca0,
+    fact: "Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio",
+    prop: "Pared NOC sobre filas de racks",
+    intent: "La revelación: una rampa angosta y después la sala más grande y más alta del mapa. Es el pico de escala.",
+    view: { p: [1.5, 7.2, -46.4], t: [-4, 7.4, -63] } },
+  { id: "bexca", n: 7, name: "Taller BEXCA", years: "desde sep 2026", x: 4, z: -70, w: 14, d: 12, y: 8, h: 3.2, tint: 0x5f9a5c,
+    fact: "Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests",
+    prop: "Tres maquetas de oficina, un reloj sincronizado y la TV de isitmyisp",
+    intent: "Vuelve la escala humana, pero arriba de todo: el oficio del Origen, ahora con empresa propia.",
+    view: { p: [10.3, 9.7, -65.4], t: [1, 8.9, -72] } },
+  { id: "mirador", n: 8, name: "Mirador · Contacto", years: "hoy", x: -6, z: -83, w: 6, d: 6, y: 13, h: 1.1, tint: 0xc9b27a,
+    fact: "contacto@enzo-meneghini.com · LinkedIn · en curso: CCNA y CCNP con beca NetDreamTeam",
+    prop: "Ventanal a la Quebrada, la torre y un andamio con lo que está en curso",
+    intent: "Al aire libre y en el punto más alto. La credencial de contacto se entrega acá.",
+    view: { p: [-6, 14.7, -81.5], t: [-4, 11, -170] } },
+];
+const BACK = { n: 9, name: "Mirar atrás", years: "payoff",
+  fact: "Todo el recorrido a la vista, del lobby al mirador",
+  prop: "La cuesta entera, andén por andén",
+  intent: "La visión integral como lugar y no como cartel: desde arriba se entiende de una cómo se conecta todo. En el juego, el techo de Canal 4 es vidriado sobre el eje para que la vista llegue hasta el lobby.",
+  view: { p: [-6, 14.9, -80.3], t: [0.5, 2, -22] } };
+const OVERVIEWS = [
+  { k: "aerea", label: "Vista aérea", view: { p: [44, 50, 6], t: [0, 4, -46], f: 45 },
+    cap: { name: "Vista aérea", years: "concepto", fact: "Ocho capítulos en orden cronológico sobre un solo camino. Agua Potable y Escala comparten andén porque fueron en paralelo.",
+      prop: "La torre del mirador: el hito que se ve desde cualquier punto", intent: "Las paredes son transparentes para leer la planta. En el juego, el eje tiene lucernarios por donde se ve la torre." } },
+  { k: "corte", label: "Corte lateral", view: { p: [150, 11, -42], t: [0, 10, -42], f: 20 },
+    cap: { name: "Corte lateral", years: "alturas", fact: "0 m: lobby, origen y base · +2,5 m: Agua Potable y Escala · +5 m: Canal 4 · +8 m: BEXCA · +13 m: mirador",
+      prop: "La silueta escalonada, como los andenes de la Quebrada", intent: "La altura es progresión: nunca bajás. Canal 4 es el volumen más grande y el de techo más alto; el mirador queda por encima de todos los techos para poder mirar atrás." } },
+];
+const EXTRA = [ // volúmenes sin parada
+  { name: "rampa", x: 0, z: -43, w: 2.6, d: 6, y: 2.5, h: 2.6, tint: 0x555c66, solid: true },
+  { name: "terraza", x: 0.5, z: -81, w: 21, d: 10, y: 8, h: 1.1, tint: 0x8a8f78 },
+];
+const PATH = [[0,0,4],[0,0,-4],[0,0,-12.5],[0,0,-17],[2,0,-18],[2,2.5,-24],[0,2.5,-25.5],[0,2.5,-40],[0,5,-46],[0,5,-49.5],[1.6,5,-56.5],[8,5,-58],[10.5,5,-58.6],[10.5,8,-64.5],[4,8,-69],[-1,8,-74.5],[-1,8,-77.5],[3,8,-81],[6.8,8,-83],[-3.2,13,-83],[-6,13,-83]];
+
+// ---------- Escena ----------
+const viewer = document.getElementById("viewer");
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x171c23);
+scene.fog = new THREE.Fog(0x171c23, 140, 360);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 800);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+
+scene.add(new THREE.HemisphereLight(0xe4ecff, 0x3a3226, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(40, 70, 30); scene.add(sun);
+
+const lam = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
+const glow = (c) => new THREE.MeshBasicMaterial({ color: c });
+const M = { plinth: lam(0x434a54), step: lam(0x5c646f), prop: lam(0x8b939e), dark: lam(0x2c323a), ground: lam(0x22272e),
+  shell: new THREE.MeshLambertMaterial({ color: 0xaab3bd, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide }),
+  shellSolid: new THREE.MeshLambertMaterial({ color: 0x6a727d, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide }),
+  glass: new THREE.MeshLambertMaterial({ color: 0x9fd3e6, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }) };
+
+function box(w, h, d, x, y, z, mat, ry = 0) { // y = base
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y + h / 2, z); m.rotation.y = ry; scene.add(m); return m;
+}
+function edges(m, c = 0xc3cbd5, op = 0.35) {
+  const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: op }));
+  l.position.copy(m.position); l.rotation.copy(m.rotation); scene.add(l); return l;
+}
+function sign(lines, w, h, x, y, z, ry = 0, bg = "#0d1b22", fg = "#bff3ff") {
+  const cv = document.createElement("canvas"); const S = 128; cv.width = Math.round(w * S); cv.height = Math.round(h * S);
+  const g = cv.getContext("2d"); g.fillStyle = bg; g.fillRect(0, 0, cv.width, cv.height);
+  const fs = cv.height / (lines.length + 0.8);
+  lines.forEach((t, i) => { let f = Math.round(fs * (i ? 0.72 : 1)); const font = k => `${i ? 500 : 600} ${k}px "IBM Plex Mono", monospace`;
+    g.font = font(f); const tw = g.measureText(t).width; if (tw > cv.width * 0.92) { f = Math.floor(f * cv.width * 0.92 / tw); g.font = font(f); }
+    g.fillStyle = i ? fg : "#ffffff"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(t, cv.width / 2, cv.height * (i + 0.9) / (lines.length + 0.8)); });
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const geo = new THREE.PlaneGeometry(w, h), m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex }));
+  m.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: bg, side: THREE.BackSide })));
+  m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m;
+}
+function stairs(x0, z0, x1, z1, y0, y1, w) {
+  const n = Math.max(2, Math.round(Math.abs(y1 - y0) / 0.25)); const alongX = Math.abs(x1 - x0) > Math.abs(z1 - z0);
+  for (let i = 0; i < n; i++) {
+    const cx = x0 + (x1 - x0) * (i + 0.5) / n, cz = z0 + (z1 - z0) * (i + 0.5) / n, top = y0 + (y1 - y0) * (i + 1) / n;
+    box(alongX ? Math.abs(x1 - x0) / n : w, top, alongX ? w : Math.abs(z1 - z0) / n, cx, 0, cz, M.step);
+  }
+}
+function volume(r) {
+  if (r.y > 0) edges(box(r.w, r.y, r.d, r.x, 0, r.z, M.plinth), 0x7d8692, 0.5);
+  box(r.w, 0.05, r.d, r.x, r.y, r.z, lam(r.tint));
+  const s = new THREE.Mesh(new THREE.BoxGeometry(r.w, r.h, r.d), r.solid ? M.shellSolid : M.shell);
+  s.position.set(r.x, r.y + r.h / 2 + 0.05, r.z); scene.add(s); edges(s);
+}
+
+// Suelo y exterior
+box(400, 0.02, 400, 0, -0.04, -60, M.ground);
+const grid = new THREE.GridHelper(200, 100, 0x2f3640, 0x252b33); grid.position.set(0, 0, -40); scene.add(grid);
+
+ROOMS.forEach(volume); EXTRA.forEach(volume);
+
+// Rampa (compresión) y escaleras
+const ramp = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.3, Math.hypot(6, 2.5)), M.step);
+ramp.position.set(0, 3.75 - 0.1, -43); ramp.rotation.x = Math.atan2(2.5, 6); scene.add(ramp);
+stairs(2, -18, 2, -24, 0, 2.5, 2.2);             // ascenso
+stairs(10.5, -59, 10.5, -64, 5, 8, 2.2);          // Canal 4 → BEXCA
+stairs(6.6, -83, -3, -83, 8, 13, 2.2);            // terraza → mirador
+
+// Pasillo de vidrio entre Agua y Escala
+box(0.06, 3.5, 15, -1.25, 2.55, -32.5, M.glass); box(0.06, 3.5, 15, 1.25, 2.55, -32.5, M.glass);
+
+// 1 · Veredicto
+sign(["ENZO MENEGHINI", "Redes e infraestructura IT", "más de 6 años · contacto"], 4.4, 2.0, 0, 1.9, -6.8, 0);
+// 2 · Origen: banco, rack chico, pared de 25 placas
+edges(box(3, 0.9, 1, 1.6, 0, -14.5, M.prop)); edges(box(0.6, 1.2, 0.6, 3.8, 0, -15.8, M.dark));
+for (let i = 0; i < 25; i++) edges(box(0.5, 0.32, 0.06, -4.85, 0.55 + Math.floor(i / 5) * 0.42, -10.2 - (i % 5) * 0.62 - 1.2, M.prop, Math.PI / 2), 0xa88d6a, 0.8);
+sign(["+25 CLIENTES", "2020–2024"], 2.0, 0.7, -4.9, 2.55, -13.6, Math.PI / 2, "#2a2116", "#f3d9b0");
+// 3 · Base: escritorio + 2 monitores, estante UNJu, cartel del ascenso
+edges(box(1.8, 0.75, 0.8, -2.8, 0, -19.4, M.prop)); box(0.6, 0.4, 0.05, -3.2, 0.95, -19.7, glow(0x9a8cd6)); box(0.6, 0.4, 0.05, -2.4, 0.95, -19.7, glow(0x9a8cd6));
+edges(box(0.4, 2, 2.4, -4.7, 0, -21.5, M.dark));
+sign(["ASCENSO INTERNO", "Fullstack Jr. → Encargado de Infra TI"], 3.4, 0.9, 3.4, 3.4, -21.2, -Math.PI / 2, "#1c1830", "#d6ccff");
+// 4 · Agua: mesa con 21 luces, rack de servidores, 4 puestos
+edges(box(3.4, 0.9, 2.2, -6.2, 2.55, -31.5, M.prop));
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const dots = []; for (let i = 0; i < 21; i++) { const d = box(0.12, 0.08, 0.12, -6.2 + (rnd() - 0.5) * 3, 3.45, -31.5 + (rnd() - 0.5) * 1.9, glow(0x4fe0a0)); d.userData.ph = rnd() * 6; dots.push(d); }
+for (let i = 0; i < 3; i++) edges(box(0.6, 2.1, 1, -10.4, 2.55, -27.5 - i * 0.65, M.dark));
+for (let i = 0; i < 4; i++) edges(box(1.2, 0.75, 0.7, -8.6 + i * 1.6, 2.55, -37.5, M.prop));
+sign(["CADA 30 MIN → 99%", "21 sucursales · −90% entre sedes"], 3.6, 1.0, -10.9, 4.4, -32, Math.PI / 2, "#0d1b22", "#9fe7ff");
+// 5 · Escala: mesas de notebooks, puerta de relevo 4 ↔ 4
+const laps = [];
+for (let t = 0; t < 3; t++) { edges(box(4.2, 0.9, 1, 6.6, 2.55, -27.2 - t * 2.1, M.prop));
+  for (let i = 0; i < 8; i++) laps.push(box(0.36, 0.03, 0.26, 4.9 + i * 0.48, 3.45, -27.2 - t * 2.1, glow(0xffa21f))); }
+edges(box(0.2, 2.6, 0.2, 4.2, 2.55, -36.5, M.dark)); edges(box(0.2, 2.6, 0.2, 7.8, 2.55, -36.5, M.dark)); edges(box(3.8, 0.25, 0.2, 6, 5.1, -36.5, M.dark));
+const cap = new THREE.CapsuleGeometry(0.22, 0.9, 4, 8);
+for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(cap, lam(i < 4 ? 0xffa21f : 0x5ee0a8)); m.position.set(4.9 + (i % 4) * 0.75, 3.2, i < 4 ? -35.4 : -37.6); scene.add(m); }
+sign(["RELEVO · 14 DÍAS", "equipo de 4 ↔ equipo de 4"], 3.2, 0.8, 6, 5.75, -36.4, 0, "#2a1a0c", "#ffd29a");
+sign(["1.500 EQUIPOS", "unas 2.000 personas"], 2.8, 0.9, 10.9, 4.2, -31, -Math.PI / 2, "#2a1a0c", "#ffd29a");
+// 6 · Canal 4: racks instanciados, pared NOC, puestos
+const rackPos = [];
+for (const z of [-51, -53.4, -55.8, -58.2]) for (let i = 0; i < 16; i++) rackPos.push([-12.6 + i * 0.64, z]);
+for (const z of [-51, -53.4]) for (let i = 0; i < 9; i++) rackPos.push([3.2 + i * 0.64, z]);
+const racks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 2.2, 1), M.dark, rackPos.length);
+const o = new THREE.Object3D(); rackPos.forEach(([x, z], i) => { o.position.set(x, 5.05 + 1.1, z); o.updateMatrix(); racks.setMatrixAt(i, o.matrix); }); scene.add(racks);
+sign(["+50.000 ABONADOS · 24/7", "disponibilidad cercana al 99% · 10 min promedio"], 13, 3.6, -4.5, 7.7, -63.85, 0, "#06161a", "#7ff0ff");
+for (let i = 0; i < 4; i++) edges(box(1.8, 0.75, 0.8, -9.3 + i * 2.2, 5.05, -60.6, M.prop));
+// 7 · BEXCA: tres maquetas, reloj, TV de isitmyisp
+for (let i = 0; i < 3; i++) { const bx = -0.5 + i * 3.2; edges(box(2.4, 0.85, 1.6, bx, 8.05, -72.5, M.prop));
+  edges(box(2.0, 0.35, 1.2, bx, 8.9, -72.5, M.shell), 0x8fd18a, 0.8); edges(box(0.04, 0.35, 1.2, bx, 8.9, -72.5, M.shell), 0x8fd18a, 0.6); }
+const clock = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.08, 24), lam(0xe8e2cf)); clock.rotation.x = Math.PI / 2; clock.position.set(-1, 10.2, -64.15); scene.add(clock);
+sign(["isitmyisp", "5 versiones · 277 tests"], 2.6, 1.4, -2.9, 9.8, -69, Math.PI / 2, "#0c1a10", "#a8f0b0");
+sign(["3 OFICINAS · +20 PUESTOS", "técnicos contratados por obra"], 4.6, 0.8, 4, 10.6, -75.9, 0, "#0c1a10", "#a8f0b0");
+// 8 · Mirador: ventanal, credencial, andamio, torre y Quebrada
+box(21, 2.4, 0.06, 0.5, 8.05, -86, M.glass);
+sign(["CONTACTO", "contacto@enzo-meneghini.com"], 3.2, 0.9, -6, 14.2, -85.6, 0, "#2a2414", "#ffe9b0");
+const scaf = box(2.6, 4, 2.6, 8.4, 8.05, -80.5, new THREE.MeshBasicMaterial({ visible: false })); edges(scaf, 0xf2c14e, 0.9);
+for (let k = 1; k < 4; k++) edges(box(2.6, 0.02, 2.6, 8.4, 8.05 + k, -80.5, new THREE.MeshBasicMaterial({ visible: false })), 0xf2c14e, 0.6);
+sign(["EN CURSO", "CCNA · CCNP"], 2.2, 0.8, 8.4, 10.4, -79.15, 0, "#2a2414", "#ffe9b0");
+edges(box(0.5, 28, 0.5, -9.6, 0, -87.2, M.dark), 0x9aa4b2, 0.8);
+for (let k = 0; k < 3; k++) edges(box(2.2, 0.12, 0.12, -9.6, 18 + k * 4, -87.2, M.dark), 0x9aa4b2, 0.8);
+const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 12), glow(0xff4a3a)); beacon.position.set(-9.6, 28.4, -87.2); scene.add(beacon);
+const BANDS = [0xc77a52, 0xd8a86a, 0x8e5e86, 0x6f8c5a, 0xb85d4a, 0xe0c08a];
+for (let i = 0; i < 16; i++) { const r = 14 + rnd() * 16, h = 14 + rnd() * 22;
+  const m = new THREE.Mesh(new THREE.ConeGeometry(r, h, 5), lam(BANDS[i % BANDS.length], { flatShading: true }));
+  m.position.set(-120 + i * 16 + (rnd() - 0.5) * 8, h / 2 - 0.5, -150 - rnd() * 70); m.scale.z = 0.6; scene.add(m); }
+
+// Camino dorado (backbone) y pulsos
+const curve = new THREE.CurvePath();
+for (let i = 1; i < PATH.length; i++) { const a = PATH[i - 1], b = PATH[i]; curve.add(new THREE.LineCurve3(new THREE.Vector3(a[0], a[1] + 0.09, a[2]), new THREE.Vector3(b[0], b[1] + 0.09, b[2]))); }
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.07, 6, false), glow(0xf2c14e)));
+const NP = 36; const pulses = new THREE.InstancedMesh(new THREE.SphereGeometry(0.16, 10, 8), glow(0xfff1c2), NP); scene.add(pulses);
+
+// ---------- Etiquetas ----------
+const labelsEl = document.getElementById("labels");
+const LABS = ROOMS.map(r => { const el = document.createElement("div"); el.className = "lab"; el.innerHTML = `<b>${r.n}</b> ${r.name}`; labelsEl.appendChild(el);
+  return { el, v: new THREE.Vector3(r.x, r.y + r.h + (r.id === "agua" ? 2.4 : 0.8), r.z) }; });
+const tw = document.createElement("div"); tw.className = "lab"; tw.innerHTML = "<b>↑</b> torre (hito)"; labelsEl.appendChild(tw); LABS.push({ el: tw, v: new THREE.Vector3(-9.6, 29.6, -87.2) });
+
+// ---------- Vistas ----------
+const chipsEl = document.getElementById("chips"), capEl = document.getElementById("caption");
+const VIEWS = [
+  ...OVERVIEWS.map(o => ({ key: o.k, label: o.label, view: o.view, cap: o.cap, tour: false })),
+  ...ROOMS.map(r => ({ key: r.id, label: `${r.n} · ${r.name.split(" · ")[0]}`, view: { ...r.view, f: 55 }, cap: r, tour: true })),
+  { key: "atras", label: "9 · Mirar atrás", view: { ...BACK.view, f: 55 }, cap: BACK, tour: true },
+];
+const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+function showCaption(c) {
+  capEl.innerHTML = `<h3>${c.n ? c.n + " · " : ""}${esc(c.name)}<small>${esc(c.years)}</small></h3>
+    <dl><div><dt>Dato del CV</dt><dd>${esc(c.fact)}</dd></div><div><dt>Objeto protagonista</dt><dd>${esc(c.prop)}</dd></div></dl>
+    <dl><div><dt>Intención de diseño</dt><dd>${esc(c.intent)}</dd></div></dl>`;
+}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let anim = null;
+function go(i, instant) {
+  const v = VIEWS[i];
+  chipsEl.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  viewer.classList.toggle("tour", v.tour);
+  showCaption(v.cap);
+  const to = { p: new THREE.Vector3(...v.view.p), t: new THREE.Vector3(...v.view.t), f: v.view.f };
+  if (!v.tour) to.p.sub(to.t).multiplyScalar(Math.sqrt(Math.max(1, 1.9 / camera.aspect))).add(to.t); // en vertical, más lejos
+  if (instant || reduce) { camera.position.copy(to.p); controls.target.copy(to.t); camera.fov = to.f; camera.updateProjectionMatrix(); anim = null; return; }
+  anim = { from: { p: camera.position.clone(), t: controls.target.clone(), f: camera.fov }, to, t0: performance.now(), dur: 1500 };
+}
+VIEWS.forEach((v, i) => {
+  if (i === 2) { const s = document.createElement("span"); s.className = "sep"; chipsEl.appendChild(s); }
+  const b = document.createElement("button"); b.type = "button"; b.id = "v-" + v.key; b.textContent = v.label; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => go(i)); chipsEl.appendChild(b);
+});
+addEventListener("keydown", e => { if (e.target.closest && e.target.closest("input,textarea")) return;
+  const cur = [...chipsEl.querySelectorAll("button")].findIndex(b => b.getAttribute("aria-pressed") === "true");
+  if (e.key === "ArrowRight" && cur < VIEWS.length - 1) go(cur + 1); if (e.key === "ArrowLeft" && cur > 0) go(cur - 1); });
+
+// ---------- Planta 2D (norte a la derecha) ----------
+(function plan() {
+  const X = z => -z, Y = x => x, hex = c => "#" + c.toString(16).padStart(6, "0");
+  let s = `<svg viewBox="-8 -17 104 34" role="img" aria-label="Planta del mapa con el recorrido">`;
+  const rect = (r, fill, op, dash) => `<rect x="${X(r.z + r.d / 2)}" y="${Y(r.x - r.w / 2)}" width="${r.d}" height="${r.w}" fill="${fill}" fill-opacity="${op}" stroke="${fill}" stroke-width="0.12" ${dash ? 'stroke-dasharray="0.5 0.4"' : ""}/>`;
+  EXTRA.forEach(r => s += rect(r, hex(r.tint), 0.25, true));
+  ROOMS.forEach(r => s += rect(r, hex(r.tint), 0.35));
+  s += `<polyline points="${PATH.map(p => `${X(p[2])},${Y(p[0])}`).join(" ")}" fill="none" stroke="#f2c14e" stroke-width="0.35" stroke-linejoin="round"/>`;
+  [...ROOMS.map(r => [r.n, r.view.p]), [9, BACK.view.p]].forEach(([n, p]) => s += `<circle cx="${X(p[2])}" cy="${Y(p[0])}" r="1.1" fill="#f2c14e"/><text x="${X(p[2])}" y="${Y(p[0]) + 0.42}" text-anchor="middle" font-size="1.2" fill="#17130a" font-family="IBM Plex Mono, monospace" font-weight="600">${n}</text>`);
+  ROOMS.forEach(r => { const up = r.id === "escala" ? 1 : -1; const lx = X(r.z), ly = r.id === "agua" || r.id === "escala" ? Y(r.x) + up * 2.6 : Y(r.x - r.w / 2) - 0.8;
+    s += `<text class="t" x="${lx}" y="${ly}" text-anchor="middle" font-size="1.25">${esc(r.name.split(" · ")[0])}</text>`;
+    s += `<text class="m" x="${lx}" y="${ly + 1.5 * (r.id === "agua" || r.id === "escala" ? 1 : -0.85)}" text-anchor="middle" font-size="1">${r.y ? "+" + String(r.y).replace(".", ",") + " m" : "0 m"}</text>`; });
+  s += `<text class="m" x="92" y="15.6" font-size="1.2" text-anchor="end">norte → Quebrada</text></svg>`;
+  document.getElementById("plan").innerHTML = s;
+})();
+
+// ---------- Tabla ----------
+document.querySelector("#rooms tbody").innerHTML = [...ROOMS, BACK].map(r =>
+  `<tr><td class="n">${r.n}</td><td>${r.tint ? `<span class="sw" style="background:#${r.tint.toString(16).padStart(6, "0")}"></span>` : ""}${esc(r.name)}</td><td class="yr">${esc(r.years)}</td><td>${esc(r.fact)}</td><td>${esc(r.prop)}</td><td>${esc(r.intent)}</td></tr>`).join("");
+
+// ---------- Bucle ----------
+function resize() { const w = viewer.clientWidth, h = viewer.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(viewer); resize();
+const v3 = new THREE.Vector3(), ease = k => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+let lastLab = 0;
+function frame(now) {
+  if (anim) { const k = Math.min(1, (now - anim.t0) / anim.dur), e = ease(k);
+    camera.position.lerpVectors(anim.from.p, anim.to.p, e); controls.target.lerpVectors(anim.from.t, anim.to.t, e);
+    camera.fov = anim.from.f + (anim.to.f - anim.from.f) * e; camera.updateProjectionMatrix(); if (k >= 1) anim = null; }
+  controls.update();
+  const T = reduce ? 0 : now / 1000;
+  for (let i = 0; i < NP; i++) { curve.getPointAt(((T * 0.025) + i / NP) % 1, v3); o.position.copy(v3); o.updateMatrix(); pulses.setMatrixAt(i, o.matrix); }
+  pulses.instanceMatrix.needsUpdate = true;
+  dots.forEach(d => d.visible = reduce || (Math.sin(T * 1.3 + d.userData.ph) > -0.6) || T % 8 > 4);
+  laps.forEach((l, i) => l.material.color.setHex(((T * 0.6 + i * 0.37) % 6) > 3 ? 0x5ee0a8 : 0xffa21f));
+  beacon.visible = reduce || Math.sin(T * 3) > -0.2;
+  renderer.render(scene, camera);
+  if (!viewer.classList.contains("tour")) { const W = viewer.clientWidth, H = viewer.clientHeight;
+    LABS.forEach(L => { v3.copy(L.v).project(camera); const on = v3.z < 1 && Math.abs(v3.x) < 1.05 && Math.abs(v3.y) < 1.05;
+      L.el.style.display = on ? "" : "none"; if (on) L.el.style.left = ((v3.x + 1) / 2 * W) + "px", L.el.style.top = ((1 - v3.y) / 2 * H) + "px"; }); }
+  requestAnimationFrame(frame);
+}
+const start = VIEWS.findIndex(v => v.key === location.hash.slice(1));
+go(Math.max(0, start), true);
+requestAnimationFrame(frame);
+</script>
