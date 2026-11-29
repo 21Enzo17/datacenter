@@ -1686,12 +1686,14 @@ function start() {
   box(3.0, 0.05, 1.1, deskMat, SX + 0.9, 0.9, SZ);
   for (const [dx, dz] of [[-1.4, -0.48], [1.4, -0.48], [-1.4, 0.48], [1.4, 0.48]]) box(0.05, 0.88, 0.05, deskMat, SX + 0.9 + dx, 0.44, SZ + dz);
   const lapPos = [];
-  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) lapPos.push([SX - 0.35 + i * 0.41, 0.94, SZ - 0.35 + j * 0.34]);
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) lapPos.push([SX - 0.35 + i * 0.41, 0.926, SZ - 0.35 + j * 0.34]);  // 18 en la mesa, apoyadas
   for (const cz of [SZ - 0.7, SZ + 0.75]) {
-    for (const y of [0.15, 0.5, 0.85, 1.2]) { box(0.85, 0.03, 0.5, deskMat, SX - 1.25, y, cz); for (let s = 0; s < 2; s++) for (let h = 0; h < 3; h++) lapPos.push([SX - 1.45 + s * 0.38, y + 0.03 + h * 0.03, cz]); }
+    for (const y of [0.15, 0.5, 0.85, 1.2]) { box(0.85, 0.03, 0.5, deskMat, SX - 1.25, y, cz); for (let s = 0; s < 2; s++) for (let h = 0; h < 3; h++) lapPos.push([SX - 1.45 + s * 0.38, y + 0.016 + h * 0.023, cz]); }
     for (const [dx, dz] of [[-0.42, -0.24], [0.42, -0.24], [-0.42, 0.24], [0.42, 0.24]]) box(0.03, 1.4, 0.03, deskMat, SX - 1.25 + dx, 0.7, cz + dz);
   }
-  instanced(new THREE.BoxGeometry(0.33, 0.024, 0.23), lapMat, lapPos.map(([x, y, z]) => [x, y + 0.012, z, (rnd() - 0.5) * 0.08]));
+  // mesa: bisagra hacia el fondo y pantalla mirando a la cámara; estantes: cerradas y apiladas
+  const lapT = lapPos.map(([x, y, z], k) => [x, y + 0.011, z, (k < 18 ? 0 : Math.PI / 2) + (rnd() - 0.5) * 0.08]);
+  instanced(new THREE.BoxGeometry(0.2, 0.022, 0.28), lapMat, lapT);
   contactShadow(3.4, 1.6, SX + 0.9, SZ);
   { // casco blanco de seguridad, con perfil de casco de obra
     const prof = [[0, 0.121], [0.035, 0.118], [0.07, 0.106], [0.1, 0.086], [0.121, 0.058], [0.132, 0.03], [0.136, 0.013], [0.158, 0.008], [0.171, 0.003], [0.172, -0.002], [0.134, 0.004]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -1700,12 +1702,49 @@ function start() {
     const shell = new THREE.Mesh(new THREE.LatheGeometry(prof, 72), shellMat); shell.scale.set(1, 1, 1.17); hat.add(shell);
     const ridge = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.009, 10, 40, Math.PI), shellMat); ridge.rotation.y = Math.PI / 2; ridge.scale.set(1.17, 1, 1); ridge.position.y = 0.018; hat.add(ridge);
     const harness = new THREE.Mesh(new THREE.TorusGeometry(0.118, 0.006, 6, 40), std({ color: 0x2c3a4b, roughness: 0.6 })); harness.rotation.x = Math.PI / 2; harness.scale.set(1, 1.17, 1); harness.position.y = 0.03; hat.add(harness);
-    hat.position.set(SX + 2.05, 0.929, SZ - 0.1); hat.rotation.y = -0.6; scene.add(hat);
+    hat.position.set(SX - 1.07, 1.286, SZ + 0.75); hat.rotation.y = -0.6; scene.add(hat);  // sobre la pila del estante alto, fuera del primer plano
     if (!mobile) hat.traverse((o) => { o.castShadow = true; });
   }
 
-  const migU = leds(lapPos.map(([x, y, z]) => ({ p: [x + 0.12, y + 0.026, z + 0.1], c: OK, ph: rnd(), fix: 0.03 + rnd() * 0.94 })), 0xffa21f, 0);
+  const migItems = lapPos.map(([x, y, z], k) => ({ p: k < 18 ? [x + 0.07, y + 0.025, z + 0.115] : [x + 0.12, y + 0.025, z + 0.085], c: OK, ph: rnd(), fix: 0.03 + rnd() * 0.94 }));
+  const migU = leds(migItems, 0xffa21f, 0);
   migU.uFix.value = 0;
+  { // tapas abiertas: la pantalla pasa de ámbar (pendiente) a verde (migrada) en el mismo instante que su LED
+    const N = 18, geo = new THREE.BoxGeometry(0.008, 0.18, 0.27); geo.translate(0.004, 0.09, 0);
+    geo.setAttribute("aFix", new THREE.InstancedBufferAttribute(new Float32Array(migItems.slice(0, N).map((l) => l.fix)), 1));
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { uFix: migU.uFix },
+      vertexShader: `attribute float aFix; varying vec2 vUv; varying float vFace, vFix;
+        void main() { vUv = uv; vFace = normal.x; vFix = aFix; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform float uFix; varying vec2 vUv; varying float vFace, vFix;
+        float box(vec2 p, vec4 r) { return step(r.x, p.x) * step(p.x, r.z) * step(r.y, p.y) * step(p.y, r.w); }
+        void main() {
+          vec3 shell = vec3(0.055, 0.07, 0.095), col = shell;
+          if (vFace > 0.5) {
+            float ok = step(vFix, uFix);
+            vec3 tint = mix(vec3(1.0, 0.6, 0.15), vec3(0.37, 0.95, 0.69), ok);
+            vec2 p = vUv;
+            if (box(p, vec4(0.05, 0.07, 0.95, 0.93)) > 0.5) {
+              col = vec3(0.012, 0.018, 0.028) + tint * 0.03;
+              col += tint * 0.55 * box(p, vec4(0.12, 0.78, 0.46, 0.85));
+              col += tint * 0.24 * (box(p, vec4(0.12, 0.62, 0.78, 0.66)) + box(p, vec4(0.12, 0.54, 0.62, 0.58)));
+              float fill = mix(0.2 + 0.45 * fract(vFix * 7.13), 1.0, ok);
+              col += tint * mix(0.09, 1.0, step((p.x - 0.12) / 0.76, fill)) * box(p, vec4(0.12, 0.26, 0.88, 0.36));
+            }
+          }
+          gl_FragColor = vec4(col, 1.0);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+        }`,
+    });
+    const lids = new THREE.InstancedMesh(geo, mat, N), o = new THREE.Object3D(); o.rotation.order = "YZX";
+    for (let k = 0; k < N; k++) {
+      const [x, y, z, ry] = lapT[k];
+      o.position.set(x - 0.097 * Math.cos(ry), y + 0.011, z + 0.097 * Math.sin(ry));
+      o.rotation.set(0, ry, 0.3 + 0.06 * Math.sin(k * 12.99)); o.updateMatrix(); lids.setMatrixAt(k, o.matrix);
+    }
+    lids.raycast = () => {}; scene.add(lids);
+  }
 
   /* ---------- NOC ---------- */
   const NX = L.noc.x, NZ = L.noc.z;
