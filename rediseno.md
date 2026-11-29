@@ -31,5 +31,5 @@ Un data center que se recorre de una punta a la otra siguiendo **el backbone**: 
 ## Etapas (cada una con build y capturas de las 6 paradas)
 1. Bloqueantes y cierre: ventana fuera, salida vidriada + Quebrada, aparador y formación honesta, SOLID, spot y cámara de Contacto.
 2. Backbone en el piso con nodos numerados como el panel (2, 3, 4, 5 y @; sin años: el recorrido no es cronológico). Se enciende hasta el nodo más lejano visitado.
-3. Escala: notebooks con pantalla, casco, encuadre sin paisaje.
+3. Escala: notebooks abiertas cuya pantalla pasa de ámbar a verde con su LED al migrar; casco sobre la pila del estante alto; encuadre sin paisaje.
 4. Validación: ES/EN, celular 375, modo libre, minijuegos, consola, draw calls y GPU contra la línea base. Después se publica en el mismo artifact.
