@@ -20,6 +20,9 @@ body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .no-3d body{background:radial-gradient(ellipse at 30% 20%,#0d1b30 0,var(--bg) 60%)}
 .no-3d #scene{display:none}
+.no-3d #walk-btn,.no-3d [data-auto],.no-3d #sens-wrap,.no-3d .markers{display:none!important}
+.lite-note{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;max-width:calc(100vw - 32px);font:500 .76rem/1.4 var(--mono);color:var(--text);background:var(--panel);border:1px solid var(--line);padding:.5rem .6rem .5rem .8rem}
+.lite-note .btn{flex:none}
 a{color:var(--ice-strong);text-decoration-color:var(--line-strong);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--ice)}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -43,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .story,.panel .head .close{display:none}
 .panel.away{display:none}
 .walking .dock{display:none}
-.autotour .panel,.autotour .dock,.autotour .map,.autotour .story,.autotour .walkui{display:none!important}
+.autotour .panel,.autotour .dock,.autotour .story,.autotour .walkui{display:none!important}
 .cine{position:fixed;left:0;right:0;bottom:0;z-index:8;pointer-events:none;padding:6rem max(24px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 34px) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(to top,rgba(3,7,14,.94) 38%,rgba(3,7,14,0))}
 .cine-bar{position:fixed;left:0;right:0;top:0;height:3px;background:var(--line)}
 .cine-bar i{display:block;height:100%;width:0;background:var(--ice);box-shadow:0 0 10px var(--ice)}
@@ -131,7 +134,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .g-actions{display:grid;gap:.45rem;margin-top:.8rem}
 .g-actions .btn{justify-content:center}
 .g-exit{position:absolute;right:.6rem;top:.55rem;padding:.35rem .55rem;font-size:.72rem}
-.gaming .panel,.gaming .dock,.gaming .map{display:none}
+.gaming .panel,.gaming .dock{display:none}
 .gaming #scene{cursor:crosshair}
 .modal-bg{position:fixed;inset:0;z-index:6;background:rgba(3,7,14,.62);display:none}
 .walking .modal-bg.on{display:block}
@@ -162,7 +165,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .walking #panel-close{display:inline-flex}
 .walking .foot #prev,.walking .foot #next,.walking #cv-last{display:none}
 .marker b{font:600 .72rem/1 var(--mono);color:var(--ice)}
-@media (max-width:1499px){.dock .label{display:none}}
 .top .menu-btn{display:none}
 .actions{display:flex;gap:6px}
 .actions .btn{padding:.62rem .8rem;background:var(--panel)}
@@ -176,10 +178,40 @@ button{font:inherit;color:inherit;cursor:pointer}
 .me figcaption{font:600 .6rem/1 var(--mono);letter-spacing:.1em;color:var(--ice-strong);padding:.45rem .5rem;border-top:1px solid var(--line-strong);background:rgba(5,10,20,.7)}
 .panel:not(.is-hero) .idrow{margin-bottom:1rem}
 @media (min-width:900px){.panel.is-hero h1{font-size:clamp(3rem,6vw,5.4rem)}}
-.stats{list-style:none;margin:0 0 1.3rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:46rem}
+.stats{list-style:none;margin:0 0 1.3rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);max-width:46rem}
 .stats li{background:rgba(5,10,20,.85);padding:.75rem .85rem}
 .stats b{display:block;font:800 1.45rem/1 var(--font);font-stretch:112%;color:var(--fg);white-space:nowrap}
 .stats span{display:block;margin-top:.4rem;font-size:.78rem;line-height:1.3;color:var(--muted)}
+/* fase 2: capítulos con una cifra grande, detalle detrás de un botón */
+.fig{display:flex;align-items:baseline;gap:.8rem;margin:0 0 1rem}
+.fig b{flex:none;font:800 3.2rem/1 var(--font);font-stretch:112%;letter-spacing:-.02em;color:var(--ice-strong);white-space:nowrap}
+.fig span{font-size:.9rem;line-height:1.3;color:var(--muted);max-width:22ch}
+.lede + .lede{margin-top:.8rem}
+.tags{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.45rem}
+.tags li{font:600 .7rem/1.4 var(--mono);letter-spacing:.05em;color:var(--ice);border-left:2px solid var(--ice);padding:.1rem 0 .1rem .6rem}
+.more[data-detail],.more[data-tools]{display:block;margin-top:1.2rem}
+.detail,.tools{margin-top:.9rem}
+.detail .bullets b{color:var(--fg);font-weight:650}
+.detail h3{margin-top:1.4rem}
+.mgs{display:grid;gap:.5rem;margin-top:1.4rem}
+.mgs .mg-btn{margin:0}
+.btn.big{padding:1rem 1.3rem;font-size:1rem}
+.links-sm{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:1rem 0 0;font:500 .78rem/1.4 var(--mono);color:var(--muted)}
+.links-sm a{color:var(--text)}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--ice);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px;cursor:pointer}
+.badge{display:flex;gap:1.1rem;align-items:center;margin:0 0 1.2rem;padding:.9rem;border:1px solid var(--line-strong);background:linear-gradient(135deg,rgba(18,40,68,.55),rgba(5,10,20,.55))}
+.badge .me{width:108px}
+.badge-id{min-width:0}
+.badge-name{margin:0;font:800 1.3rem/1.1 var(--font);font-stretch:112%;color:var(--fg)}
+.badge-role{margin:.45rem 0 0;font-size:.84rem;line-height:1.35;color:var(--ice-strong)}
+.badge-meta{margin:.5rem 0 0;font:500 .74rem/1.4 var(--mono);color:var(--muted)}
+.close-cta{margin-top:0}
+.prog{display:none}
+.verdict{position:fixed;z-index:5;right:6vw;top:28vh;margin:0;max-width:22ch;text-align:right;pointer-events:none;font:800 clamp(1.6rem,3vw,2.5rem)/1.05 var(--font);font-stretch:112%;letter-spacing:-.01em}
+.verdict.bad{color:#ff6a55;text-shadow:0 0 26px rgba(255,74,61,.6)}
+.verdict.ok{color:var(--ice-strong);text-shadow:0 0 26px rgba(143,211,255,.5)}
+.verdict b{display:block;font-size:2.3em;line-height:.95}
+.walking .verdict,.autotour .verdict,.gaming .verdict{display:none}
 
 .panel{position:fixed;z-index:4;right:max(20px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 60px);bottom:96px;width:min(27.5rem,40vw);
   display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5)}
@@ -238,7 +270,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 .btn[disabled]{opacity:.35;cursor:default}
 .foot .btn{flex:1;justify-content:center;min-width:0;overflow:hidden;text-overflow:ellipsis}
 
-.dock{position:fixed;z-index:5;left:calc((270px + 100vw - min(27.5rem,40vw) - 20px) / 2);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;
+.dock{position:fixed;z-index:5;left:calc((100vw - min(27.5rem,40vw) - 20px) / 2);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;
   background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .dock .arrow{width:38px;height:38px;border:0;background:none;color:var(--fg);font:500 1rem/1 var(--mono)}
 .dock .arrow:hover{background:var(--raise)}
@@ -247,24 +279,6 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 .dots button:hover{color:var(--fg);background:var(--raise)}
 .dots button[aria-current="step"]{background:var(--ice);color:var(--ink)}
 .dock .label{width:14rem;overflow:hidden;text-overflow:ellipsis;padding:0 .7rem;font:650 .86rem/1 var(--font);font-stretch:87%;color:var(--fg);white-space:nowrap}
-
-.map{position:fixed;z-index:5;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:230px;margin:0;padding:10px 10px 8px;
-  background:var(--panel);border:1px solid var(--line)}
-.map svg{display:block;width:100%;height:auto}
-.map figcaption{display:flex;justify-content:space-between;margin-top:6px;font:500 .66rem/1 var(--mono);letter-spacing:.05em;color:var(--muted)}
-.map .hall{fill:#081120;stroke:var(--line-strong);stroke-width:.06}
-.map .rack{fill:#1b2b42}
-.map .cold{fill:rgba(143,211,255,.14)}
-.map .obj{fill:#22344d}
-.map .wall{stroke:var(--ice);stroke-width:.25}
-.map .zone{cursor:pointer}
-.map .zone circle{fill:#0a1424;stroke:var(--ice);stroke-width:.1}
-.map .zone text{fill:var(--ice-strong);font:600 .62px var(--mono);text-anchor:middle;dominant-baseline:central;pointer-events:none}
-.map .zone:hover circle,.map .zone:focus-visible circle{fill:#123352}
-.map .zone.on circle{fill:var(--ice)}
-.map .zone.on text{fill:var(--ink)}
-.map .cam{fill:var(--fg)}
-.map .cone{fill:rgba(238,245,255,.12)}
 
 .menu{position:fixed;inset:0;z-index:8;background:rgba(5,10,20,.96);padding:calc(env(safe-area-inset-top,0px) + 18px) max(20px,env(safe-area-inset-right,0px)) 24px max(20px,env(safe-area-inset-left,0px));overflow-y:auto}
 .menu .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;font:500 .76rem/1 var(--mono);color:var(--ice)}
@@ -319,15 +333,24 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   .joy{display:block;position:fixed;left:24px;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);width:128px;height:128px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(8,15,28,.55);pointer-events:auto;touch-action:none}
   .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(143,211,255,.32);border:1px solid var(--ice)}
   .actions [data-stop],.actions #sound-btn{display:none}
-  .dock,.map,.toast{display:none}
+  .dock,.toast{display:none}
   .panel,.panel.is-hero{left:0;right:0;top:auto;bottom:0;width:auto;height:min(44svh,26rem);border-width:1px 0 0;border-radius:14px 14px 0 0;background:var(--panel-solid);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
   .panel.is-hero::before{display:none}
   .panel.is-hero .scroll{overflow-y:auto;padding:1.1rem 1.15rem 1.4rem}
   .panel .head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .6rem .55rem 1.15rem;border-bottom:1px solid var(--line)}
   .panel .head{position:relative;padding-top:.95rem}
   .panel .head::before{content:"";position:absolute;left:50%;top:6px;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:var(--line-strong)}
-  .panel.is-hero .lede:not(.open){display:none}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats b{font-size:1.2rem}
+  .stats span{font-size:.7rem}
+  .stats li{padding:.6rem .6rem}
+  .story-text .fig{margin:0 0 .55rem}
+  .story-text .fig b{font-size:2.3rem}
+  .story-text .mgs{margin-top:.9rem}
+  .story-text .mgs .mg-btn{padding:.7rem .8rem;font-size:.84rem}
+  .story-text .links-sm{margin-top:.8rem}
+  .prog{display:block;position:absolute;top:calc(env(safe-area-inset-top,0px) + 72px);left:16px;margin:0;padding:.38rem .55rem;font:600 .72rem/1 var(--mono);letter-spacing:.04em;color:var(--ice-strong);background:rgba(5,10,20,.78);border:1px solid var(--line-strong)}
+  .verdict{left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 112px);text-align:left;font-size:1.45rem;max-width:none}
+  .badge .me{width:86px}
   .panel .head .count{font:500 .74rem/1 var(--mono);color:var(--ice)}
   .panel .head .nav{display:flex;gap:4px}
   .panel .head .nav button{width:42px;height:38px;border:1px solid var(--line);background:var(--raise);color:var(--fg);font:500 1rem/1 var(--mono)}
@@ -354,12 +377,12 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 <header class="top">
   <p class="brand"><b>Enzo Meneghini</b><span> · <span data-i18n="Redes e Infraestructura IT">Redes e Infraestructura IT</span></span></p>
   <span class="where" id="where" hidden></span>
-  <nav class="actions" aria-label="Accesos rápidos"><a class="btn" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener" data-cv>CV PDF</a><button class="btn" type="button" data-stop="8" data-i18n="Contacto">Contacto</button><button class="btn" type="button" id="walk-btn">Modo libre</button><button class="btn" type="button" id="sound-btn" aria-pressed="false">Sonido: no</button><button class="btn" type="button" id="lang-btn" aria-label="Cambiar idioma">EN</button><button class="btn menu-btn" id="menu-btn" type="button" aria-haspopup="dialog" data-i18n="Etapas">Etapas</button></nav>
+  <nav class="actions" aria-label="Accesos rápidos"><a class="btn" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener" data-cv>CV PDF</a><button class="btn" type="button" data-stop="5" data-i18n="Contacto">Contacto</button><button class="btn" type="button" id="walk-btn">Modo libre</button><button class="btn" type="button" id="sound-btn" aria-pressed="false">Sonido: no</button><button class="btn" type="button" id="lang-btn" aria-label="Cambiar idioma">EN</button><button class="btn menu-btn" id="menu-btn" type="button" aria-haspopup="dialog" data-i18n="Etapas">Etapas</button></nav>
 </header>
 
 <aside class="panel" id="panel">
   <div class="head">
-    <button class="count" id="count" type="button" style="background:none;border:0;padding:.4rem 0" aria-label="Mostrar u ocultar el contenido">01 / 09</button>
+    <button class="count" id="count" type="button" style="background:none;border:0;padding:.4rem 0" aria-label="Mostrar u ocultar el contenido"></button>
     <button class="btn close" id="reader-close" type="button" data-i18n="Cerrar">Cerrar</button>
     <div class="nav"><button type="button" id="m-prev" aria-label="Etapa anterior">↑</button><button type="button" id="m-next" aria-label="Etapa siguiente">↓</button></div>
   </div>
@@ -367,7 +390,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   <div class="foot"><button class="btn" type="button" id="prev"></button><button class="btn primary" type="button" id="next"></button><button class="btn" type="button" id="panel-close" data-i18n="Cerrar · E o Esc">Cerrar · E o Esc</button><a class="btn primary" id="cv-last" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener" hidden data-cv data-i18n="Descargar CV (PDF)">Descargar CV (PDF)</a></div>
 </aside>
 
-<div class="story" id="story"><div class="bars" id="bars"></div><div class="story-text" id="story-text"></div></div>
+<div class="story" id="story"><div class="bars" id="bars"></div><p class="prog" id="prog"></p><div class="story-text" id="story-text"></div></div>
 <div class="markers" id="markers"></div>
 <div class="crosshair" aria-hidden="true"></div>
 <div class="modal-bg" id="modal-bg"></div>
@@ -408,12 +431,8 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   <button class="arrow" type="button" id="d-next" aria-label="Etapa siguiente">→</button>
 </nav>
 
-<figure class="map" aria-label="Plano de la sala">
-  <svg id="map" viewBox="-11.6 -9.6 23.2 21.2" role="group"></svg>
-  <figcaption><span data-i18n="PLANO DE LA SALA">PLANO DE LA SALA</span><span>N ↑</span></figcaption>
-</figure>
-
-<p class="toast" id="toast" hidden>Rueda, flechas, números o el plano para moverte</p>
+<p class="toast" id="toast" hidden>Rueda, flechas o números para moverte</p>
+<p class="verdict" id="verdict" hidden aria-live="polite"></p>
 
 <div class="menu" id="menu" role="dialog" aria-label="Etapas" hidden>
   <div class="bar"><span data-i18n="ETAPAS DEL RECORRIDO">ETAPAS DEL RECORRIDO</span><button class="btn" type="button" id="menu-close" data-i18n="Cerrar">Cerrar</button></div>
@@ -427,14 +446,18 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 (() => {
   const ALL = JSON.parse(document.getElementById("dc-data").textContent);
   const LANG = (() => { try { const v = localStorage.getItem("dc-lang"); if (v === "es" || v === "en") return v; } catch (e) {} return (navigator.language || "es").toLowerCase().startsWith("es") ? "es" : "en"; })();
-  const EN = {"Vista aérea": "Aerial view", "SALA DE SERVIDORES · VISTA AÉREA": "SERVER ROOM · AERIAL VIEW", "Freelance · cableado": "Freelance · cabling", "FILA A · PATCH PANEL": "ROW A · PATCH PANEL", "Todo empieza en el cable": "It all starts with the cable", "Agua Potable · pasillo frío": "Agua Potable · cold aisle", "FILA C · PASILLO FRÍO": "ROW C · COLD AISLE", "De caerse cada 30 minutos a 99% de disponibilidad": "From outages every 30 minutes to 99% availability", "Accenture · staging": "Accenture · staging", "STAGING · MESA DE MIGRACIÓN": "STAGING · MIGRATION BENCH", "Un equipo de 4, rotaciones de 14 días": "A team of 4, 14-day rotations", "Canal 4 · NOC": "Canal 4 · NOC", "NOC · PARED DE MONITOREO": "NOC · MONITORING WALL", "Más de 50.000 abonados, 24/7": "50,000+ subscribers, 24/7", "BEXCA · rack nuevo": "BEXCA · new rack", "RACK NUEVO · BEXCA": "NEW RACK · BEXCA", "Mi propia empresa": "My own company", "Inventario": "Inventory", "RACK DE INVENTARIO": "INVENTORY RACK", "Inventario de herramientas": "Tool inventory", "Proyectos": "Projects", "RACK DE PROYECTOS": "PROJECTS RACK", "Formación y contacto": "Education and contact", "SALIDA · FORMACIÓN Y CONTACTO": "EXIT · EDUCATION AND CONTACT", "de disponibilidad, partiendo de caídas cada 30 minutos": "availability, starting from outages every 30 minutes", "en la factura de conectividad": "on the connectivity bill", "sucursales en la red que supervisé": "branch offices in the network I supervised", "promedio en incidentes críticos": "average on critical incidents", "Ver 1 logro más": "See 1 more achievement", "Ver {n} logros más": "See {n} more achievements", "Leer perfil": "Read profile", "Leer más": "Read more", "Tocá a la derecha para avanzar · deslizá hacia arriba para leer": "Tap the right side to move on · swipe up to read", "Las herramientas con las que trabajo, primero infraestructura y operación.": "The tools I work with, infrastructure and operations first.", "isitmyisp y {n} proyectos más.": "isitmyisp and {n} more projects.", "Títulos, cursos y contacto.": "Degrees, courses and contact.", "Perfil": "Profile", "Entrar a la sala →": "Enter the room →", "Descargar CV (PDF)": "Download CV (PDF)", "Ver perfil completo": "See full profile", "Deslizá sobre la sala o usá las flechas": "Swipe over the room or use the arrows", "Rueda, flechas, números o el plano": "Wheel, arrows, numbers or the floor plan", "Ordenadas como en un rack: primero infraestructura y operación": "Arranged like a rack: infrastructure and operations first", "{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack": "{n} projects · the three main ones first; hover each one to find it in the rack", "Ver los otros {n} proyectos": "See the other {n} projects", "Más repositorios en": "More repositories at", "TÍTULO UNIVERSITARIO": "UNIVERSITY DEGREE", "TECNICATURA": "TECHNICAL DEGREE", "CURSOS Y FORMACIÓN": "COURSES AND TRAINING", "CONTACTO": "CONTACT", "ver certificado": "see certificate", "CV en PDF (español)": "CV in PDF (Spanish)", "CV en PDF (inglés)": "CV in PDF (English)", "ASCENSO INTERNO · ANTES, EN EL MISMO ORGANISMO": "INTERNAL PROMOTION · BEFORE, AT THE SAME ORGANIZATION", "Ascendí desde Fullstack Developer Jr. a Encargado de Infraestructura TI.": "Promoted from Fullstack Developer Jr. to IT Infrastructure Lead.", "ACCESO · SALA 1": "ACCESS · ROOM 1", "Fin del recorrido": "End of the tour", "Volver al recorrido": "Back to the tour", "Modo libre": "Free mode", "Joystick para caminar · arrastrá para mirar": "Joystick to walk · drag to look", "Mouse para mirar · WASD para caminar · Shift corre · E para ver una zona · Esc suelta el mouse": "Mouse to look · WASD to walk · Shift to run · E to view a zone · Esc releases the mouse", "Acercate a un cartel y tocá «Ver» para abrir su contenido": "Walk up to a sign and tap “View” to open it", "Acercate a un cartel y apretá E (o hacé clic) para abrir su contenido": "Walk up to a sign and press E (or click) to open it", "Mouse para mirar · WASD o flechas para caminar · Shift corre · Esc suelta el mouse": "Mouse to look · WASD or arrows to walk · Shift to run · Esc releases the mouse", "Hacé clic en la sala para mirar con el mouse · Esc otra vez para volver al recorrido": "Click the room to look with the mouse · Esc again to go back to the tour", "Etapa": "Stop", "de": "of", "Redes e Infraestructura IT": "Networks and IT Infrastructure", "CV PDF": "CV PDF", "Contacto": "Contact", "Etapas": "Stops", "Cerrar": "Close", "Cerrar · E o Esc": "Close · E or Esc", "ETAPAS DEL RECORRIDO": "TOUR STOPS", "PLANO DE LA SALA": "FLOOR PLAN", "Sensibilidad": "Sensitivity", "Calidad": "Quality", "Auto": "Auto", "Alta": "High", "Media": "Medium", "Baja": "Low", "Mínima": "Minimum", "Ver": "View", "Correr": "Run", "Girá el teléfono para jugar mejor": "Rotate your phone for a better experience", "Seguir así": "Keep portrait", "Encendiendo la sala…": "Powering up the room…", "Cargando el motor 3D…": "Loading the 3D engine…", "Armando la sala…": "Building the room…", "Listo": "Ready", "FILA ": "ROW ", "SALA 1 · DATA CENTER": "ROOM 1 · DATA CENTER", "SALA 1 · BIENVENIDA": "ROOM 1 · WELCOME", "AGUA POTABLE · RED DE SUCURSALES": "AGUA POTABLE · BRANCH NETWORK", "/ 21 en línea": "/ 21 online", "INVENTARIO": "INVENTORY", "PROYECTOS": "PROJECTS", "FORMACIÓN": "EDUCATION", "Tráfico": "Traffic", "Latencia": "Latency", "Pérdida de paquetes": "Packet loss", "Sesiones BGP": "BGP sessions", "Temperatura de sala": "Room temperature", "Tickets abiertos": "Open tickets", "Hola, soy Enzo": "Hi, I'm Enzo", "Bienvenido a mi datacenter": "Welcome to my data center", "Jugar: resolvé un incidente": "Play: fix an incident", "INCIDENTE CRÍTICO": "CRITICAL INCIDENT", "Un servidor dejó de responder. Hacé clic en el rack con la alarma roja.": "A server stopped responding. Click the rack with the red alarm.", "Ese no es: buscá el rack con la luz roja.": "Not that one: look for the rack with the red light.", "Rack {r}: alarma «link down» en el puerto 12. Qué hacés?": "Rack {r}: “link down” alarm on port 12. What do you do?", "Reiniciar el servidor": "Restart the server", "Revisar el enlace del puerto 12": "Check the link on port 12", "Escalar al proveedor": "Escalate to the provider", "Eso no lo resuelve: el servidor responde, lo que falla es el enlace.": "That won't fix it: the server is up, the link is what's failing.", "Todavía no: primero revisá lo que está a tu alcance.": "Not yet: first check what's within your reach.", "Incidente resuelto en {s} s": "Incident resolved in {s} s", "En el NOC de Canal 4 resolví incidentes críticos en un tiempo promedio de 10 minutos.": "At Canal 4's NOC I resolved critical incidents in an average of 10 minutes.", "Se cortó el servicio. Probá de nuevo.": "The service went down. Try again.", "Jugar de nuevo": "Play again", "Seguir el recorrido": "Continue the tour", "Salir": "Exit", "Sonido: sí": "Sound: on", "Sonido: no": "Sound: off", "Ver en 1 minuto ▶": "Watch in 1 minute ▶", "Detener": "Stop"};
+  const EN = {"Vista aérea": "Aerial view", "SALA DE SERVIDORES · VISTA AÉREA": "SERVER ROOM · AERIAL VIEW", "Freelance · cableado": "Freelance · cabling", "FILA A · PATCH PANEL": "ROW A · PATCH PANEL", "Todo empieza en el cable": "It all starts with the cable", "Agua Potable · pasillo frío": "Agua Potable · cold aisle", "FILA C · PASILLO FRÍO": "ROW C · COLD AISLE", "De caerse cada 30 minutos a 99% de disponibilidad": "From outages every 30 minutes to 99% availability", "Accenture · staging": "Accenture · staging", "STAGING · MESA DE MIGRACIÓN": "STAGING · MIGRATION BENCH", "Un equipo de 4, rotaciones de 14 días": "A team of 4, 14-day rotations", "Canal 4 · NOC": "Canal 4 · NOC", "NOC · PARED DE MONITOREO": "NOC · MONITORING WALL", "Más de 50.000 abonados, 24/7": "50,000+ subscribers, 24/7", "BEXCA · rack nuevo": "BEXCA · new rack", "RACK NUEVO · BEXCA": "NEW RACK · BEXCA", "Mi propia empresa": "My own company", "Inventario": "Inventory", "RACK DE INVENTARIO": "INVENTORY RACK", "Inventario de herramientas": "Tool inventory", "Proyectos": "Projects", "RACK DE PROYECTOS": "PROJECTS RACK", "Formación y contacto": "Education and contact", "SALIDA · FORMACIÓN Y CONTACTO": "EXIT · EDUCATION AND CONTACT", "de disponibilidad, partiendo de caídas cada 30 minutos": "availability, starting from outages every 30 minutes", "en la factura de conectividad": "on the connectivity bill", "sucursales en la red que supervisé": "branch offices in the network I supervised", "promedio en incidentes críticos": "average on critical incidents", "Ver 1 logro más": "See 1 more achievement", "Ver {n} logros más": "See {n} more achievements", "Leer perfil": "Read profile", "Leer más": "Read more", "Tocá a la derecha para avanzar · deslizá hacia arriba para leer": "Tap the right side to move on · swipe up to read", "Las herramientas con las que trabajo, primero infraestructura y operación.": "The tools I work with, infrastructure and operations first.", "isitmyisp y {n} proyectos más.": "isitmyisp and {n} more projects.", "Títulos, cursos y contacto.": "Degrees, courses and contact.", "Perfil": "Profile", "Entrar a la sala →": "Enter the room →", "Descargar CV (PDF)": "Download CV (PDF)", "Ver perfil completo": "See full profile", "Deslizá sobre la sala o usá las flechas": "Swipe over the room or use the arrows", "Rueda, flechas, números o el plano": "Wheel, arrows, numbers or the floor plan", "Ordenadas como en un rack: primero infraestructura y operación": "Arranged like a rack: infrastructure and operations first", "{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack": "{n} projects · the three main ones first; hover each one to find it in the rack", "Ver los otros {n} proyectos": "See the other {n} projects", "Más repositorios en": "More repositories at", "TÍTULO UNIVERSITARIO": "UNIVERSITY DEGREE", "TECNICATURA": "TECHNICAL DEGREE", "CURSOS Y FORMACIÓN": "COURSES AND TRAINING", "CONTACTO": "CONTACT", "ver certificado": "see certificate", "CV en PDF (español)": "CV in PDF (Spanish)", "CV en PDF (inglés)": "CV in PDF (English)", "ASCENSO INTERNO · ANTES, EN EL MISMO ORGANISMO": "INTERNAL PROMOTION · BEFORE, AT THE SAME ORGANIZATION", "Ascendí desde Fullstack Developer Jr. a Encargado de Infraestructura TI.": "Promoted from Fullstack Developer Jr. to IT Infrastructure Lead.", "ACCESO · SALA 1": "ACCESS · ROOM 1", "Fin del recorrido": "End of the tour", "Volver al recorrido": "Back to the tour", "Modo libre": "Free mode", "Joystick para caminar · arrastrá para mirar": "Joystick to walk · drag to look", "Mouse para mirar · WASD para caminar · Shift corre · E para ver una zona · Esc suelta el mouse": "Mouse to look · WASD to walk · Shift to run · E to view a zone · Esc releases the mouse", "Acercate a un cartel y tocá «Ver» para abrir su contenido": "Walk up to a sign and tap “View” to open it", "Acercate a un cartel y apretá E (o hacé clic) para abrir su contenido": "Walk up to a sign and press E (or click) to open it", "Mouse para mirar · WASD o flechas para caminar · Shift corre · Esc suelta el mouse": "Mouse to look · WASD or arrows to walk · Shift to run · Esc releases the mouse", "Hacé clic en la sala para mirar con el mouse · Esc otra vez para volver al recorrido": "Click the room to look with the mouse · Esc again to go back to the tour", "Arrastrá sobre la sala para mirar · WASD o flechas para caminar · Esc para volver al recorrido": "Drag over the room to look · WASD or arrows to walk · Esc to go back to the tour","Etapa": "Stop", "de": "of", "Redes e Infraestructura IT": "Networks and IT Infrastructure", "CV PDF": "CV PDF", "Contacto": "Contact", "Etapas": "Stops", "Cerrar": "Close", "Cerrar · E o Esc": "Close · E or Esc", "ETAPAS DEL RECORRIDO": "TOUR STOPS", "PLANO DE LA SALA": "FLOOR PLAN", "Sensibilidad": "Sensitivity", "Calidad": "Quality", "Auto": "Auto", "Alta": "High", "Media": "Medium", "Baja": "Low", "Mínima": "Minimum", "Ver": "View", "Correr": "Run", "Girá el teléfono para jugar mejor": "Rotate your phone for a better experience", "Seguir así": "Keep portrait", "Encendiendo la sala…": "Powering up the room…", "Cargando el motor 3D…": "Loading the 3D engine…", "Armando la sala…": "Building the room…", "Preparando los materiales…": "Preparing materials…", "Ajustando la calidad a tu equipo…": "Tuning quality for your device…", "Versión liviana: este navegador no tiene aceleración gráfica.": "Light version: this browser has no graphics acceleration.", "Ver en 3D igual": "View in 3D anyway", "Listo": "Ready", "FILA ": "ROW ", "SALA 1 · DATA CENTER": "ROOM 1 · DATA CENTER", "SALA 1 · BIENVENIDA": "ROOM 1 · WELCOME", "AGUA POTABLE · RED DE SUCURSALES": "AGUA POTABLE · BRANCH NETWORK", "/ 21 en línea": "/ 21 online", "INVENTARIO": "INVENTORY", "PROYECTOS": "PROJECTS", "FORMACIÓN": "EDUCATION", "Tráfico": "Traffic", "Latencia": "Latency", "Pérdida de paquetes": "Packet loss", "Sesiones BGP": "BGP sessions", "Temperatura de sala": "Room temperature", "Tickets abiertos": "Open tickets", "Hola, soy Enzo": "Hi, I'm Enzo", "Bienvenido a mi datacenter": "Welcome to my data center", "Jugar: resolvé un incidente": "Play: fix an incident", "INCIDENTE CRÍTICO": "CRITICAL INCIDENT", "Un servidor dejó de responder. Hacé clic en el rack con la alarma roja.": "A server stopped responding. Click the rack with the red alarm.", "Ese no es: buscá el rack con la luz roja.": "Not that one: look for the rack with the red light.", "Rack {r}: alarma «link down» en el puerto 12. Qué hacés?": "Rack {r}: “link down” alarm on port 12. What do you do?", "Reiniciar el servidor": "Restart the server", "Revisar el enlace del puerto 12": "Check the link on port 12", "Escalar al proveedor": "Escalate to the provider", "Eso no lo resuelve: el servidor responde, lo que falla es el enlace.": "That won't fix it: the server is up, the link is what's failing.", "Todavía no: primero revisá lo que está a tu alcance.": "Not yet: first check what's within your reach.", "Incidente resuelto en {s} s": "Incident resolved in {s} s", "En el NOC de Canal 4 resolví incidentes críticos en un tiempo promedio de 10 minutos.": "At Canal 4's NOC I resolved critical incidents in an average of 10 minutes.", "Se cortó el servicio. Probá de nuevo.": "The service went down. Try again.", "Jugar de nuevo": "Play again", "Seguir el recorrido": "Continue the tour", "Salir": "Exit", "Sonido: sí": "Sound: on", "Sonido: no": "Sound: off", "Ver en 1 minuto ▶": "Watch in 1 minute ▶", "Detener": "Stop"};
   const t = (k) => (LANG === "en" && EN[k] !== undefined ? EN[k] : k);
+  const L2 = (es, en) => (LANG === "en" ? en : es);
   const loader = document.getElementById("loader");
   function progress(p, msg) { document.getElementById("lbar").style.width = Math.round(p * 100) + "%"; if (msg) document.getElementById("lmsg").textContent = t(msg); }
-  function hideLoader() { if (!loader || loader.classList.contains("off")) return; progress(1, "Listo"); setTimeout(() => loader.classList.add("off"), 250); setTimeout(() => loader.remove(), 1100); }
+  function hideLoader() { if (!loader || loader.classList.contains("off")) return; progress(1, "Listo"); setTimeout(() => loader.classList.add("off"), 250); setTimeout(() => loader.remove(), 1100); setTimeout(() => verdictDue && playVerdict(), 700); }
   progress(0.2, "Encendiendo la sala…");
   setTimeout(hideLoader, 15000);
   const DATA = ALL[LANG];
+  // fuera los proveedores de Canal 4: chips, inventario y rack de herramientas
+  const HIDDEN_TECH = /\b(OCA|GGC)\b|Huawei/;
+  for (const c of DATA.skills || []) c.items = c.items.filter((x) => !HIDDEN_TECH.test(x));
   document.documentElement.lang = LANG;
   const root = document.documentElement;
   const mq = matchMedia("(max-width: 899px)");
@@ -446,97 +469,166 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   /* Plano de la sala en metros: una sola fuente para el 3D y para el mapa */
   const LAYOUT = {
     rows: [{ n: "A", z: -6, f: 1 }, { n: "B", z: -3.6, f: -1 }, { n: "C", z: -1.2, f: 1 }, { n: "D", z: 1.2, f: -1 }],
-    staging: { x: -7.3, z: 5.0 },
+    staging: { x: 3.2, z: 5.6 },
     noc: { x: 10.3, z: 5.5, len: 6.6 },
     projects: { x: -2.8, z: 9.6 },
     bexca: { x: 4.0, z: 9.45 },
     inventory: { x: 0.6, z: 9.6 },
   };
+  // 5 capítulos y un cierre. Textos aprobados en textos-fase2.md; todo sale del CV Maestro
+  const HEAD = L2("Especialista en Redes e Infraestructura IT · Líder de equipos · Data center 24/7", "IT Infrastructure & Network Specialist · Team Lead · 24/7 Data Center");
   const STOPS = [
-    { id: "inicio", label: t("Vista aérea"), zone: t("SALA DE SERVIDORES · VISTA AÉREA"), kind: "hero", spot: null },
-    { id: "cableado", label: t("Freelance · cableado"), zone: t("FILA A · PATCH PANEL"), kind: "exp", exp: ["Freelance (+25 clientes)"], h: t("Todo empieza en el cable"), spot: [0, -5.2] },
-    { id: "agua-potable", label: t("Agua Potable · pasillo frío"), zone: t("FILA C · PASILLO FRÍO"), kind: "exp", exp: ["Agua Potable de Jujuy | Encargado", "Agua Potable de Jujuy | Fullstack"], h: t("De caerse cada 30 minutos a 99% de disponibilidad"), spot: [3.5, 0] },
-    { id: "staging", label: t("Accenture · staging"), zone: t("STAGING · MESA DE MIGRACIÓN"), kind: "exp", exp: ["Accenture"], h: t("Un equipo de 4, rotaciones de 14 días"), spot: [-7.3, 5.0] },
-    { id: "noc", label: t("Canal 4 · NOC"), zone: t("NOC · PARED DE MONITOREO"), kind: "exp", exp: ["Canal 4 Jujuy"], h: t("Más de 50.000 abonados, 24/7"), spot: [9.2, 5.5] },
-    { id: "bexca", label: t("BEXCA · rack nuevo"), zone: t("RACK NUEVO · BEXCA"), kind: "exp", exp: ["BEXCA"], h: t("Mi propia empresa"), spot: [4.0, 9.45] },
-    { id: "inventario", label: t("Inventario"), zone: t("RACK DE INVENTARIO"), kind: "skills", h: t("Inventario de herramientas"), spot: [0.6, 9.6] },
-    { id: "proyectos", label: t("Proyectos"), zone: t("RACK DE PROYECTOS"), kind: "projects", h: t("Proyectos"), spot: [-2.8, 9.6] },
-    { id: "formacion", label: t("Formación y contacto"), zone: t("SALIDA · FORMACIÓN Y CONTACTO"), kind: "edu", h: t("Formación y contacto"), spot: [-5.45, 9.9] },
+    { id: "veredicto", kind: "hero", spot: null, label: L2("Veredicto", "Verdict"), zone: L2("SALA 1 · DATA CENTER", "ROOM 1 · DATA CENTER"), h: "Enzo Meneghini",
+      line: L2("Más de 6 años sosteniendo servicios críticos: de la red de 21 sucursales de un organismo público a la operación 24/7 de un ISP de más de 50.000 abonados.",
+               "More than 6 years keeping critical services running: from the 21-branch network of a public organization to the 24/7 operation of an ISP with more than 50,000 subscribers.") },
+    { id: "agua-potable", kind: "chapter", spot: [3.5, 0], exp: ["Agua Potable de Jujuy | Encargado"], mg: ["agua-potable"],
+      label: "Agua Potable", zone: L2("AGUA POTABLE DE JUJUY · AGO 2024 – ABR 2026", "AGUA POTABLE DE JUJUY · AUG 2024 – APR 2026"),
+      h: L2("De caerse cada 30 minutos a 99% de disponibilidad", "From going down every 30 minutes to 99% availability"),
+      fig: "99%", figL: L2("de disponibilidad", "availability"),
+      line: L2("Ataqué las causas en la red de 21 sucursales: un loop de capa 2, cableado degradado y gateways fuera de servicio.", "I went after the causes across the 21-branch network: a layer 2 loop, degraded cabling and gateways out of service."),
+      tags: [L2("ASCENSO INTERNO · de Fullstack Developer Jr. a Encargado de Infraestructura TI", "INTERNAL PROMOTION · from Jr. Fullstack Developer to IT Infrastructure Lead"),
+             L2("CONSULTOR EXTERNO · NOV 2026, ya fuera del organismo", "EXTERNAL CONSULTANT · NOV 2026, after leaving the organization")],
+      detail: L2([
+        "Reduje un 90% la factura de conectividad entre sedes: reemplazamos una tirada de fibra exclusiva por conexiones individuales y pasamos varias conexiones a WireGuard.",
+        "Supervisé un equipo de 4 personas y la red de 21 sucursales; gestioné a los contratistas en recableados (dos edificios de más de 100 usuarios cada uno) y en mejoras de servidores.",
+        "Administré +15 servidores físicos y virtuales sobre Proxmox VE y Windows Server, y brindé soporte N3 sobre red y bases de datos.",
+        "Reforcé la seguridad: cierre de puertos expuestos verificado desde el exterior, segmentación por VLANs, equipos y sistemas actualizados y un gestor de contraseñas para el equipo.",
+        "Gestioné el presupuesto del área de infraestructura: compras, cotizaciones y selección de proveedores.",
+        "Definí políticas y estándares de calidad del área, un plan de recuperación ante desastres y un plan de backups. Implementé el inventario de activos de TI con GLPI.",
+        "Automaticé el despliegue de aplicaciones al hacer merge a main, eliminando la intervención manual de infraestructura.",
+        "Implementé servicios de IA on-premise con un LLM local sobre Ollama.",
+        ["Consultoría, nov 2026:", "Agua Potable me contrató como consultor externo para resolver la caída del acceso RD Web/RDS. El problema era un desfase horario entre las VMs Hyper-V y el controlador de dominio que rompía Kerberos; corregí la jerarquía NTP del dominio y el acceso quedó restablecido."],
+        ["Antes, como Fullstack Developer Jr. (ago – dic 2024):", "migré sistemas legacy de GeneXus a Java/Angular, con impacto directo en la facturación de +100.000 habitantes."],
+      ], [
+        "Cut the connectivity bill between sites by 90%: we replaced a dedicated fiber run with individual connections and moved several links to WireGuard.",
+        "Supervised a team of 4 and the network of 21 branches; managed contractors for recabling (two buildings with more than 100 users each) and server upgrades.",
+        "Managed 15+ physical and virtual servers on Proxmox VE and Windows Server, and provided L3 support on network and databases.",
+        "Strengthened security: exposed ports closed and verified from outside, VLAN segmentation, updated equipment and systems, and a password manager for the team.",
+        "Managed the infrastructure area's budget: purchasing, quotes and vendor selection.",
+        "Defined the area's policies and quality standards, a disaster recovery plan and a backup plan. Implemented the IT asset inventory with GLPI.",
+        "Automated application deployment on merge to main, removing manual infrastructure work.",
+        "Deployed on-premise AI services with a local LLM on Ollama.",
+        ["Consulting, Nov 2026:", "Agua Potable hired me as an external consultant to fix the failed RD Web/RDS access. The cause was a time drift between the Hyper-V VMs and the domain controller that broke Kerberos; I fixed the domain's NTP hierarchy and access was restored."],
+        ["Before, as Jr. Fullstack Developer (Aug – Dec 2024):", "migrated legacy GeneXus systems to Java/Angular, directly affecting billing for 100,000+ residents."],
+      ]) },
+    { id: "canal-4", kind: "chapter", spot: [9.2, 5.5], exp: ["Canal 4 Jujuy"], mg: ["noc"],
+      label: "Canal 4", zone: L2("CANAL 4 JUJUY · NOC · ABR – AGO 2026", "CANAL 4 JUJUY · NOC · APR – AUG 2026"),
+      h: L2("Disponibilidad cercana al 99%, incluso durante la migración a IPv6", "Availability close to 99%, even during the IPv6 migration"),
+      fig: "10 min", figL: L2("promedio en incidentes críticos", "average on critical incidents"),
+      line: L2("Operé en turnos 24/7 la red FTTH y el data center de un ISP de más de 50.000 abonados, y participé en el diseño y la migración a dual stack IPv4/IPv6 con BGP y OSPF.",
+               "I operated, in 24/7 shifts, the FTTH network and data center of an ISP with more than 50,000 subscribers, and took part in the design and migration to IPv4/IPv6 dual stack with BGP and OSPF."),
+      detail: L2([
+        "Provisioné, diagnostiqué y puse en servicio abonados sobre OLTs y ONTs, con configuración de switches, routers y BGP.",
+        "Lideré reuniones técnicas en inglés con equipos internacionales.",
+        "Monitoreo con Grafana y Prometheus.",
+        "Gestioné solicitudes en Jira, escribí scripts Bash/Python y mantuve runbooks para tareas recurrentes del NOC.",
+        "Administré la central telefónica Issabel (Asterisk): internos, troncales SIP y troubleshooting de llamadas.",
+      ], [
+        "Provisioned, troubleshot and activated subscribers on OLTs and ONTs, configuring switches, routers and BGP.",
+        "Led technical meetings in English with international teams.",
+        "Monitoring with Grafana and Prometheus.",
+        "Handled requests in Jira, wrote Bash/Python scripts and maintained runbooks for recurring NOC tasks.",
+        "Managed the Issabel (Asterisk) phone system: extensions, SIP trunks and call troubleshooting.",
+      ]) },
+    { id: "escala", kind: "chapter", spot: [LAYOUT.staging.x + 0.9, LAYOUT.staging.z], exp: ["Accenture", "Freelance (+25 clientes)"], mg: ["staging", "cableado"],
+      label: L2("Escala", "Scale"), zone: L2("ACCENTURE · PROYECTO RIO TINTO · OCT 2025 – ABR 2026", "ACCENTURE · RIO TINTO PROJECT · OCT 2025 – APR 2026"),
+      h: L2("Site Lead en un sitio minero de unas 2.000 personas", "Site Lead at a mining site of about 2,000 people"),
+      fig: L2("1.500", "1,500"), figL: L2("equipos en la migración de la que participé", "computers in the migration I took part in"),
+      line: L2("Lideré un equipo de 4 técnicos en rotaciones de 14 días y coordiné cada relevo con el equipo entrante para mantener la continuidad del servicio.",
+               "I led a team of 4 technicians in 14-day rotations and coordinated every handover with the incoming team to keep the service running."),
+      line2: L2("Antes, de 2020 a 2024, diseñé e instalé redes y cableado estructurado para más de 25 clientes como freelance.",
+                "Before that, from 2020 to 2024, I designed and installed networks and structured cabling for more than 25 clients as a freelancer."),
+      detail: L2([
+        "Resolví incidentes de hardware, software y red en el momento, en coordinación con el equipo de IT local; realicé cableado y montaje de switches.",
+        "Usé Microsoft Intune para la gestión de los dispositivos del sitio y gestioné tickets en ServiceNow.",
+        "Gestioné altas, bajas y permisos de acceso con criterio de mínimo privilegio.",
+        "Freelance: trabajos como contratista de una empresa del sector eléctrico; resolví problemas de interferencia y rendimiento causados por cableado deficiente; DNS, dominios y certificados TLS/SSL para clientes.",
+      ], [
+        "Solved hardware, software and network incidents on the spot, together with the local IT team; did cabling and switch mounting.",
+        "Used Microsoft Intune to manage the site's devices and handled tickets in ServiceNow.",
+        "Managed user onboarding, offboarding and access permissions under the principle of least privilege.",
+        "Freelance: work as a contractor for a company in the electrical sector; solved interference and performance problems caused by poor cabling; DNS, domains and TLS/SSL certificates for clients.",
+      ]) },
+    { id: "construyo", kind: "chapter", spot: [4.0, 9.45], exp: ["BEXCA"], mg: ["bexca", "proyectos"],
+      label: L2("Lo que construyo", "What I build"), zone: L2("BEXCA · ISITMYISP · DESDE SEP 2026", "BEXCA · ISITMYISP · SINCE SEP 2026"),
+      h: L2("Del relevamiento a la puesta en marcha, con mi propia empresa", "From site survey to go-live, with my own company"),
+      fig: "3", figL: L2("oficinas de más de 20 puestos cada una", "offices with more than 20 workstations each"),
+      line: L2("Con BEXCA diseñé la red, armé los racks de telecomunicaciones y coordiné a los 4 técnicos que contrato por obra.",
+               "With BEXCA I designed the network, built the telecom racks and coordinated the 4 technicians I hire per job."),
+      line2: L2("En paralelo desarrollo isitmyisp, un monitor de conectividad open source que dice si la falla es de la red interna, del router o del ISP: 5 versiones publicadas y 277 tests automatizados.",
+                "Alongside, I build isitmyisp, an open source connectivity monitor that tells you whether the fault is the internal network, the router or the ISP: 5 releases and 277 automated tests."),
+      detail: [L2("Instalo servidores domésticos para clientes particulares con videovigilancia sobre Frigate (NVR open source).", "I install home servers for private clients with video surveillance on Frigate (open source NVR).")] },
+    { id: "contacto", kind: "close", spot: [6.9, 10.2], mg: ["inventario"],
+      label: L2("Contacto", "Contact"), zone: L2("SALIDA · CREDENCIAL DE ACCESO", "EXIT · ACCESS BADGE"), h: L2("Escribime", "Write to me") },
   ];
-  const N = STOPS.length;
+  const N = STOPS.length, LAST = N - 1;
   const CV = `https://www.enzo-meneghini.com/cv/${LANG}.pdf`;
+  const MAIL = "contacto@enzo-meneghini.com", LINKEDIN = "https://www.linkedin.com/in/enzo-meneghini";
   const ME = "/*MEIMG*/";
-  const PHOTO = `<figure class="me"><img src="${ME}" alt="Foto de Enzo Meneghini" width="460" height="580"><figcaption>${t("ACCESO · SALA 1")}</figcaption></figure>`;
+  // la cara aparece una sola vez: en la credencial del cierre
+  const PHOTO = `<figure class="me"><img src="${ME}" alt="${L2("Foto de Enzo Meneghini", "Photo of Enzo Meneghini")}" width="460" height="580" loading="lazy"><figcaption>${L2("CREDENCIAL DE ACCESO", "ACCESS BADGE")}</figcaption></figure>`;
   // cifras tomadas literal de los logros del CV Maestro
   const STAT_LIST = [
-    ["99%", t("de disponibilidad, partiendo de caídas cada 30 minutos")],
-    ["−90%", t("en la factura de conectividad")],
-    ["21", t("sucursales en la red que supervisé")],
-    ["10 min", t("promedio en incidentes críticos")],
+    ["99%", L2("de disponibilidad, partiendo de caídas cada 30 minutos", "availability, starting from outages every 30 minutes")],
+    ["−90%", L2("en la factura de conectividad entre sedes", "on the connectivity bill between sites")],
+    ["10 min", L2("promedio en incidentes críticos", "average on critical incidents")],
   ];
   const STATS = `<ul class="stats">${STAT_LIST.map(([b, t]) => `<li><b>${b}</b><span>${t}</span></li>`).join("")}</ul>`;
-  const pad = (i) => String(i + 1).padStart(2, "0");
+  // "2 de 5 · Agua Potable"; el cierre va sin número
+  const num = (k) => (k < LAST ? String(k + 1) : "@");
+  const tag = (k) => (k < LAST ? `${k + 1} ${L2("de", "of")} ${LAST} · ${STOPS[k].label}` : STOPS[k].label);
+  const CREDLY = (DATA.courses.find((c) => /credly/i.test(c.url || "")) || {}).url || "";
+  const EDU = L2([
+    ["Analista Programador Universitario", "Universidad Nacional de Jujuy · promedio 8,35"],
+    ["Tecnicatura en Hardware de PC y Redes", "Universidad Nacional de Catamarca"],
+    ["Beca NetDreamTeam, CCNA y CCNP (en curso)", "insignia Credly “CCNA: Introduction to Networks”", CREDLY],
+    ["Lightera (ex Furukawa)", "FCP Fibras Ópticas, DCS Base y DCS Lab"],
+    ["EF SET 77/100 (C2)", ""],
+  ], [
+    ["University Programmer Analyst", "National University of Jujuy (UNJu) · GPA 8.35"],
+    ["Technical Degree in PC Hardware and Networking", "National University of Catamarca"],
+    ["NetDreamTeam scholarship, CCNA and CCNP (in progress)", "Credly badge “CCNA: Introduction to Networks”", CREDLY],
+    ["Lightera (formerly Furukawa)", "FCP Optical Fiber, DCS Base and DCS Lab"],
+    ["EF SET 77/100 (C2)", ""],
+  ]);
 
   /* ---------- contenido de cada etapa ---------- */
   const chips = (arr, cls = "") => `<ul class="chips ${cls}">${arr.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
-  function bullets(list, show = 3) {
-    const head = list.slice(0, show).map((b) => `<li>${esc(b)}</li>`).join("");
-    const rest = list.slice(show).map((b) => `<li hidden data-extra>${esc(b)}</li>`).join("");
-    const btn = list.length > show ? `<button class="more" type="button" data-more>${list.length - show === 1 ? t("Ver 1 logro más") : t("Ver {n} logros más").replace("{n}", list.length - show)}</button>` : "";
-    return `<ul class="bullets">${head}${rest}</ul>${btn}`;
+  // herramientas de cada capítulo, sin repetir; fuera los proveedores de Canal 4
+  function techOf(s) {
+    const seen = new Set(), out = [];
+    for (const k of s.exp || []) for (const x of (DATA.exp[k] && DATA.exp[k].tech) || []) if (!HIDDEN_TECH.test(x) && !seen.has(x)) { seen.add(x); out.push(x); }
+    return out;
   }
-  function expBlock(e, opts = {}) {
-    return `<p class="role">${esc(e.title)}</p><p class="org">${esc(e.company)}</p><p class="when">${esc(e.period)} · ${esc(e.location)}</p>${bullets(e.bullets, opts.show ?? 3)}${chips(e.tech)}`;
-  }
+  const mgs = (s, cls = "") => (s.mg && s.mg.length ? `<div class="mgs ${cls}">${s.mg.map(mgButton).join("")}</div>` : "");
+  const smallLinks = () => `<p class="links-sm"><a href="${CV}" target="_blank" rel="noopener">CV PDF</a><span aria-hidden="true">·</span><a href="mailto:${MAIL}">${MAIL}</a><span aria-hidden="true">·</span><button class="linkish" type="button" data-auto>${t("Ver en 1 minuto ▶")}</button></p>`;
+  const detailBtn = () => `<button class="more" type="button" data-detail aria-expanded="false">${L2("Ver detalle", "See details")}</button>`;
   let skillCat = 0, projectSel = 0;
   function storyHTML(i) {
     const s = STOPS[i], kicker = `<p class="kicker">${esc(s.zone)}</p>`;
-    if (s.kind === "hero") return `${kicker}<div class="idrow">${PHOTO}<h1>Enzo Meneghini</h1></div><p class="sub">${esc(DATA.headline)}</p>${STATS}<div class="story-actions"><button class="btn primary" type="button" data-auto>${t("Ver en 1 minuto ▶")}</button><button class="btn" type="button" data-read>${t("Leer perfil")}</button><a class="btn" href="${CV}" target="_blank" rel="noopener">CV PDF</a></div><p class="howto">${t("Tocá a la derecha para avanzar · deslizá hacia arriba para leer")}</p>`;
-    let sub = "";
-    if (s.kind === "exp") { const e = DATA.exp[s.exp[0]]; sub = `<p class="sub"><b>${esc(e.title)}</b> · ${esc(e.company)}</p><p class="when">${esc(e.period)}</p>`; }
-    else if (s.kind === "skills") sub = `<p class="sub">${t("Las herramientas con las que trabajo, primero infraestructura y operación.")}</p>`;
-    else if (s.kind === "projects") sub = `<p class="sub">${t("isitmyisp y {n} proyectos más.").replace("{n}", DATA.projects.length - 1)}</p>`;
-    else sub = `<p class="sub">${t("Títulos, cursos y contacto.")}</p>`;
-    return `${kicker}<h2>${esc(s.h)}</h2>${sub}${mgButton(s.id)}<div class="story-actions"><button class="btn primary" type="button" data-read>${t("Leer más")}</button>${i === N - 1 ? `<a class="btn" href="${CV}" target="_blank" rel="noopener">CV PDF</a>` : ""}</div>`;
+    if (s.kind === "hero") return `${kicker}<h1>Enzo Meneghini</h1><p class="sub">${esc(HEAD)}</p>${STATS}<div class="story-actions"><button class="btn primary" type="button" data-go="1">${L2("Recorrer la sala →", "Walk the room →")}</button></div>${smallLinks()}<p class="howto">${t("Tocá a la derecha para avanzar · deslizá hacia arriba para leer")}</p>`;
+    if (s.kind === "close") return `${kicker}<h2>${esc(s.h)}</h2><div class="story-actions"><a class="btn primary" href="mailto:${MAIL}">${MAIL}</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="${CV}" target="_blank" rel="noopener">CV PDF</a><button class="btn" type="button" data-read>${L2("Ver formación", "See education")}</button></div>`;
+    return `${kicker}<h2>${esc(s.h)}</h2><p class="fig"><b>${esc(s.fig)}</b><span>${esc(s.figL)}</span></p><p class="sub">${esc(s.line)}</p>${mgs(s, "sm")}<div class="story-actions"><button class="btn" type="button" data-read>${L2("Detalle", "Details")}</button><button class="btn primary" type="button" data-go="${i + 1}">${L2("Siguiente", "Next")} →</button></div>`;
   }
   function render(i) {
     const s = STOPS[i];
     const kicker = `<p class="kicker">${esc(s.zone)}</p>`;
-    if (s.kind === "hero" && mq.matches) return `${kicker}<div class="idrow">${PHOTO}<h2>${t("Perfil")}</h2></div><p class="lede open">${esc(DATA.profile)}</p>${STATS}<div class="cta"><button class="btn primary" type="button" data-go="1">${t("Entrar a la sala →")}</button><a class="btn" href="${CV}" target="_blank" rel="noopener">${t("Descargar CV (PDF)")}</a></div>`;
-    if (s.kind === "hero") {
-      const prof = DATA.profile, cut = prof.indexOf(". ") + 1, first = prof.slice(0, cut), rest = prof.slice(cut).trim();
-      return `${kicker}<div class="idrow">${PHOTO}<div><p class="headline">${esc(DATA.headline)}</p><h1>Enzo Meneghini</h1></div></div>${STATS}<p class="lede">${esc(first)}<span hidden data-extra> ${esc(rest)}</span></p><button class="more" type="button" data-more-hero>${t("Ver perfil completo")}</button>
-        <div class="cta"><button class="btn primary" type="button" data-go="1">${t("Entrar a la sala →")}</button><button class="btn" type="button" data-auto>${t("Ver en 1 minuto ▶")}</button><a class="btn" href="${CV}" target="_blank" rel="noopener">${t("Descargar CV (PDF)")}</a></div><p class="howto">${mq.matches ? t("Deslizá sobre la sala o usá las flechas") : t("Rueda, flechas, números o el plano")}</p>`;
+    if (s.kind === "hero") return `${kicker}<h1>Enzo Meneghini</h1><p class="headline">${esc(HEAD)}</p><p class="lede">${esc(s.line)}</p>${STATS}<div class="cta"><button class="btn primary big" type="button" data-go="1">${L2("Recorrer la sala →", "Walk the room →")}</button></div>${smallLinks()}`;
+    if (s.kind === "close") {
+      return `${kicker}<h2>${esc(s.h)}</h2>
+        <div class="badge">${PHOTO}<div class="badge-id"><p class="badge-name">Enzo Meneghini</p><p class="badge-role">${esc(HEAD)}</p><p class="badge-meta">${L2("Jujuy, Argentina · Inglés C1", "Jujuy, Argentina · English C1")}</p></div></div>
+        <div class="cta close-cta"><a class="btn primary" href="mailto:${MAIL}">${MAIL}</a><a class="btn" href="${LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">${L2("CV PDF (español)", "CV PDF (Spanish)")}</a><a class="btn" href="https://www.enzo-meneghini.com/cv/en.pdf" target="_blank" rel="noopener">${L2("CV PDF (inglés)", "CV PDF (English)")}</a></div>
+        <h3>${L2("FORMACIÓN", "EDUCATION")}</h3><ul class="list">${EDU.map(([a, b, url]) => `<li><strong>${esc(a)}</strong>${b ? `<span class="meta">${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(b)}</a>` : esc(b)}</span>` : ""}</li>`).join("")}</ul>
+        <button class="more" type="button" data-tools aria-expanded="false">${L2("Ver herramientas", "See tools")}</button>
+        <div class="tools" hidden><p class="when">${t("Ordenadas como en un rack: primero infraestructura y operación")}</p><div class="tabs" role="tablist" aria-label="${L2("Grupos de herramientas", "Tool groups")}">${DATA.skills.map((c, k) => `<button type="button" role="tab" data-cat="${k}" aria-selected="${k === skillCat}">${esc(c.title)}<span class="n">${c.items.length}</span></button>`).join("")}</div>
+        <div id="cat-list" role="tabpanel">${chips(DATA.skills[skillCat].items, "big")}</div></div>${mgs(s)}`;
     }
-    if (s.kind === "exp") {
-      const [main, before] = s.exp.map((k) => DATA.exp[k]);
-      let html = `${kicker}<h2>${esc(s.h)}</h2>${mgButton(s.id)}${expBlock(main)}`;
-      if (before) html += `<div class="sub"><h3>${t("ASCENSO INTERNO · ANTES, EN EL MISMO ORGANISMO")}</h3><p class="note" style="margin:0 0 .8rem">${t("Ascendí desde Fullstack Developer Jr. a Encargado de Infraestructura TI.")}</p>${expBlock(before, { show: 2 })}</div>`;
-      return html;
-    }
-    if (s.kind === "skills") {
-      const total = DATA.skills.reduce((n, c) => n + c.items.length, 0);
-      return `${kicker}<h2>${esc(s.h)}</h2>${mgButton(s.id)}<p class="when">${t("Ordenadas como en un rack: primero infraestructura y operación")}</p>
-        <div class="tabs" role="tablist" aria-label="Grupos de herramientas">${DATA.skills.map((c, k) => `<button type="button" role="tab" data-cat="${k}" aria-selected="${k === skillCat}">${esc(c.title)}<span class="n">${c.items.length}</span></button>`).join("")}</div>
-        <div id="cat-list" role="tabpanel">${chips(DATA.skills[skillCat].items, "big")}</div>`;
-    }
-    if (s.kind === "projects") {
-      return `${kicker}<h2>${esc(s.h)}</h2>${mgButton(s.id)}<p class="when">${t("{n} proyectos · los tres principales primero; pasá por cada uno para ubicarlo en el rack").replace("{n}", DATA.projects.length)}</p>
-        <ol class="projects">${DATA.projects.map((p, k) => `<li tabindex="0" data-proj="${k}" class="${k === projectSel ? "on" : ""}"${k >= 3 ? " hidden data-xproj" : ""}><strong>${esc(p.name)}</strong><p>${esc(p.description)}</p>${chips(p.tech)}
-          <span class="links">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">demo</a>` : ""}${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">github</a>` : ""}${p.download ? `<a href="${esc(p.download)}" target="_blank" rel="noopener">docker hub</a>` : ""}</span></li>`).join("")}</ol><button class="more" type="button" data-more-proj>${t("Ver los otros {n} proyectos").replace("{n}", DATA.projects.length - 3)}</button><p class="note">${t("Más repositorios en")} <a href="https://github.com/21Enzo17" target="_blank" rel="noopener">github.com/21Enzo17</a></p>`;
-    }
-    return `${kicker}<h2>${esc(s.h)}</h2>
-      <h3>${t("TÍTULO UNIVERSITARIO")}</h3><ul class="list">${DATA.education.slice(0, 1).map((e) => `<li><strong>${esc(e.degree)}</strong><span class="meta">${esc(e.institution)} · ${esc(e.period)}${e.gpa ? " · " + esc(e.gpa) : ""}</span><p>${esc(e.description)}</p></li>`).join("")}</ul>
-      <h3>${t("TECNICATURA")}</h3><ul class="list">${DATA.education.slice(1).map((e) => `<li><strong>${esc(e.degree)}</strong><span class="meta">${esc(e.institution)} · ${esc(e.period)}${e.gpa ? " · " + esc(e.gpa) : ""}</span><p>${esc(e.description)}</p></li>`).join("")}</ul>
-      <h3>${t("CURSOS Y FORMACIÓN")}</h3><ul class="list">${DATA.courses.map((c) => `<li><strong>${esc(c.degree)}</strong><span class="meta">${esc(c.institution)} · ${esc(c.period)}</span><p>${esc(c.description)}${c.url ? ` <a href="${esc(c.url)}" target="_blank" rel="noopener">${t("ver certificado")}</a>` : ""}</p></li>`).join("")}</ul>
-      <h3>${t("CONTACTO")}</h3><div class="contact">
-        <span class="mail">contacto@enzo-meneghini.com</span>
-        <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">linkedin.com/in/enzo-meneghini</a>
-        <a href="https://www.enzo-meneghini.com" target="_blank" rel="noopener">enzo-meneghini.com</a>
-        <a href="https://github.com/21Enzo17" target="_blank" rel="noopener">github.com/21Enzo17</a>
-        <a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">${t("CV en PDF (español)")}</a>
-        <a href="https://www.enzo-meneghini.com/cv/en.pdf" target="_blank" rel="noopener">${t("CV en PDF (inglés)")}</a>
-      </div>`;
+    const det = s.detail.map((d) => `<li>${Array.isArray(d) ? `<b>${esc(d[0])}</b> ${esc(d[1])}` : esc(d)}</li>`).join("");
+    let extra = "";
+    if (s.id === "construyo") extra = `<h3>${L2("PROYECTOS", "PROJECTS")}</h3><ol class="projects">${DATA.projects.slice(0, 3).map((p, k) => `<li tabindex="0" data-proj="${k}" class="${k === projectSel ? "on" : ""}"><strong>${esc(p.name)}</strong><p>${esc(p.description)}</p>${chips(p.tech)}
+          <span class="links">${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener">demo</a>` : ""}${p.github ? `<a href="${esc(p.github)}" target="_blank" rel="noopener">github</a>` : ""}${p.download ? `<a href="${esc(p.download)}" target="_blank" rel="noopener">docker hub</a>` : ""}</span></li>`).join("")}</ol><p class="note">${t("Más repositorios en")} <a href="https://github.com/21Enzo17" target="_blank" rel="noopener">github.com/21Enzo17</a></p>`;
+    return `${kicker}<h2>${esc(s.h)}</h2><p class="fig"><b>${esc(s.fig)}</b><span>${esc(s.figL)}</span></p><p class="lede">${esc(s.line)}</p>${s.line2 ? `<p class="lede">${esc(s.line2)}</p>` : ""}${s.tags ? `<ul class="tags">${s.tags.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${detailBtn()}<div class="detail" hidden><ul class="bullets">${det}</ul>${extra}${chips(techOf(s))}</div>${mgs(s)}`;
   }
 
   /* ---------- navegación ---------- */
@@ -549,19 +641,19 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     $("bars").innerHTML = STOPS.map((_, k) => `<i class="${k < cur ? "done" : k === cur ? "on" : ""}"></i>`).join("");
     const s = STOPS[cur];
     $("where").textContent = s.zone;
-    $("count").textContent = `${pad(cur)} / ${pad(N - 1)}`;
-    $("d-label").textContent = `${pad(cur)} · ${s.label}`;
+    $("count").textContent = tag(cur);
+    $("d-label").textContent = tag(cur);
+    $("prog").textContent = tag(cur);
     document.querySelectorAll("[data-stop]").forEach((b) => (+b.dataset.stop === cur ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
     const prev = $("prev"), next = $("next");
     prev.disabled = cur === 0; next.disabled = cur === N - 1;
     prev.textContent = cur > 0 ? `← ${STOPS[cur - 1].label}` : "←";
-    next.textContent = cur < N - 1 ? `${STOPS[cur + 1].label} →` : t("Fin del recorrido");
-    next.hidden = cur === N - 1; $("cv-last").hidden = cur !== N - 1;
+    next.textContent = cur < N - 1 ? `${L2("Siguiente", "Next")}: ${STOPS[cur + 1].label} →` : t("Fin del recorrido");
+    next.hidden = cur === N - 1; $("cv-last").hidden = true;
     $("m-prev").disabled = cur === 0; $("m-next").disabled = cur === N - 1;
     $("d-prev").disabled = cur === 0; $("d-next").disabled = cur === N - 1;
     panel.classList.toggle("is-hero", cur === 0);
-    document.querySelector(".map").hidden = cur === 0;
-    mapState();
+    panel.classList.toggle("is-close", cur === LAST);
   }
   let mode = "tour", nearIdx = -1, lastUnlock = 0;
   // en el modo libre el contenido se abre solo cuando se pide
@@ -575,7 +667,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     panel.classList.add("away"); closeReader(); $("modal-bg").classList.remove("on"); $("near").classList.remove("hide");
     if (wasOpen && mode === "walk" && !mq.matches) scene?.relock?.();
   }
-  const openReader = () => { panel.classList.add("reader"); body.scrollTop = 0; };
+  const openReader = () => { panel.classList.add("reader"); body.querySelectorAll("[data-detail]").forEach((b) => toggleDetail(b, true)); body.scrollTop = 0; };
   const closeReader = () => panel.classList.remove("reader");
   function setWalk(on) {
     mode = on ? "walk" : "tour";
@@ -600,30 +692,64 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     if (i === cur) return;
     const from = cur;
     cur = i;
+    if (i !== 0) settleVerdict();
     if (location.hash.slice(1) !== STOPS[i].id) history.replaceState(null, "", "#" + STOPS[i].id);
     body.innerHTML = render(i);
     body.scrollTop = 0;
     panel.classList.remove("collapsed");
     syncChrome();
     $("story-text").innerHTML = storyHTML(i);
-    $("live").textContent = `${t("Etapa")} ${i + 1} ${t("de")} ${N}: ${STOPS[i].label}`;
+    $("live").textContent = tag(i);
     if (G && !reduce && !instant) G.fromTo(body, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out", delay: 0.12 });
     const dur = scene && !noTravel ? scene.travel(i, instant || reduce, from, force) : 0;
     lockUntil = performance.now() + (instant ? 0 : Math.max(450, dur * 1000 * 0.75));
     if (from >= 0) $("toast").classList.add("off");
-    if (STOPS[i].kind === "skills" && scene) scene.setCategory(skillCat);
-    if (STOPS[i].kind === "projects" && scene) scene.setProject(projectSel);
+    if (STOPS[i].kind === "close" && scene) scene.setCategory(skillCat);
+    if (STOPS[i].id === "construyo" && scene) scene.setProject(projectSel);
   }
   const step = (d) => { if (performance.now() >= lockUntil) go(cur + d); };
+  // "Ver detalle" y "Ver herramientas": el botón abre el bloque que tiene justo debajo
+  function toggleDetail(b, force, off = L2("Ver detalle", "See details"), on = L2("Ocultar detalle", "Hide details")) {
+    const d = b.nextElementSibling; if (!d) return false;
+    const open = force ?? d.hidden;
+    d.hidden = !open; b.setAttribute("aria-expanded", String(open)); b.textContent = open ? on : off;
+    return open;
+  }
+
+  // apertura: la sala cuenta el caso sin texto. LEDs en rojo con las caídas, después hielo con el 99%
+  let verdictDue = false, verdictSettled = false;
+  const verdictTimers = [];
+  function playVerdict() {
+    verdictDue = false;
+    const v = $("verdict");
+    if (reduce || !scene || cur !== 0 || verdictSettled) return settleVerdict();
+    v.className = "verdict bad"; v.textContent = L2("caídas cada 30 minutos", "outages every 30 minutes"); v.hidden = false;
+    if (G) G.fromTo(v, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out" });
+    verdictTimers.push(setTimeout(() => {
+      scene?.verdict?.(true);
+      v.className = "verdict ok"; v.innerHTML = `<b>99%</b>${L2("de disponibilidad", "availability")}`;
+      if (G) G.fromTo(v, { autoAlpha: 0.15 }, { autoAlpha: 1, duration: 0.7 });
+    }, 2400));
+    verdictTimers.push(setTimeout(() => {
+      verdictSettled = true;
+      if (G) G.to(v, { autoAlpha: 0, duration: 0.9, onComplete: () => (v.hidden = true) }); else v.hidden = true;
+      armAuto();
+    }, 6500));
+  }
+  function settleVerdict() {
+    verdictTimers.forEach(clearTimeout); verdictTimers.length = 0;
+    if (verdictSettled) return;
+    verdictSettled = true; verdictDue = false; scene?.verdict?.(true);
+    const v = $("verdict"); if (v) v.hidden = true;
+  }
 
   body.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-go],[data-more],[data-cat],[data-more-hero],[data-more-proj],[data-game]");
+    const t = e.target.closest("[data-go],[data-detail],[data-tools],[data-cat],[data-game]");
     if (t && t.hasAttribute("data-game")) { startGame(); return; }
     if (!t) return;
     if (t.dataset.go) { closeReader(); go(+t.dataset.go); }
-    if (t.hasAttribute("data-more-hero")) { const l = body.querySelector(".lede"); l.querySelector("[data-extra]").hidden = false; l.classList.add("open"); t.remove(); }
-    if (t.hasAttribute("data-more-proj")) { body.querySelectorAll("[data-xproj]").forEach((li) => (li.hidden = false)); t.remove(); }
-    if (t.hasAttribute("data-more")) { t.previousElementSibling.querySelectorAll("[data-extra]").forEach((li) => (li.hidden = false)); t.remove(); }
+    if (t.hasAttribute("data-detail")) toggleDetail(t);
+    if (t.hasAttribute("data-tools") && toggleDetail(t, undefined, L2("Ver herramientas", "See tools"), L2("Ocultar herramientas", "Hide tools"))) scene?.setCategory(skillCat);
     if (t.dataset.cat) {
       skillCat = +t.dataset.cat;
       body.querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.cat === skillCat)));
@@ -685,14 +811,14 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     step(Math.abs(dy) > Math.abs(dx) ? (dy < 0 ? 1 : -1) : (dx < 0 ? 1 : -1));
   }, { passive: true });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-read]")) openReader(); });
+  $("story-text").addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) go(+b.dataset.go); });
   $("reader-close").addEventListener("click", closeReader);
   $("near-open").addEventListener("click", () => openStop(nearIdx));
   $("panel-close").addEventListener("click", closeStop);
   $("modal-bg").addEventListener("click", closeStop);
-  $("quality").addEventListener("change", (e) => { const v = e.target.value; if (v === "auto") scene?.setQuality(3, false); else scene?.setQuality(+v, true); });
+  $("quality").addEventListener("change", (e) => { const v = e.target.value; if (v === "auto") scene?.setAuto(); else scene?.setQuality(+v); });
   $("walk-btn").addEventListener("click", () => setWalk(mode !== "walk"));
   // ===== minijuegos: uno por etapa, cortos y para cualquiera =====
-  const L2 = (es, en) => (LANG === "en" ? en : es);
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const MG = {
     cableado: { title: L2("Conectá los cables", "Connect the cables"), how: L2("Tocá un puerto de la izquierda y después el de su mismo color a la derecha.", "Tap a port on the left, then the one with the same color on the right."),
@@ -718,7 +844,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     const g = MG[id]; if (!g) return;
     if (typeof stopAuto === "function") stopAuto();
     scene?.unlock?.(); mgReset(); mgCur = id;
-    $("mg-k").textContent = `${L2("MINIJUEGO", "MINI-GAME")} · ${STOPS.find((x) => x.id === id).label.toUpperCase()}`;
+    $("mg-k").textContent = `${L2("MINIJUEGO", "MINI-GAME")} · ${STOPS[Math.max(cur, 0)].label.toUpperCase()}`;
     $("mg-title").textContent = g.title; $("mg-how").textContent = g.how; $("mg-how").hidden = false;
     $("mg").hidden = false; mgStage().innerHTML = "";
     g.start(mgStage(), mgApi(g));
@@ -870,14 +996,13 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
 
   // recorrido automático: "Ver en 1 minuto"
   const AUTO = { on: false, i: 0, t0: 0, timer: 0, raf: 0 };
-  const AUTO_STOPS = [1, 2, 3, 4, 5, 6, 7, 8], DWELL = 6600;
+  const AUTO_STOPS = [1, 2, 3, 4, 5], DWELL = 10000;
   function autoCaption(k) {
-    const st = STOPS[k]; let sub = "";
-    if (st.kind === "exp") { const e = DATA.exp[st.exp[0]]; sub = `${e.title} · ${e.company} · ${e.period}`; }
-    else if (st.kind === "skills") sub = t("Las herramientas con las que trabajo, primero infraestructura y operación.");
-    else if (st.kind === "projects") sub = t("isitmyisp y {n} proyectos más.").replace("{n}", DATA.projects.length - 1);
-    else sub = "contacto@enzo-meneghini.com · linkedin.com/in/enzo-meneghini";
-    $("cine-k").textContent = st.zone; $("cine-h").textContent = st.h; $("cine-s").textContent = sub;
+    const st = STOPS[k];
+    const sub = st.kind === "close" ? `${MAIL} · linkedin.com/in/enzo-meneghini` : st.line;
+    $("cine-k").textContent = st.kind === "close" ? st.zone : `${k + 1} ${L2("de", "of")} ${LAST} · ${st.zone}`;
+    $("cine-h").textContent = st.h;
+    $("cine-s").textContent = sub;
     if (G && !reduce) G.fromTo(".cine-text", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: "power2.out", delay: 0.5 });
   }
   function startAuto() {
@@ -901,6 +1026,20 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   addEventListener("pointerdown", (e) => { if (AUTO.on && !e.target.closest("#cine-stop")) stopAuto(); }, true);
   addEventListener("wheel", () => { if (AUTO.on) stopAuto(); }, { capture: true, passive: true });
   addEventListener("keydown", () => { if (AUTO.on) stopAuto(); }, true);
+  // "Ver en 1 minuto" arranca solo si nadie toca nada en la portada; se corta al primer toque
+  let touched = false, autoArm = 0;
+  const touch = () => { touched = true; clearTimeout(autoArm); };
+  ["pointerdown", "wheel", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, touch, { capture: true, passive: true }));
+  function armAuto() {
+    if (reduce || !scene || touched) return;
+    try { if (sessionStorage.getItem("dc-auto")) return; } catch (e) {}
+    clearTimeout(autoArm);
+    autoArm = setTimeout(() => {
+      if (touched || cur !== 0 || mode !== "tour" || AUTO.on || !$("mg").hidden || GAME.on || document.hidden) return;
+      try { sessionStorage.setItem("dc-auto", "1"); } catch (e) {}
+      startAuto();
+    }, 8000);
+  }
 
   // minijuego: resolvé el incidente
   const GAME = { on: false, step: 0, t0: 0, rack: "", timer: 0 };
@@ -911,7 +1050,7 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   }
   function startGame() {
     closeReader(); if (mode === "walk") setWalk(false);
-    if (cur !== 2) go(2);
+    if (cur !== 1) go(1);
     root.classList.add("gaming"); dropInsets(); $("game").hidden = false; $("game").classList.remove("ok");
     GAME.on = true; GAME.step = 1; GAME.t0 = performance.now();
     GAME.rack = scene ? scene.startIncident() : "C-18";
@@ -973,7 +1112,9 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   $("rotate-ok").addEventListener("click", () => ($("rotate").hidden = true));
   matchMedia("(orientation: landscape)").addEventListener("change", (e) => { if (e.matches) $("rotate").hidden = true; });
   addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
+    // el destino puede ser document o window (eventos sintéticos, extensiones): ahí no hay closest()
+    const on = (sel) => e.target instanceof Element && e.target.closest(sel);
+    if (on("input, textarea") || e.metaKey || e.ctrlKey || e.altKey) return;
     if (!$("menu").hidden && e.key === "Escape") return closeMenu();
     if (GAME.on && e.key === "Escape") return endGame();
     if (GAME.on) return;
@@ -984,8 +1125,8 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
       if (e.key.toLowerCase() === "e" && nearIdx >= 0) { openStop(nearIdx); return; }
       if (e.key === "Escape" && performance.now() - lastUnlock > 400) { setWalk(false); scene?.travel(cur, false, -2, true); } return; }
     const k = e.key;
-    if (k === " " && e.target.closest("button, a, [data-proj]")) return;
-    if ((k === "ArrowLeft" || k === "ArrowRight") && e.target.closest("[role=tab]")) return;
+    if (k === " " && on("button, a, [data-proj]")) return;
+    if ((k === "ArrowLeft" || k === "ArrowRight") && on("[role=tab]")) return;
     // ↑ ↓ y espacio leen el panel mientras tenga texto; recién al final cambian de etapa
     const canDown = body.scrollTop + body.clientHeight < body.scrollHeight - 2, canUp = body.scrollTop > 0;
     if (["ArrowDown", "PageDown", " "].includes(k) && canDown) { e.preventDefault(); body.scrollBy({ top: k === "ArrowDown" ? 80 : body.clientHeight * 0.8, behavior: reduce ? "auto" : "smooth" }); return; }
@@ -994,45 +1135,21 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     else if (["ArrowUp", "ArrowLeft", "PageUp"].includes(k)) { e.preventDefault(); step(-1); }
     else if (k === "Home") go(0);
     else if (k === "End") go(N - 1);
-    else if (/^[1-9]$/.test(k)) go(+k - 1);
+    else if (/^[1-6]$/.test(k)) go(+k - 1);
   });
   addEventListener("hashchange", () => go(idFromHash()));
 
-  // selector de etapas, menú del celular y plano
-  $("dots").innerHTML = STOPS.map((s, k) => `<li><button type="button" data-stop="${k}" title="${esc(s.label)}" aria-label="${k + 1}. ${esc(s.label)}">${pad(k)}</button></li>`).join("");
-  $("menu-list").innerHTML = STOPS.map((s, k) => `<li><button type="button" data-stop="${k}"><span class="i">${pad(k)}</span>${esc(s.label)}</button></li>`).join("");
+  // selector de etapas y menú del celular
+  $("dots").innerHTML = STOPS.map((s, k) => `<li><button type="button" data-stop="${k}" title="${esc(s.label)}" aria-label="${esc(tag(k))}">${num(k)}</button></li>`).join("");
+  $("menu-list").innerHTML = STOPS.map((s, k) => `<li><button type="button" data-stop="${k}"><span class="i">${num(k)}</span>${esc(s.label)}</button></li>`).join("");
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-stop]"); if (b && b.tagName === "BUTTON") { closeMenu(); go(+b.dataset.stop); } });
   const openMenu = () => { $("menu").hidden = false; $("menu-close").focus(); };
   function closeMenu() { if (!$("menu").hidden) { $("menu").hidden = true; $("menu-btn").focus(); } }
   $("menu-btn").addEventListener("click", openMenu);
   $("menu-close").addEventListener("click", closeMenu);
 
-  const svg = $("map"), NS = "http://www.w3.org/2000/svg";
-  const el = (tag, attrs, parent = svg) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); parent.appendChild(n); return n; };
-  el("rect", { class: "hall", x: -11, y: -9, width: 22, height: 20, rx: 0.3 });
-  el("rect", { class: "cold", x: -10.2, y: -5.5, width: 16.2, height: 1.4 });
-  el("rect", { class: "cold", x: -10.2, y: -0.7, width: 16.2, height: 1.4 });
-  LAYOUT.rows.forEach((r) => el("rect", { class: "rack", x: -10.2, y: r.z - 0.5, width: 16.2, height: 1 }));
-  el("rect", { class: "obj", x: -8.9, y: 4.2, width: 3.9, height: 1.8 });
-  el("line", { class: "wall", x1: LAYOUT.noc.x, y1: LAYOUT.noc.z - 3.3, x2: LAYOUT.noc.x, y2: LAYOUT.noc.z + 3.3 });
-  el("rect", { class: "obj", x: 8.3, y: 3, width: 0.8, height: 5 });
-  [LAYOUT.projects, LAYOUT.bexca, LAYOUT.inventory].forEach((r) => el("rect", { class: "obj", x: r.x - 0.3, y: r.z - 0.5, width: 0.6, height: 1 }));
-  const cone = el("path", { class: "cone", d: "" });
-  const cam = el("path", { class: "cam", d: "" });
-  STOPS.forEach((s, k) => {
-    if (!s.spot) return;
-    const g = el("g", { class: "zone", "data-zone": k, tabindex: 0, role: "button", "aria-label": `Ir a ${s.label}` });
-    el("circle", { cx: s.spot[0], cy: s.spot[1], r: 0.62 }, g);
-    const t = el("text", { x: s.spot[0], y: s.spot[1] }, g); t.textContent = k + 1;
-    g.addEventListener("click", () => go(k));
-    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(k); } });
-  });
-  function mapState() { svg.querySelectorAll(".zone").forEach((z) => z.classList.toggle("on", +z.dataset.zone === cur)); }
-  function onCamera(x, z, yaw) {
-    const c = Math.cos(yaw), s = Math.sin(yaw), p = (a, b) => `${(x + a * c - b * s).toFixed(2)} ${(z + a * s + b * c).toFixed(2)}`;
-    cam.setAttribute("d", `M${p(0.55, 0)}L${p(-0.35, 0.32)}L${p(-0.35, -0.32)}Z`);
-    cone.setAttribute("d", `M${p(0, 0)}L${p(4.2, 2.2)}L${p(4.2, -2.2)}Z`);
-  }
+  // sin plano: el pasillo recto ya ordena el recorrido
+  function onCamera() {}
 
   // cuánto tapa la interfaz: la sala corre su encuadre para que el tema no quede detrás
   let insetCache = null;
@@ -1051,16 +1168,33 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
   new MutationObserver(dropInsets).observe(panel, { attributes: true, attributeFilter: ["class"] });
 
   window.DCUI = {
-    DATA, LAYOUT, STOPS, reduce, ME, t, LANG,
+    DATA, LAYOUT, STOPS, reduce, ME, t, LANG, HEAD,
     qualityChanged(q) { const sel = $("quality"); if (sel && sel.value !== "auto") sel.value = String(q); }, isMobile: () => mq.matches, insets, onCamera,
-    attach(s) { scene = s; scene.travel(cur, true, -1); if (STOPS[cur].kind === "skills") scene.setCategory(skillCat); if (STOPS[cur].kind === "projects") scene.setProject(projectSel); },
-    no3d() { root.classList.add("no-3d"); hideLoader(); },
+    attach(s) {
+      scene = s; scene.travel(cur, true, -1);
+      if (STOPS[cur].kind === "close") scene.setCategory(skillCat);
+      if (STOPS[cur].id === "construyo") scene.setProject(projectSel);
+      if (cur === 0 && !reduce && scene.verdict) { scene.verdict(false); verdictDue = true; }
+    },
+    // sin 3D: el recorrido sigue igual con el panel; soft = el navegador no tiene aceleración gráfica (se puede probar el 3D igual)
+    no3d(soft) {
+      scene = null; root.classList.add("no-3d"); hideLoader();
+      if (mode === "walk") setWalk(false);
+      if (!soft || $("lite-note")) return;
+      const n = document.createElement("div"); n.id = "lite-note"; n.className = "lite-note";
+      n.innerHTML = `<span>${t("Versión liviana: este navegador no tiene aceleración gráfica.")}</span><button class="btn" type="button">${t("Ver en 3D igual")}</button>`;
+      n.querySelector("button").addEventListener("click", () => { try { sessionStorage.setItem("dc-3d", "1"); } catch (e) {} location.reload(); });
+      document.body.appendChild(n);
+    },
     progress, hideLoader,
     STAT_LIST,
     lockChanged(locked) {
       root.classList.toggle("locked", locked);
       if (!locked) lastUnlock = performance.now();
       if (mode === "walk" && !mq.matches) $("walkhint").textContent = locked ? t("Mouse para mirar · WASD o flechas para caminar · Shift corre · Esc suelta el mouse") : t("Hacé clic en la sala para mirar con el mouse · Esc otra vez para volver al recorrido");
+    },
+    lockFailed() {
+      if (mode === "walk" && !mq.matches) $("walkhint").textContent = t("Arrastrá sobre la sala para mirar · WASD o flechas para caminar · Esc para volver al recorrido");
     },
     near(i) {
       if (mode !== "walk" || i === nearIdx) return;
@@ -1074,11 +1208,12 @@ h3{font:700 .74rem/1 var(--font);font-stretch:75%;letter-spacing:.12em;text-tran
     panelOpen: () => mode === "walk" && !mq.matches && !panel.classList.contains("away"),
     sens: () => +$("sens").value,
   };
-  $("markers").innerHTML = STOPS.map((st, k) => (st.spot ? `<button class="marker" type="button" data-marker="${k}"><b>${pad(k)}</b>${esc(st.label)}</button>` : "")).join("");
+  $("markers").innerHTML = STOPS.map((st, k) => (st.spot ? `<button class="marker" type="button" data-marker="${k}"><b>${num(k)}</b>${esc(st.label)}</button>` : "")).join("");
   $("markers").addEventListener("click", (e) => { const m = e.target.closest("[data-marker]"); if (!m) return; const k = +m.dataset.marker; openStop(k); });
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-cv]").forEach((a) => { a.href = CV; });
   $("walk-btn").textContent = t("Modo libre");
+  $("toast").textContent = L2("Rueda, flechas o números para moverte", "Wheel, arrows or numbers to move");
   $("sound-btn").textContent = t("Sonido: no");
   $("lang-btn").textContent = LANG === "es" ? "EN" : "ES";
   $("lang-btn").addEventListener("click", () => { try { localStorage.setItem("dc-lang", LANG === "es" ? "en" : "es"); } catch (e) {} location.reload(); });
@@ -1109,6 +1244,22 @@ function start() {
   const L = UI.LAYOUT, D = UI.DATA, reduce = UI.reduce;
   const mobile = UI.isMobile() || (navigator.hardwareConcurrency || 8) <= 4;
   if (navigator.connection && navigator.connection.saveData) { UI.no3d(); return; }
+  // sin aceleración gráfica (dibujo por software: SwiftShader, llvmpipe) la sala no se puede recorrer: va la versión liviana,
+  // con un botón para probar el 3D igual
+  const force3d = (() => { try { return sessionStorage.getItem("dc-3d") === "1"; } catch (e) { return false; } })();
+  const probe = (() => {
+    try {
+      let gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }), caveat = false;
+      if (!gl) { gl = document.createElement("canvas").getContext("webgl2"); caveat = !!gl; }
+      if (!gl) return { none: true };
+      const di = gl.getExtension("WEBGL_debug_renderer_info");
+      const name = String(di ? gl.getParameter(di.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      return { soft: caveat || /swiftshader|llvmpipe|softpipe|lavapipe|software|basic render/i.test(name) };
+    } catch (e) { return {}; }
+  })();
+  if (probe.none) { UI.no3d(); return; }
+  if (probe.soft && !force3d) { UI.no3d(true); return; }
   const canvas = document.getElementById("scene");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
   let dpr = Math.min(devicePixelRatio || 1, 1.5);
@@ -1125,7 +1276,9 @@ function start() {
   scene.environment = pm.fromScene(room, 0.04).texture;
   room.dispose(); pm.dispose();
   scene.environmentIntensity = 0.5;
-  scene.add(new THREE.HemisphereLight(0xbcd8ff, 0x050a14, 0.5));
+  const hemi = new THREE.HemisphereLight(0xbcd8ff, 0x050a14, 0.5); scene.add(hemi);
+  // relleno que reemplaza al mapa de entorno cuando se usan los materiales livianos (con intensidad 0 no cuesta nada)
+  const fill = new THREE.AmbientLight(0xdfe7f2, 0); scene.add(fill);
   const keyLight = new THREE.DirectionalLight(0xdcebff, 1.1); keyLight.position.set(-4, 9, 6); scene.add(keyLight);
   const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.05, 900);
 
@@ -1426,11 +1579,12 @@ function start() {
     const x = X0 + i * RW, fz = r.z + r.f * (RD / 2 + 0.012), n = 7 + Math.floor(rnd() * 9);
     for (let k = 0; k < n; k++) {
       const led = { p: [x + (rnd() - 0.5) * 0.42, 0.18 + Math.round(rnd() * 38) * 0.0445, fz], c: pick(), ph: rnd() };
-      if ((r.n === "C" || r.n === "D") && rnd() < 0.42) { led.fix = 0.05 + rnd() * 0.9; led.c = OK; fixLeds.push(led); } else rackLeds.push(led);
+      // un tercio de la sala arranca en falla (rojo titilante) y se acomoda en hielo: la apertura cuenta el caso
+      if (rnd() < 0.34) { led.fix = 0.05 + rnd() * 0.9; led.c = ICE; fixLeds.push(led); } else rackLeds.push(led);
     }
   }
   leds(rackLeds, 0xff5544, 0);
-  const fixU = leds(fixLeds, 0xffb547, 1);
+  const fixU = leds(fixLeds, 0xff4a3d, 1);
   fixU.uFix.value = 0;
 
   /* ---------- fila A: patch cords ---------- */
@@ -1494,20 +1648,18 @@ function start() {
   let nocMode = "charts";
   function drawNoc() { if (nocMode === "intro") drawIntro(); else drawCharts(); }
   function wrapText(text, x, y, max, lh) { const words = text.split(" "); let line = ""; for (const w of words) { const t = line ? line + " " + w : w; if (ng.measureText(t).width > max && line) { ng.fillText(line, x, y); y += lh; line = w; } else line = t; } ng.fillText(line, x, y); }
-  const meImg = new Image(); meImg.onload = () => { if (nocMode === "intro") { drawIntro(); dirty = true; } }; meImg.src = UI.ME;
   function drawIntro() {
     const gr = ng.createLinearGradient(0, 0, 1536, 576); gr.addColorStop(0, "#0a1d33"); gr.addColorStop(1, "#030a14");
     ng.fillStyle = gr; ng.fillRect(0, 0, 1536, 576);
     ng.fillStyle = "#5cc8ff"; ng.font = '600 24px "JetBrains Mono", monospace'; ng.fillText(UI.t("SALA 1 · BIENVENIDA"), 72, 86);
-    if (meImg.complete && meImg.naturalWidth) { const ph = 500, pw = ph * meImg.naturalWidth / meImg.naturalHeight, px = 1536 - pw - 50; const bg = ng.createLinearGradient(0, 30, 0, 560); bg.addColorStop(0, "#1d3150"); bg.addColorStop(1, "#0a1424"); ng.fillStyle = bg; ng.fillRect(px, 38, pw, ph); ng.filter = "grayscale(1)"; ng.drawImage(meImg, px, 38, pw, ph); ng.filter = "none"; ng.strokeStyle = "#5cc8ff"; ng.lineWidth = 3; ng.strokeRect(px, 38, pw, ph); }
-    let fs = 156; ng.font = `800 ${fs}px "Archivo", sans-serif`; while (ng.measureText("Enzo Meneghini").width > 1020 && fs > 90) { fs -= 4; ng.font = `800 ${fs}px "Archivo", sans-serif`; }
+    let fs = 156; ng.font = `800 ${fs}px "Archivo", sans-serif`; while (ng.measureText("Enzo Meneghini").width > 1390 && fs > 90) { fs -= 4; ng.font = `800 ${fs}px "Archivo", sans-serif`; }
     ng.fillStyle = "#eef5ff"; ng.fillText("Enzo Meneghini", 66, 86 + fs * 0.98);
-    ng.fillStyle = "#c6eaff"; ng.font = '600 29px "Archivo", sans-serif'; wrapText(D.headline, 72, 86 + fs * 0.98 + 52, 1020, 36);
+    ng.fillStyle = "#c6eaff"; ng.font = '600 29px "Archivo", sans-serif'; wrapText(UI.HEAD, 72, 86 + fs * 0.98 + 52, 1390, 36);
     UI.STAT_LIST.forEach(([v, t], k) => {
-      const x = 72 + k * 252, y = 372;
-      ng.strokeStyle = "#1f4266"; ng.lineWidth = 2; ng.strokeRect(x, y, 236, 160);
-      ng.fillStyle = "#eef5ff"; ng.font = '800 52px "Archivo", sans-serif'; ng.fillText(v, x + 20, y + 68);
-      ng.fillStyle = "#9db0c6"; ng.font = '500 21px "Archivo", sans-serif'; wrapText(t, x + 20, y + 102, 200, 25);
+      const x = 72 + k * 470, y = 372;
+      ng.strokeStyle = "#1f4266"; ng.lineWidth = 2; ng.strokeRect(x, y, 440, 160);
+      ng.fillStyle = "#eef5ff"; ng.font = '800 56px "Archivo", sans-serif'; ng.fillText(v, x + 24, y + 70);
+      ng.fillStyle = "#9db0c6"; ng.font = '500 23px "Archivo", sans-serif'; wrapText(t, x + 24, y + 108, 400, 27);
     });
     ng.fillStyle = "#010306"; ng.fillRect(510, 0, 4, 576); ng.fillRect(1022, 0, 4, 576); ng.fillRect(0, 286, 1536, 4);
     nocTex.needsUpdate = true;
@@ -1587,8 +1739,8 @@ function start() {
     g.fillStyle = "#eef5ff"; g.font = '800 150px "Archivo", sans-serif'; g.fillText(`${n}`, 48, 250); const nw = g.measureText(`${n}`).width;
     g.fillStyle = "#8798ae"; g.font = '700 70px "Archivo", sans-serif'; g.fillText(UI.t("/ 21 en línea"), 64 + nw, 250);
     for (let k = 0; k < 21; k++) { const x = 92 + (k % 7) * 140, y = 360 + Math.floor(k / 7) * 110, on = k < n;
-      const gl = g.createRadialGradient(x, y, 0, x, y, 46); gl.addColorStop(0, on ? "rgba(95,242,176,.9)" : "rgba(255,181,71,.85)"); gl.addColorStop(1, "rgba(0,0,0,0)");
-      g.fillStyle = gl; g.fillRect(x - 46, y - 46, 92, 92); g.fillStyle = on ? "#5ff2b0" : "#ffb547"; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); }
+      const gl = g.createRadialGradient(x, y, 0, x, y, 46); gl.addColorStop(0, on ? "rgba(143,211,255,.9)" : "rgba(255,74,61,.85)"); gl.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gl; g.fillRect(x - 46, y - 46, 92, 92); g.fillStyle = on ? "#8fd3ff" : "#ff4a3d"; g.beginPath(); g.arc(x, y, 18, 0, 7); g.fill(); }
     boardTex.needsUpdate = true;
   }
   { // pantalla colgada sobre la boca del pasillo frío de la fila C, como un cartel de embarque
@@ -1630,7 +1782,7 @@ function start() {
     const s = sign("ISITMYISP", 0.7, 0.14); s.position.set(kx, 1.98, kz + 0.04); s.rotation.y = Math.PI; scene.add(s);
     contactShadow(1.2, 0.9, kx, kz); }
   // Formación: aparador con títulos enmarcados e insignias, iluminados contra la pared del frente
-  { const vx = -5.45, wz = 10.985;
+  { const vx = 6.9, wz = 10.985; // pared del fondo, al final del pasillo recto: es la parada del cierre
     box(2.6, 0.78, 0.46, std({ color: 0x1a1512, roughness: 0.55, metalness: 0.15 }), vx, 0.39, wz - 0.25);
     box(2.64, 0.03, 0.48, std({ color: 0x1e1915, roughness: 0.7, metalness: 0.05, envMapIntensity: 0.2 }), vx, 0.795, wz - 0.25);
     const dipl = (e) => { const t = tex(900, 640, (g, w, h) => {
@@ -1658,7 +1810,7 @@ function start() {
     for (const x of [vx - 0.3, vx + 0.82]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.8), wm); w.position.set(x, 1.9, wz - 0.005); w.rotation.y = Math.PI; scene.add(w); box(0.12, 0.05, 0.12, std({ color: 0x1d2a3d, metalness: 0.8, roughness: 0.3 }), x, HALL_H - 0.03, wz - 0.4); }
     contactShadow(2.9, 1.0, vx, wz - 0.25); }
 
-  /* ---------- holograma de bienvenida: tu foto proyectada ---------- */
+  /* ---------- holograma de bienvenida: monograma proyectado ---------- */
   const HX = 1.0, HZ = 3.4;
   const holo = new THREE.Group(); holo.position.set(HX, 0, HZ); scene.add(holo);
   const holoTime = { value: 0 };
@@ -1667,7 +1819,14 @@ function start() {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(0.43, 0.012, 8, 64), hdr(0.4, 1.4, 2.6)); ring.rotation.x = Math.PI / 2; ring.position.y = 0.125; holo.add(ring);
     const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 2.2, 44, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.6, 1.2), alphaMap: coneTex, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
     beam.rotation.x = Math.PI; beam.position.y = 1.22; holo.add(beam);
-    const meTex = new THREE.TextureLoader().load(UI.ME, () => { dirty = true; }); meTex.colorSpace = THREE.SRGBColorSpace;
+    // monograma en lugar de la foto: la cara aparece una sola vez, en la credencial del cierre
+    const meTex = tex(512, 640, (g, w, h) => {
+      g.clearRect(0, 0, w, h); g.strokeStyle = "#c6eaff"; g.lineWidth = 10;
+      g.beginPath(); g.arc(w / 2, 300, 210, 0, 7); g.stroke();
+      g.lineWidth = 3; g.beginPath(); g.arc(w / 2, 300, 236, 0, 7); g.stroke();
+      g.fillStyle = "#c6eaff"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = '800 200px "Archivo", sans-serif'; g.fillText("EM", w / 2, 308);
+      g.font = '600 30px "JetBrains Mono", monospace'; g.fillText(UI.t("ACCESO · SALA 1"), w / 2, 590);
+    }); labels.push(meTex);
     const holoMat = new THREE.ShaderMaterial({
       uniforms: { map: { value: meTex }, uTime: holoTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
       vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
@@ -1801,15 +1960,13 @@ function start() {
   /* ---------- paradas de cámara y recorridos ---------- */
   const CORNER = V(7.5, 1.9, 3.0);
   const STOP = [
-    { p: V(-9.5, 7.4, 12.5), t: V(2.2, 0, 0.5), f: 40 },
-    { p: V(0.95, 1.5, -4.45), t: V(-0.15, 1.62, -5.5), aisle: V(7.5, 1.75, -4.8), f: 46 },
-    { p: V(9.6, 1.45, 0), t: V(-2, 2.1, 0), aisle: V(7.7, 1.6, 0), f: 44 },
-    { p: V(-3.6, 1.75, 8.4), t: V(-10.4, 1.35, 4.6), f: 48 },
-    { p: V(6.6, 1.55, 3.2), t: V(10.2, 1.5, 6.4), f: 46 },
-    { p: V(4.95, 1.42, 7.75), t: V(4.0, 1.15, 9.4), f: 42 },
-    { p: V(1.35, 1.3, 6.25), t: V(0.6, 1.05, 9.1), f: 44 },
-    { p: V(-1.15, 1.35, 6.2), t: V(-2.45, 1.15, 9.2), f: 46 },
-    { p: V(-2.5, 13.5, 16.5), t: V(1.5, 0, 0.5), f: 40 },
+    // pasillo recto: después de la vista aérea, la cámara avanza siempre hacia el fondo (+z) por x ≈ 6,5
+    { p: V(-9.5, 7.4, 12.5), t: V(2.2, 0, 0.5), f: 40 }, // veredicto: la sala entera
+    { p: V(9.2, 1.5, 0), t: V(-2, 1.95, 1.5), f: 44 }, // Agua Potable: pasillo frío y tablero de sucursales
+    { p: V(6.6, 1.55, 3.2), t: V(10.2, 1.5, 6.4), f: 46 }, // Canal 4: pared del NOC
+    { p: V(6.6, 1.65, 5.0), t: V(3.4, 0.95, 5.6), f: 46 }, // escala: mesa de migración
+    { p: V(6.0, 1.45, 7.6), t: V(4.0, 1.15, 9.4), f: 42 }, // lo que construyo: rack de BEXCA
+    { p: V(6.9, 1.55, 8.4), t: V(6.9, 1.45, 11), f: 44 }, // cierre: aparador de formación al fondo
   ];
   function routeBetween(fromP, a, b) {
     const A = STOP[a], B = STOP[b], pts = [fromP.clone()];
@@ -1841,13 +1998,14 @@ function start() {
     G.to(obj, { [key]: value, duration, delay, ease: "power1.inOut", onUpdate: () => (dirty = true) }); busy(duration + delay);
   }
   function arrive(i) {
-    if (i === 2 && !fixDone && !reduce) { fixDone = true; effects.fix = 0.72; tweenTo(effects, "fix", 1, 2.4, 0.35); }
-    if (i === 3 && !migDone) { migDone = true; tweenTo(effects, "mig", 1, 2.4, 0.2); }
-    if (i === 5 && !buildDone) { buildDone = true; tweenTo(effects, "build", 1, 2.0, 0.15); }
-    tweenTo(effects, "noc", i === 4 || i === 0 ? 1 : 0.35, 0.8);
+    const id = UI.STOPS[i].id;
+    if (id === "agua-potable" && !fixDone && !reduce) { fixDone = true; if (G) G.killTweensOf(effects, "fix"); effects.fix = 0.72; tweenTo(effects, "fix", 1, 2.4, 0.35); }
+    if (id === "escala" && !migDone) { migDone = true; tweenTo(effects, "mig", 1, 2.4, 0.2); }
+    if (id === "construyo" && !buildDone) { buildDone = true; tweenTo(effects, "build", 1, 2.0, 0.15); }
+    tweenTo(effects, "noc", id === "canal-4" || id === "veredicto" ? 1 : 0.35, 0.8);
   }
   function travel(i, instant, from, force = false) {
-    const nm = i === 4 ? "charts" : "intro";
+    const nm = UI.STOPS[i].id === "canal-4" ? "charts" : "intro";
     if (nm !== nocMode) { nocMode = nm; drawNoc(); }
     if (G) { G.killTweensOf(trip); if (tl) tl.kill(); }
     const B = STOP[i];
@@ -1891,11 +2049,18 @@ function start() {
 
   /* ---------- tamaño, encuadre y bucle ---------- */
   let baseFov = 48, ledPx = 1;
-  // resolución dinámica como en los juegos: tope de píxeles totales y escala que se ajusta según el tiempo de cuadro
-  let baseDpr = Math.min(devicePixelRatio || 1, 1.5), resScale = 1;
-  const effDpr = () => Math.max(0.75, Math.min(baseDpr, Math.max(1, Math.sqrt((mobile ? 2.0e6 : 4.2e6) / (innerWidth * innerHeight)))) * resScale);
+  // niveles de calidad, de menor a mayor costo. q: 0 mínima (materiales livianos, sin post ni conos) · 1 baja (materiales livianos, sin post)
+  // 2 media (PBR, bloom y gradación) · 3 alta (además sombras y MSAA). r: tope de densidad de píxeles del nivel.
+  // El automático arranca en lo que mide el equipo y después sube o baja de a un escalón. El primero (media resolución)
+  // es el último recurso de una GPU muy floja antes de pasar a la versión sin 3D: en una Intel UHD chica el costo es casi
+  // todo sombreado por píxel, así que bajar la resolución es lo único que rinde de verdad.
+  const LEVELS = [{ q: 0, r: 0.5 }, { q: 0, r: 0.7 }, { q: 1, r: 1 }, { q: 2, r: 1 }, { q: 2, r: 1.5 }, { q: 3, r: 1.5 }];
+  const MID = 3;   // PBR con post a densidad 1: el punto de partida de la medición
+  let level = MID;
+  // además del tope del nivel, un tope de píxeles totales para que una pantalla 4K no cueste cuatro veces más
+  const lvDpr = (lv) => Math.min(LEVELS[lv].r, devicePixelRatio || 1, Math.max(1, Math.sqrt((mobile ? 2.0e6 : 4.2e6) / (innerWidth * innerHeight))));
   function resize() {
-    dpr = effDpr();
+    dpr = lvDpr(level);
     renderer.setPixelRatio(dpr); composer.setPixelRatio(dpr);
     renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight);
     baseFov = innerWidth / innerHeight < 0.8 ? 58 : 48;
@@ -1930,9 +2095,9 @@ function start() {
     wallMat.color.setScalar(0.55 + 0.75 * effects.noc);
     pulseMat.opacity = 0.35 + 0.65 * effects.noc;
   }
-  let last = performance.now(), lastDraw = 0, clock = 0, nocClock = 0, slow = 0, n = 0, mapClock = 0;
+  let last = performance.now(), lastDraw = 0, clock = 0, nocClock = 0, mapClock = 0, mapAt = [0, 0, 9];
   const fwd = V(0, 0, 0); const yaw = () => { fwd.set(0, 0, -1).applyQuaternion(camQ); return Math.atan2(fwd.z, fwd.x); };
-  let fAcc = 0, fN = 0, sAcc = 0, sN = 0, statsEl = null, warmUntil = performance.now() + 4000;
+  let sAcc = 0, sN = 0, statsEl = null;
   renderer.info.autoReset = false;
   addEventListener("keydown", (e) => {
     if (e.key.toLowerCase() !== "f" || (e.target.closest && e.target.closest("input, textarea, select")) || e.ctrlKey || e.metaKey) return;
@@ -1940,38 +2105,94 @@ function start() {
     statsEl = document.createElement("pre"); statsEl.style.cssText = "position:fixed;left:16px;top:60px;z-index:9;margin:0;padding:.5rem .7rem;font:500 12px/1.5 ui-monospace,monospace;color:#5ff2b0;background:rgba(3,7,14,.85);border:1px solid rgba(143,211,255,.3);pointer-events:none";
     statsEl.textContent = "midiendo…"; document.body.appendChild(statsEl);
   });
+
+  /* ---------- medición: tiempo real de GPU por cuadro ---------- */
+  // con EXT_disjoint_timer_query se mide lo que tarda la placa en dibujar, sin el tope de la frecuencia de la pantalla;
+  // sin esa extensión (Firefox, Safari) se usa el intervalo entre cuadros seguidos
+  const gl = renderer.getContext(), tq = gl.getExtension("EXT_disjoint_timer_query_webgl2");
+  const gpuQ = { free: [], wait: [], on: null };
+  function draw(timed) {
+    renderer.info.reset();
+    if (timed && tq && gpuQ.wait.length < 6) { gpuQ.on = gpuQ.free.pop() || gl.createQuery(); gl.beginQuery(tq.TIME_ELAPSED_EXT, gpuQ.on); }
+    if (usePost) composer.render(); else renderer.render(scene, camera);
+    if (gpuQ.on) { gl.endQuery(tq.TIME_ELAPSED_EXT); gpuQ.wait.push(gpuQ.on); gpuQ.on = null; }
+  }
+  function readGpu(take) {
+    while (gpuQ.wait.length && gl.getQueryParameter(gpuQ.wait[0], gl.QUERY_RESULT_AVAILABLE)) {
+      const q = gpuQ.wait.shift(), ns = gl.getQueryParameter(q, gl.QUERY_RESULT); gpuQ.free.push(q);
+      if (!gl.getParameter(tq.GPU_DISJOINT_EXT)) take(ns / 1e6);
+    }
+  }
+
+  /* ---------- calidad automática ---------- */
+  // como en los juegos: ventanas de 24 cuadros, mediana, dos ventanas malas seguidas para bajar y varias buenas para subir.
+  // Un nivel que falló espera 20 s para volver a probarse y, si falla dos veces, no se prueba más (evita el sube y baja).
+  const ctl = { s: [], bad: 0, good: 0, cool: 0, fails: LEVELS.map(() => 0), failAt: LEVELS.map(() => -1e9), med: 0, vsync: 16.7, ticks: [] };
+  const median = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
+  const same = (a, b) => eq(a) === eq(b) && lvDpr(a) === lvDpr(b);
+  const nextUp = (lv) => { let n = lv + 1; while (n < LEVELS.length && same(n, lv)) n++; return n < LEVELS.length ? n : -1; };
+  const nextDown = (lv) => { let n = lv - 1; while (n >= 0 && same(n, lv)) n--; return n; };
+  // costo relativo de cada nivel: píxeles por sombreado. Medido en una Intel UHD: PBR con post cuesta entre 2,9 (entrada)
+  // y 4,1 veces (NOC de cerca) el material liviano; se toma el peor caso para no probar subidas que no entran.
+  // Sombras y MSAA suman ≈ 2,4 veces más
+  const cost = (lv) => { const q = eq(lv), d = lvDpr(lv); return d * d * (q >= 3 ? 9.6 : q >= 2 ? 4 : 1); };
+  // el nivel más alto por debajo del actual que, según el costo, entra con margen
+  function fitBelow(med, budget) {
+    let lv = nextDown(level);
+    for (let n = nextDown(lv); n >= 0 && (med * cost(lv)) / cost(level) > budget * 0.85; n = nextDown(lv)) lv = n;
+    return lv;
+  }
+  function sample(ms, now) {
+    ctl.s.push(ms);
+    // la meta es 60 cuadros por segundo (o la frecuencia real, si el navegador la limita más abajo)
+    const budget = Math.max(ctl.vsync, 16.7);
+    // muy por encima del presupuesto no se espera la ventana entera: con 8 cuadros alcanza para saber que hay que bajar
+    if (ctl.s.length < 24 && (ctl.s.length < 8 || manualQuality || now < ctl.cool || median(ctl.s) < budget * 2)) return;
+    const med = (ctl.med = median(ctl.s)); ctl.s.length = 0;
+    if (manualQuality || now < ctl.cool) return;
+    const up = nextUp(level), dn = nextDown(level);
+    // por debajo de unos 37 cuadros por segundo se baja de una, directo al nivel que entra (sin escalones de a uno)
+    if (med > budget * 1.6 && dn >= 0) { ctl.fails[level]++; ctl.failAt[level] = now; goLevel(fitBelow(med, budget), now); return; }
+    // sin temporizador solo hay intervalos entre cuadros, que saltan de a un refresco: se tolera medio refresco de más
+    const slow = tq ? med > budget * 0.9 : med > budget + ctl.vsync * 0.5;
+    const room = up >= 0 && ctl.fails[up] < 2 && now - ctl.failAt[up] > 20000 && (tq ? (med * cost(up)) / cost(level) < budget * 0.7 : med < budget * 1.08);
+    if (slow) { ctl.good = 0; if (++ctl.bad >= 2 && dn >= 0) { ctl.fails[level]++; ctl.failAt[level] = now; goLevel(dn, now); } }
+    else if (room) { ctl.bad = 0; if (++ctl.good >= (tq ? 3 : 5)) goLevel(up, now); }
+    else ctl.bad = ctl.good = 0;
+  }
+  function goLevel(lv, now) { ctl.bad = ctl.good = 0; ctl.s.length = 0; ctl.cool = now + 1500; autoLevel = lv; applyLevel(lv); }
+  // la frecuencia real de la pantalla sale de los ticks en reposo (sin dibujo en el medio)
+  function vsyncTick(ms) { ctl.ticks.push(ms); if (ctl.ticks.length >= 40) { ctl.vsync = clamp(median(ctl.ticks), 6, 50); ctl.ticks.length = 0; } }
+
+  // el muro del NOC solo se redibuja si está a la vista
+  const frus = new THREE.Frustum(), pvm = new THREE.Matrix4();
+  const wallSeen = () => frus.setFromProjectionMatrix(pvm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)).intersectsObject(wall);
   function loop(now) {
     requestAnimationFrame(loop);
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const raw = now - last, dt = Math.min(0.1, raw / 1000); last = now;
+    if (tq) readGpu((ms) => sample(ms, now));
     const wasRendered = rendered; rendered = false;
     if (W.on && stepWalk(dt)) dirty = true;
     const active = now < busyUntil || dirty;
-    const idleGap = reduce || quality === 0 ? Infinity : mobile || quality === 1 ? 80 : 50;
-    if (!active && now - lastDraw < idleGap) return;
+    // en reposo la sala sigue viva (LEDs, pulsos) pero la placa trabaja como mucho una cuarta parte del tiempo
+    const idleGap = reduce || quality === 0 ? Infinity : Math.min(100, Math.max(mobile ? 50 : 33, (tq && ctl.med ? ctl.med : quality >= 2 ? 10 : 14) * 4));
+    if (!active && now - lastDraw < idleGap) { if (!wasRendered) vsyncTick(raw); return; }
     const step = Math.min(0.1, (now - lastDraw) / 1000);
     if (!reduce) {
       clock += step; holoTime.value = clock; ledMats.forEach((m) => { m.uniforms.uTime.value = clock; });
       movePulses(step, effects.noc);
-      nocClock += step; if (nocMode === "charts" && effects.noc > 0.5 && nocClock > 0.12) { nocClock = 0; stepNoc(); drawNoc(); }
+      nocClock += step; if (nocMode === "charts" && effects.noc > 0.5 && nocClock > (quality >= 2 ? 0.12 : 0.25)) { nocClock = 0; if (wallSeen()) { stepNoc(); drawNoc(); } }
     }
     frame(dt);
-    renderer.info.reset();
-    if (usePost) composer.render(); else renderer.render(scene, camera);
+    draw(true);
     rendered = true;
     if (W.on) placeMarkers();
     lastDraw = now; dirty = false;
-    mapClock += step; if (mapClock > 0.06) { mapClock = 0; UI.onCamera(camP.x, camP.z, yaw()); }
-    // si el equipo no llega, baja la resolución y después apaga el bloom
-    if (wasRendered && !document.hidden && !reduce && now > warmUntil && !manualQuality) {
-      fAcc += dt; fN++;
-      if (fN >= 30) {
-        const ms = (fAcc / fN) * 1000; fAcc = 0; fN = 0;
-        // primero se sacan los efectos caros; recién después se baja la resolución
-        if (ms > 21) { if (quality > 1) setQuality(quality - 1); else if (resScale > 0.62) { resScale = Math.max(0.6, resScale - 0.1); resize(); } else if (quality > 0) setQuality(0); }
-        else if (ms < 12.5 && resScale < 1) { resScale = Math.min(1, resScale + 0.05); resize(); }
-      }
-    }
-    if (statsEl && wasRendered) { sAcc += dt; sN++; if (sAcc > 0.5) { statsEl.textContent = `${Math.round(sN / sAcc)} fps · ${((sAcc / sN) * 1000).toFixed(1)} ms · ${gpuName}\n${renderer.info.render.calls} llamadas · ${(renderer.info.render.triangles / 1000).toFixed(0)}k triángulos\n${Math.round(innerWidth * dpr)}×${Math.round(innerHeight * dpr)} px · escala ${resScale.toFixed(2)} · calidad ${quality}`; sAcc = 0; sN = 0; } }
+    mapClock += step;
+    if (mapClock > 0.06) { mapClock = 0; const yw = yaw(); if (Math.abs(camP.x - mapAt[0]) + Math.abs(camP.z - mapAt[1]) + Math.abs(yw - mapAt[2]) > 0.004) { mapAt = [camP.x, camP.z, yw]; UI.onCamera(camP.x, camP.z, yw); } }
+    // sin medición de GPU, el intervalo entre dos cuadros seguidos
+    if (!tq && wasRendered && !document.hidden) sample(raw, now);
+    if (statsEl && wasRendered) { sAcc += dt; sN++; if (sAcc > 0.5) { statsEl.textContent = `${Math.round(sN / sAcc)} fps · ${((sAcc / sN) * 1000).toFixed(1)} ms · ${gpuName}\nGPU ${tq ? (ctl.med || 0).toFixed(1) + " ms" : "sin medición"} · nivel ${level} de ${LEVELS.length - 1} · calidad ${quality}${manualQuality ? " (manual)" : ""}\n${renderer.info.render.calls} llamadas · ${(renderer.info.render.triangles / 1000).toFixed(0)}k triángulos\n${Math.round(innerWidth * dpr)}×${Math.round(innerHeight * dpr)} px`; sAcc = 0; sN = 0; } }
   }
 
   /* ---------- modo libre: caminar ---------- */
@@ -1983,7 +2204,7 @@ function start() {
   SOLID.push([SX + 0.9 - 1.52, SX + 0.9 + 1.52, SZ - 0.57, SZ + 0.57]);
   for (const cz of [SZ - 0.7, SZ + 0.75]) SOLID.push([SX - 1.7, SX - 0.8, cz - 0.27, cz + 0.27]);
   SOLID.push([NX - 2.8, NX - 1.2, NZ - 2.65, NZ + 2.65]);
-  SOLID.push([HX - 0.62, HX + 0.62, HZ - 0.62, HZ + 0.62], [-2.62, -1.98, -5.1, -4.6], [9.35, 10.45, 9.35, 10.05], [-2.2, -1.5, 9.0, 9.55], [-6.85, -4.05, 10.45, 11]);
+  SOLID.push([HX - 0.62, HX + 0.62, HZ - 0.62, HZ + 0.62], [-2.62, -1.98, -5.1, -4.6], [9.35, 10.45, 9.35, 10.05], [-2.2, -1.5, 9.0, 9.55], [5.5, 8.3, 10.45, 11]);
   const blocked = (x, z) => x < -10.6 || x > 10.0 || z < -8.6 || z > 10.6 || SOLID.some((b) => x > b[0] - 0.28 && x < b[1] + 0.28 && z > b[2] - 0.28 && z < b[3] + 0.28);
   const W = { on: false, yaw: 0, pitch: 0, ty: 0, tp: 0, vx: 0, vz: 0, bob: 0, mdx: 0, mdy: 0, skip: 0, keys: new Set(), jx: 0, jy: 0, near: -1, drag: null };
   const eul = new THREE.Euler(0, 0, 0, "YXZ");
@@ -2005,7 +2226,7 @@ function start() {
     catch (e) { try { canvas.requestPointerLock(); } catch (e2) {} }
   }
   const unlock = () => { if (document.pointerLockElement === canvas) document.exitPointerLock(); };
-  function exitWalk() { if (document.pointerLockElement === canvas) document.exitPointerLock(); W.on = false; W.keys.clear(); W.jx = W.jy = 0; W.drag = null; markerEls.forEach((m) => (m.style.transform = "translate(-9999px,0)")); }
+  function exitWalk() { if (document.pointerLockElement === canvas) document.exitPointerLock(); W.on = false; W.keys.clear(); W.jx = W.jy = 0; W.drag = null; markerEls.forEach((m, k) => { m.style.transform = markerTf[k] = "translate(-9999px,0)"; }); }
   const WALK_KEYS = ["w", "a", "s", "d", "arrowup", "arrowdown", "arrowleft", "arrowright", "shift"];
   addEventListener("keydown", (e) => { if (!W.on) return; const k = e.key.toLowerCase(); if (WALK_KEYS.includes(k)) { W.keys.add(k); e.preventDefault(); dirty = true; } });
   addEventListener("keyup", (e) => W.keys.delete(e.key.toLowerCase()));
@@ -2015,13 +2236,19 @@ function start() {
     if (document.pointerLockElement === canvas) { if (W.near >= 0) UI.openStop(W.near); return; }
     lockMouse();
   });
-  // el movimiento se acumula y se aplica una vez por cuadro
+  // el movimiento se acumula y se aplica una vez por cuadro. Los saltos falsos de algunos navegadores se recortan, pero con un
+  // tope que crece con el tiempo entre eventos: con pocos cuadros por segundo el navegador junta todo el movimiento del cuadro
+  // en un solo evento, y un tope fijo se comía parte del giro
+  let lastMove = 0;
   document.addEventListener("mousemove", (e) => {
     if (!W.on || document.pointerLockElement !== canvas) return;
     if (W.skip > 0) { W.skip--; return; }
-    W.mdx += clamp(e.movementX, -150, 150); W.mdy += clamp(e.movementY, -150, 150); dirty = true;
+    const t = performance.now(), lim = 150 + 6 * Math.min(250, t - lastMove); lastMove = t;
+    W.mdx += clamp(e.movementX, -lim, lim); W.mdy += clamp(e.movementY, -lim, lim); dirty = true;
   });
   document.addEventListener("pointerlockchange", () => UI.lockChanged(document.pointerLockElement === canvas));
+  // si el navegador no deja capturar el mouse, se mira arrastrando (y el aviso lo dice)
+  document.addEventListener("pointerlockerror", () => { if (W.on && document.pointerLockElement !== canvas) UI.lockFailed(); });
   canvas.addEventListener("pointerdown", (e) => { if (!W.on || document.pointerLockElement === canvas) return; W.drag = [e.clientX, e.clientY, e.pointerId]; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => {
     if (!W.on || !W.drag || W.drag[2] !== e.pointerId) return;
@@ -2043,8 +2270,10 @@ function start() {
     const f = (K.has("w") || K.has("arrowup") ? 1 : 0) - (K.has("s") || K.has("arrowdown") ? 1 : 0) - W.jy;
     const s = (K.has("d") ? 1 : 0) - (K.has("a") ? 1 : 0) + W.jx;
     const turn = (K.has("arrowleft") ? 1 : 0) - (K.has("arrowright") ? 1 : 0);
-    if (turn) { W.ty += turn * 1.9 * dt; W.yaw = W.ty; }
+    // con un cartel abierto no se gira a escondidas (al cerrarlo la vista saltaba)
     if (UI.panelOpen()) { W.vx = W.vz = 0; W.mdx = W.mdy = 0; return false; }
+    // girar con las flechas también es moverse: sin esto la sala solo se redibujaba con la repetición del teclado
+    if (turn) { W.ty += turn * 1.9 * dt; W.yaw = W.ty; }
     const mag = Math.min(1, Math.hypot(f, s)), nrm = Math.max(1, Math.hypot(f, s)), nf = mag > 0.08 ? f / nrm : 0, ns = mag > 0.08 ? s / nrm : 0;
     const speed = K.has("shift") || UI.running() ? 4.2 : 2.4, sy = Math.sin(W.yaw), cy = Math.cos(W.yaw);
     const wx = (-sy * nf + cy * ns) * speed, wz = (-cy * nf - sy * ns) * speed;
@@ -2057,7 +2286,7 @@ function start() {
     const v = Math.hypot(W.vx, W.vz);
     W.bob += v * dt * 5.2;
     camP.y = 1.6;
-    let looked = false;
+    let looked = !!turn;
     if (W.mdx || W.mdy) {
       const k = 0.0021 * UI.sens();
       W.yaw -= W.mdx * k; W.pitch = clamp(W.pitch - W.mdy * k, -1.35, 1.35); W.ty = W.yaw; W.tp = W.pitch; W.mdx = W.mdy = 0; looked = true;
@@ -2072,50 +2301,154 @@ function start() {
     if (best !== W.near) { W.near = best; UI.near(best); }
     return moved || !!W.drag;
   }
+  // los carteles flotantes solo tocan el DOM cuando cambian (escribir estilos en cada cuadro fuerza recálculos del navegador)
+  const markerSpot = markerEls.map((m) => spots.find((q) => q.i === +m.dataset.marker)), markerTf = markerEls.map(() => ""), markerNear = markerEls.map(() => false);
   function placeMarkers() {
-    for (const m of markerEls) {
-      const p = spots.find((q) => q.i === +m.dataset.marker);
+    markerEls.forEach((m, k) => {
+      const p = markerSpot[k];
       pv.set(p.x, 2.45, p.z).project(camera);
-      const d = Math.hypot(camP.x - p.x, camP.z - p.z);
-      m.classList.toggle("is-near", p.i === W.near);
-      if (pv.z > 1 || d > 16 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05) { m.style.transform = "translate(-9999px,0)"; continue; }
-      m.style.transform = `translate(${((pv.x + 1) / 2) * innerWidth}px, ${((1 - pv.y) / 2) * innerHeight}px) translate(-50%, -100%)`;
-    }
+      const d = Math.hypot(camP.x - p.x, camP.z - p.z), near = p.i === W.near;
+      if (near !== markerNear[k]) { markerNear[k] = near; m.classList.toggle("is-near", near); }
+      const tf = pv.z > 1 || d > 16 || Math.abs(pv.x) > 1.05 || Math.abs(pv.y) > 1.05 ? "translate(-9999px,0)" : `translate(${(((pv.x + 1) / 2) * innerWidth).toFixed(1)}px, ${(((1 - pv.y) / 2) * innerHeight).toFixed(1)}px) translate(-50%, -100%)`;
+      if (tf !== markerTf[k]) { markerTf[k] = tf; m.style.transform = tf; }
+    });
   }
 
-  // calidad: 3 completa · 2 sin MSAA · 1 resolución 1x · 0 sin bloom ni conos
-  // 3 alta: sombras, MSAA, bloom y gradación · 2 media: sin sombras ni MSAA · 1 baja: sin post-proceso, resolución 1x · 0 mínima: además sin conos ni parpadeo
-  let quality = 3, usePost = true, rendered = false, manualQuality = false;
-  const glc = renderer.getContext(), dbgInfo = glc.getExtension("WEBGL_debug_renderer_info");
-  const gpuName = (dbgInfo ? String(glc.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL)) : "GPU").replace(/ANGLE \((.*)\)/, "$1").slice(0, 48);
-  const weakGpu = /intel|uhd|iris|mali|adreno|powervr|swiftshader|llvmpipe|apple gpu/i.test(gpuName);
-  const startQuality = mobile ? 2 : weakGpu ? 2 : 3;
-  function setQuality(q, manual) {
-    if (manual !== undefined) manualQuality = manual;
-    quality = q;
+  // calidad: el nivel (0 a 5, en LEVELS) define materiales, post-proceso, sombras y densidad de píxeles
+  let quality = 3, usePost = true, rendered = false, manualQuality = false, autoLevel = MID;
+  const dbgInfo = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpuName = (dbgInfo ? String(gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL)) : "GPU").replace(/ANGLE \((.*)\)/, "$1").slice(0, 48);
+
+  // materiales livianos: el PBR (MeshStandard con mapa de entorno) es lo que más cuesta por píxel en una GPU integrada.
+  // Cada material tiene un gemelo Lambert con las mismas texturas. Como el Lambert no refleja el entorno, su color suma
+  // un reflejo promedio aproximado (F0 del PBR, con tope para que el aluminio no quede blanco) y una luz ambiente pareja.
+  // Valores ajustados comparando capturas PBR y livianas en la sala, el NOC y la entrada.
+  const LITE = { env: 2, cap: 0.22, sheen: 0.03, fill: 2, hemi: 1 };
+  const twins = new Map(), swap = [];
+  function twinOf(m) {
+    let t = twins.get(m);
+    if (t) return t;
+    const mt = m.metalness, e = m.envMapIntensity ?? 1;
+    const f0 = new THREE.Color(0.04, 0.04, 0.04).lerp(m.color, mt).multiplyScalar(LITE.env * e);
+    f0.setRGB(Math.min(f0.r, LITE.cap), Math.min(f0.g, LITE.cap), Math.min(f0.b, LITE.cap));
+    const color = m.color.clone().multiplyScalar(1 - mt).add(f0).addScalar(LITE.sheen * mt * e);
+    t = new THREE.MeshLambertMaterial({ color, map: m.map, emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaMap: m.alphaMap, aoMap: m.aoMap, lightMap: m.lightMap });
+    for (const k of ["transparent", "opacity", "side", "depthWrite", "depthTest", "alphaTest", "vertexColors", "fog", "blending", "polygonOffset", "polygonOffsetFactor", "polygonOffsetUnits", "toneMapped", "colorWrite"]) t[k] = m[k];
+    twins.set(m, t);
+    return t;
+  }
+  function buildTwins() { scene.traverse((o) => { if (o.isMesh && o.material && o.material.isMeshStandardMaterial) swap.push([o, o.material, twinOf(o.material)]); }); }
+  let lite = false;
+  function useLite(on) {
+    if (on === lite) return;
+    lite = on;
+    swap.forEach(([o, pbr, lam]) => (o.material = on ? lam : pbr));
+    fill.intensity = on ? LITE.fill : 0; hemi.intensity = on ? LITE.hemi : 0.5;
+  }
+  const eq = (lv) => (mobile && LEVELS[lv].q === 3 ? 2 : LEVELS[lv].q);
+  function applyLevel(lv) {
+    level = lv; const q = (quality = LEVELS[lv].q);
     const samples = q >= 3 && !mobile ? 2 : 0;
     [composer.renderTarget1, composer.renderTarget2].forEach((rt) => { if (rt.samples !== samples) { rt.samples = samples; rt.dispose(); } });
     const sh = q >= 3 && !mobile;
-    if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; renderer.shadowMap.needsUpdate = true; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => (m.needsUpdate = true)); }); }
+    if (renderer.shadowMap.enabled !== sh) { renderer.shadowMap.enabled = sh; renderer.shadowMap.needsUpdate = true; twins.forEach((t, m) => { m.needsUpdate = true; t.needsUpdate = true; }); }
+    useLite(q <= 1);
     usePost = q >= 2; bloom.enabled = q >= 2;
-    baseDpr = q >= 2 ? Math.min(devicePixelRatio || 1, 1.5) : 1; resize();
+    if (lvDpr(lv) !== dpr) resize();
     cones.forEach((c) => (c.material.opacity = q >= 1 ? 0.07 : 0));
     UI.qualityChanged?.(q);
     dirty = true;
   }
+  // el selector: Alta, Media, Baja y Mínima fijan el nivel; Auto vuelve a la medición
+  // selector manual: Mínima, Baja, Media y Alta (la media resolución queda solo para el automático)
+  const MANUAL = [1, 2, 4, 5];
+  function setQuality(q) { manualQuality = true; applyLevel(MANUAL[clamp(q, 0, 3)]); }
+  function setAuto() { manualQuality = false; ctl.s.length = 0; ctl.bad = ctl.good = 0; ctl.cool = performance.now() + 1500; applyLevel(autoLevel); }
+
+  // todos los shaders se compilan durante la carga (con KHR_parallel_shader_compile, en paralelo y sin congelar la página);
+  // si no, el primer cambio de nivel o el primer objeto que aparece traba la imagen
+  async function warmShaders() {
+    const hidden = []; scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+    const jobs = [], rt0 = renderer.getRenderTarget(), sh0 = renderer.shadowMap.enabled, lite0 = lite;
+    const combo = (liteOn, shadows) => {
+      useLite(liteOn); renderer.shadowMap.enabled = shadows;
+      twins.forEach((t, m) => { m.needsUpdate = true; t.needsUpdate = true; });
+      // con post-proceso se dibuja a una textura intermedia (sin tone mapping en el material); sin post, directo a la pantalla
+      renderer.setRenderTarget(liteOn ? null : composer.renderTarget1);
+      jobs.push(renderer.compileAsync(scene, camera));
+    };
+    combo(false, false); if (!mobile) combo(false, true); combo(true, false);
+    renderer.setRenderTarget(rt0); renderer.shadowMap.enabled = sh0; useLite(lite0);
+    twins.forEach((t, m) => { m.needsUpdate = true; t.needsUpdate = true; });
+    hidden.forEach((o) => (o.visible = false));
+    await Promise.all(jobs);
+  }
+
+  // medición al arrancar: unos cuadros por nivel. Con el temporizador de GPU se lee lo que tardó la placa;
+  // sin él, se espera a que termine cada cuadro (readPixels de 1 píxel), que suma algo de demora y por eso tiene más margen
+  const px1 = new Uint8Array(4), nextFrame = () => new Promise((r) => requestAnimationFrame(r));
+  async function timeFrames(n) {
+    const t = [];
+    if (tq) {
+      draw(false);
+      for (let k = 0; k < n; k++) draw(true);
+      for (let w = 0; w < 30 && t.length < n; w++) { await nextFrame(); readGpu((ms) => t.push(ms)); }
+      if (t.length >= 3) return median(t);
+      t.length = 0;
+    }
+    for (let k = 0; k <= n; k++) { const t0 = performance.now(); draw(false); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px1); if (k) t.push(performance.now() - t0); }
+    return median(t) * 0.7;
+  }
+  const bench = {};
+  async function measure(lv) { applyLevel(lv); frame(0); return (bench[lv] = await timeFrames(5)); }
+  async function boot() {
+    await warmShaders();
+    UI.progress(0.93, "Ajustando la calidad a tu equipo…");
+    await nextFrame();
+    // la meta es dejar aire: el automático después sube si sobra
+    const fit = 11;
+    let pick;
+    const t2 = await measure(MID);
+    if (t2 <= fit) {
+      pick = MID;
+      for (const lv of [5, 4]) {
+        if (same(lv, MID) || (lv === 4 && bench[5] !== undefined && same(4, 5))) continue;
+        if ((t2 * cost(lv)) / cost(MID) > fit * 1.3) continue;
+        if ((await measure(lv)) <= fit) { pick = lv; break; }
+      }
+    } else if ((await measure(2)) <= fit) pick = 2;
+    else if ((await measure(1)) <= fit) pick = 1;
+    else {
+      pick = 0;
+      // si ni lo mínimo llega a unos 15 cuadros por segundo, la sala no se puede recorrer: va la versión liviana
+      if ((await measure(0)) > 65 && !force3d) { renderer.dispose(); renderer.forceContextLoss(); UI.no3d(true); return false; }
+    }
+    autoLevel = pick; applyLevel(pick); frame(0); draw(false);
+    // lo que ya no entró en la medición cuenta como un intento fallido: sin temporizador de GPU el automático solo ve
+    // el intervalo entre cuadros y subiría a probar a ciegas
+    const now = performance.now();
+    for (const lv in bench) if (bench[lv] > fit) { ctl.fails[lv] = 1; ctl.failAt[lv] = now; }
+    ctl.cool = now + 1000;
+    window.__dcBench = { gpu: gpuName, timer: !!tq, bench, pick };
+    return true;
+  }
 
   let catSel = 0, projSel = 0;
   UI.attach({
-    travel, enterWalk, exitWalk, unlock, setQuality, relock: lockMouse, startIncident, resolveIncident, endIncident,
+    travel, enterWalk, exitWalk, unlock, setQuality, setAuto, relock: lockMouse, startIncident, resolveIncident, endIncident,
     setCategory(k) { catSel = k; drawInventory(k); dirty = true; },
+    // apertura: false deja la sala en falla; true la acomoda (LEDs rojo → hielo, tablero 0 → 21)
+    verdict(on) { if (G) G.killTweensOf(effects, "fix"); if (!on) { effects.fix = 0; dirty = true; } else tweenTo(effects, "fix", 1, 1.8); },
     setProject(k) { projSel = k; drawProjects(k); dirty = true; },
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { labels.forEach((t) => { const { g, c, draw } = t.userData; draw(g, c.width, c.height); t.needsUpdate = true; }); drawNoc(); drawInventory(catSel); drawProjects(projSel); dirty = true; });
   mergeStatic();
-  UI.progress(0.85, "Armando la sala…");
-  frame(0); renderer.compile(scene, camera); setQuality(startQuality); if (usePost) composer.render(); else renderer.render(scene, camera);
-  requestAnimationFrame(() => UI.hideLoader());
+  buildTwins();
+  UI.progress(0.85, "Preparando los materiales…");
+  frame(0);
   /*PREVIEW*/
-  requestAnimationFrame(loop);
+  boot()
+    .catch((e) => { console.error(e); applyLevel(2); return true; })
+    .then((ok) => { if (!ok) return; UI.hideLoader(); requestAnimationFrame(loop); });
 }
 </script>
