@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>La Cuesta · v0.1</title>
+<title>La Cuesta · v0.3</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ body.card-on .hint{display:none}
 @media (max-width:640px){.hint{display:none}.brand h1{font-size:24px}.card{top:calc(var(--gt) + 58px);left:var(--gx);right:var(--gr);width:auto}.cap{padding:10px 13px}.cap h2{font-size:20px}.cap p{font-size:13px}.cap .note{display:none}}
 </style>
 <canvas id="c" aria-label="Recorrido 3D por la carrera de Enzo Meneghini"></canvas>
-<div class="brand"><h1>La <b>Cuesta</b></h1><p>pase de estética v0.1</p></div>
+<div class="brand"><h1>La <b>Cuesta</b></h1><p>pase de estética v0.3</p></div>
 <div class="hint">arrastrá para mirar · ← → cambia de vista</div>
 <div class="labels" id="labels"></div>
 <aside class="card" id="card" aria-live="polite"><p class="k">Recorrido completo</p><h3>Enzo Meneghini</h3><p>Redes e infraestructura IT con liderazgo técnico</p><a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a><a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a></aside>
@@ -96,7 +96,7 @@ renderer.setSize(innerWidth,innerHeight,false);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const scene=new THREE.Scene();
-scene.fog=new THREE.Fog(0xe39a6c,180,700);
+const FOGD=.00115;scene.fog=new THREE.FogExp2(0xcaa6ab,FOGD);
 const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,2000);
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));
 composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
@@ -107,13 +107,14 @@ composer.addPass(bloom);composer.addPass(new OutputPass());
 /* ---------- cielo y luz ---------- */
 const SUN_DIR=V3(.7,.36,.55).normalize();
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-uniforms:{zen:{value:new THREE.Color(0x26305e)},mid:{value:new THREE.Color(0x7a5f8e)},hor:{value:new THREE.Color(0xf4a46a)},low:{value:new THREE.Color(0x8a6a58)},sun:{value:SUN_DIR}},
+uniforms:{zen:{value:new THREE.Color(0x2b3d78)},mid:{value:new THREE.Color(0x8c88b4)},hor:{value:new THREE.Color(0xcaa6ab)},horS:{value:new THREE.Color(0xf2b07a)},low:{value:new THREE.Color(0x8a6a62)},sun:{value:SUN_DIR}},
 vertexShader:`varying vec3 vD;
 void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`uniform vec3 zen;uniform vec3 mid;uniform vec3 hor;uniform vec3 low;uniform vec3 sun;varying vec3 vD;
+fragmentShader:`uniform vec3 zen;uniform vec3 mid;uniform vec3 hor;uniform vec3 horS;uniform vec3 low;uniform vec3 sun;varying vec3 vD;
 void main(){vec3 d=normalize(vD);float h=d.y;vec3 c;
-if(h>=0.){c=mix(hor,mid,smoothstep(0.,.25,h));c=mix(c,zen,smoothstep(.2,.8,h));}
-else{c=mix(hor,low,1.-smoothstep(-.15,0.,h));}
+float sd=dot(normalize(vec3(d.x,0.,d.z)+1e-5),normalize(vec3(sun.x,0.,sun.z)));vec3 H=mix(hor,horS,smoothstep(-.1,1.,sd));
+if(h>=0.){c=mix(H,mid,smoothstep(0.,.3,h));c=mix(c,zen,smoothstep(.25,.85,h));c+=vec3(.16,.06,.08)*exp(-pow((h-.07)/.05,2.))*(1.-smoothstep(-.3,.5,sd));}
+else{c=mix(H,low,1.-smoothstep(-.15,0.,h));}
 float s=max(dot(d,sun),0.);
 c+=vec3(1.,.78,.5)*(pow(s,900.)*6.+pow(s,24.)*.5+pow(s,4.)*.18);
 gl_FragColor=vec4(c,1.);
@@ -168,8 +169,15 @@ function wall(axis,a0,a1,at,y0,y1,holes=[],mat,o={}){
     if(h[4])seg(h[0],h[1],h[2],h[3],h[4],h[4].transparent?.04:t,{...o,cast:false});cur=h[1];}
   seg(cur,a1,y0,y1);
 }
+const LEDM={};function ledMat(id){if(LEDM[id])return LEDM[id];const m=new THREE.MeshBasicMaterial({color:0xffc58a});addGlow(id,m,.55,2.6);return LEDM[id]=m;}
+function fascia(X0,X1,ZS,ZN,y,ov,id){const a=y-.3,b=y+.24,t=.07,L=id?ledMat(id):null,nc={cast:false},ea={grp:'east'};
+  if(ov.s>0){slab(X0,X1,ZS,ZS+t,a,b,M.corten);if(L)slab(X0,X1,ZS+t,ZS+t+.03,a,a+.07,L,nc);}
+  if(ov.n>0){slab(X0,X1,ZN-t,ZN,a,b,M.corten);if(L)slab(X0,X1,ZN-t-.03,ZN-t,a,a+.07,L,nc);}
+  if(ov.w>0){slab(X0-t,X0,ZN,ZS,a,b,M.corten);if(L)slab(X0-t-.03,X0-t,ZN,ZS,a,a+.07,L,nc);}
+  if(ov.e>0){slab(X1,X1+t,ZN,ZS,a,b,M.corten,ea);if(L)slab(X1+t,X1+t+.03,ZN,ZS,a,a+.07,L,{cast:false,grp:'east'});}}
 function roof(x0,x1,zs,zn,y,o={}){
   const ov={w:.25,e:.25,s:.25,n:.25,...(o.ov||{})},X0=x0-ov.w,X1=x1+ov.e,ZS=zs+ov.s,ZN=zn-ov.n,g={grp:'roof'};
+  fascia(X0,X1,ZS,ZN,y,ov,o.id);
   if(o.sky===false){slab(X0,X1,ZN,ZS,y,y+.18,M.roof,g);return;}
   const cx=o.cx??(x0+x1)/2,sw=o.sw??2,za=zn+.3,zb=zs-.3;
   slab(X0,cx-sw/2,ZN,ZS,y,y+.18,M.roof,g);slab(cx+sw/2,X1,ZN,ZS,y,y+.18,M.roof,g);
@@ -185,7 +193,7 @@ function stairs(axis,c,a0,a1,y0,y1,width,mat,base=y0,o={}){
 function barGeo(a,b,r,seg=6){const d=b.clone().sub(a),L=d.length();const g=new THREE.CylinderGeometry(r,r,L,seg,1);g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d.normalize()));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);return g;}
 function bar(a,b,r,mat,o={}){put(barGeo(a,b,r,o.seg||6),mat,null,o);}
 function rail(x0,z0,x1,z1,y,h=1.05,o={}){const L=Math.hypot(x1-x0,z1-z0),ry=Math.atan2(x1-x0,z1-z0);
-  put(bxGeo(.03,h-.08,L),M.glass,MX((x0+x1)/2,y+(h-.08)/2,(z0+z1)/2,ry),{cast:false,...o});
+  put(bxGeo(.03,h-.08,L),o.glass||M.glass,MX((x0+x1)/2,y+(h-.08)/2,(z0+z1)/2,ry),{cast:false,...o});
   bar(V3(x0,y+h,z0),V3(x1,y+h,z1),.028,M.steel,o);
   const n=Math.max(1,Math.round(L/1.5));for(let i=0;i<=n;i++){const t=i/n;bar(V3(mix(x0,x1,t),y,mix(z0,z1,t)),V3(mix(x0,x1,t),y+h,mix(z0,z1,t)),.02,M.steel,o);}
 }
@@ -248,7 +256,19 @@ T.stone=tex(512,256,(g,w,h)=>{g.fillStyle='#4b4136';g.fillRect(0,0,w,h);
     y+=rh;}
   speck(g,w,h,1500,.18,'40,30,20');});
 T.stone.repeat.set(1,2);
-T.tile=tex(128,128,(g,w,h)=>{g.fillStyle='#8a5a3e';g.fillRect(0,0,w,h);for(let i=0;i<2;i++)for(let j=0;j<2;j++){const l=rnd()*20;g.fillStyle=`rgb(${190+l|0},${112+l*.6|0},${78+l*.4|0})`;g.fillRect(i*64+2,j*64+2,60,60);}speck(g,w,h,300,.15,'60,30,20');});
+T.form=tex(256,256,(g,w,h)=>{g.fillStyle='#d2d0cb';g.fillRect(0,0,w,h);
+  for(let y=0;y<h;y+=32){const l=rnd()*18-9;g.fillStyle=`rgba(${120+l|0},${117+l|0},${110+l|0},.12)`;g.fillRect(0,y,w,32);
+    for(let k=0;k<6;k++){g.fillStyle=`rgba(90,88,84,${(.03+rnd()*.05).toFixed(3)})`;g.fillRect(0,y+rnd()*32,w,1);}
+    g.fillStyle='rgba(70,68,64,.32)';g.fillRect(0,y,w,1.5);}
+  g.fillStyle='rgba(60,58,55,.22)';for(let x=0;x<w;x+=128)g.fillRect(x,0,1.5,h);
+  g.fillStyle='rgba(45,44,42,.5)';for(let x=32;x<w;x+=64)for(let y=16;y<h;y+=64){g.beginPath();g.arc(x,y,2.2,0,7);g.fill();}
+  blot(g,w,h,10,50,.05,'90,85,80');speck(g,w,h,700,.1,'60,60,60');});
+T.podium=tex(256,256,(g,w,h)=>{g.fillStyle='#16181b';g.fillRect(0,0,w,h);
+  for(let j=0;j<4;j++)for(let i=0;i<2;i++){const l=rnd()*14,x=i*128+(j%2)*64;g.fillStyle=`rgb(${50+l|0},${54+l|0},${59+l|0})`;for(const dx of[0,-w])g.fillRect(x+dx+1.5,j*64+1.5,125,61);}
+  speck(g,w,h,900,.12,'0,0,0');blot(g,w,h,8,40,.05,'120,120,120');});
+T.rust=tex(128,128,(g,w,h)=>{g.fillStyle='#7a3e22';g.fillRect(0,0,w,h);blot(g,w,h,14,30,.25,'170,90,45');blot(g,w,h,10,24,.25,'60,28,14');speck(g,w,h,600,.25,'40,18,8');speck(g,w,h,300,.2,'200,120,60');});
+T.tile=tex(128,128,(g,w,h)=>{g.fillStyle='#45474a';g.fillRect(0,0,w,h);for(let j=0;j<4;j++)for(let i=0;i<3;i++){const l=rnd()*22,x=i*64+(j%2)*32-32;g.fillStyle=`rgb(${146+l|0},${145+l|0},${140+l|0})`;for(const dx of[0,w])g.fillRect(x+dx+1.5,j*32+1.5,61,29);}speck(g,w,h,400,.12,'40,40,40');});
+T.tileOld=tex(128,128,(g,w,h)=>{g.fillStyle='#8a5a3e';g.fillRect(0,0,w,h);for(let i=0;i<2;i++)for(let j=0;j<2;j++){const l=rnd()*20;g.fillStyle=`rgb(${190+l|0},${112+l*.6|0},${78+l*.4|0})`;g.fillRect(i*64+2,j*64+2,60,60);}speck(g,w,h,300,.15,'60,30,20');});
 T.perf=tex(128,128,(g,w,h)=>{g.fillStyle='#5d636b';g.fillRect(0,0,w,h);g.fillStyle='#363b42';for(let i=0;i<2;i++)for(let j=0;j<2;j++){g.fillRect(i*64,j*64,64,1.5);g.fillRect(i*64,j*64,1.5,64);for(let a=0;a<10;a++)for(let b=0;b<10;b++){g.beginPath();g.arc(i*64+5+a*6,j*64+5+b*6,1.6,0,7);g.fill();}}});
 T.wood=tex(256,256,(g,w,h)=>{for(let y=0;y<h;y+=32){const l=rnd()*26;g.fillStyle=`rgb(${176+l|0},${122+l*.7|0},${76+l*.4|0})`;g.fillRect(0,y,w,32);g.strokeStyle='rgba(90,55,30,.25)';for(let k=0;k<6;k++){g.beginPath();const yy=y+4+rnd()*24;g.moveTo(0,yy);g.bezierCurveTo(w*.3,yy+rnd()*6-3,w*.6,yy+rnd()*6-3,w,yy);g.stroke();}g.fillStyle='rgba(60,35,20,.5)';g.fillRect(0,y,w,1.5);g.fillRect(rnd()*w,y,1.5,32);}});
 T.hazard=tex(128,128,(g,w,h)=>{g.fillStyle='#1a1a1a';g.fillRect(0,0,w,h);g.fillStyle='#f0b525';for(let k=-2;k<4;k++){g.beginPath();g.moveTo(k*64,0);g.lineTo(k*64+32,0);g.lineTo(k*64+160,128);g.lineTo(k*64+128,128);g.closePath();g.fill();}});
@@ -274,13 +294,15 @@ const cvTex=c=>{const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorS
 function tm(map,S,o={}){const m=new THREE.MeshStandardMaterial({map,roughness:.85,metalness:0,...o});m.userData.S=S;return m;}
 function std(color,r=.8,m=0,o={}){return new THREE.MeshStandardMaterial({color,roughness:r,metalness:m,...o});}
 const M={};
-M.stone=tm(T.stone,3.2,{roughness:.92});
-M.wall=tm(T.conc,3.5,{color:0xf3e6d3,roughness:.9});
+M.stone=tm(T.podium,2.4,{roughness:.62,metalness:.15});
+M.wall=tm(T.form,2.4,{color:0xe2e0db,roughness:.88});
+M.corten=tm(T.rust,1.2,{roughness:.78,metalness:.25});
+M.fin=std(0x2c3136,.42,.55);
 M.wallIn=tm(T.conc,3.5,{color:0xece6dc,roughness:.9});
 M.c4=tm(T.panel,2.4,{color:0x40464f,roughness:.55,metalness:.3,envMapIntensity:.3});
 M.chapa=tm(T.chapa,2,{color:0xdfe3e6,metalness:.45,roughness:.5});
 M.chapaWall=tm(T.chapa,2,{color:0xb7bfc6,metalness:.45,roughness:.55});
-M.roof=tm(T.chapa,2,{color:0x99a1a8,metalness:.55,roughness:.5});
+M.roof=tm(T.chapa,2,{color:0x4a5158,metalness:.6,roughness:.42});
 M.floorLobby=tm(T.conc,3,{color:0xe6e0d6,roughness:.35});
 M.floorWarm=tm(T.conc,3,{color:0xb9ab98,roughness:.6});
 M.floorCool=tm(T.conc,3,{color:0xc8d3dc,roughness:.5});
@@ -289,10 +311,11 @@ M.noc=tm(T.noc,2.4,{roughness:.6});
 M.perf=tm(T.perf,1.2,{roughness:.5,metalness:.4});
 M.wood=tm(T.wood,2.4,{color:0xd9a877,roughness:.65});
 M.hazard=tm(T.hazard,.6);
-M.tile=tm(T.tile,1);
+M.tile=tm(T.tile,1.2,{roughness:.8});
 Object.assign(M,{metal:std(0xaab2ba,.4,.8),steel:std(0x6d757d,.45,.7),dark:std(0x2a2f36,.7),black:std(0x0c0e11,.4),white:std(0xeeeeea,.6),yellow:std(0xf0b525,.5),kraft:std(0xb58a5a,.9),chair:std(0x2b3036,.8),slate:std(0x1d242c,.5,.1),vest:std(0xff6a13,.7),reflect:std(0xdadada,.3,0,{emissive:0x999999,emissiveIntensity:.35}),locker:std(0x5b6b7a,.5,.4),peg:std(0xc9b48f,.8),soil:std(0x5a3d2b,1),baffle:std(0x2e333a,.9),mast:std(0xc8ccd0,.5,.6),deskTop:std(0xd8d2c8,.5),deskDark:std(0x23282f,.45,.2),rackBody:std(0x1c1f24,.5,.4),cable:std(0x2f6fd0,.6),green:std(0x1f8a4c,.6),shade:std(0x2a2f36,.6,0,{side:THREE.DoubleSide})});
 M.plant=new THREE.MeshLambertMaterial({color:0x6f8c45,flatShading:true});
 M.glass=new THREE.MeshStandardMaterial({color:0xbfd8e6,transparent:true,opacity:.18,roughness:.05,metalness:0,depthWrite:false});
+M.railGlass=new THREE.MeshStandardMaterial({color:0xdfeaf0,transparent:true,opacity:.06,roughness:.05,metalness:0,envMapIntensity:.15,depthWrite:false});
 M.glassBlue=new THREE.MeshStandardMaterial({color:0x7fb6ff,transparent:true,opacity:.22,emissive:0x3f7fff,emissiveIntensity:.6,roughness:.1,depthWrite:false});
 const [rF,rA,rB]=rackSet(),tRF=cvTex(rF),tLA=cvTex(rA),tLB=cvTex(rB);
 M.rackA=new THREE.MeshStandardMaterial({map:tRF,emissiveMap:tLA,emissive:0xffffff,emissiveIntensity:2.2,roughness:.45,metalness:.3});
@@ -346,10 +369,10 @@ box(3.8,.45,.55,0,0,9.5,M.wood);box(3.8,.08,.6,0,.45,9.5,M.wood);
 const WV=winMat('veredicto');
 slab(-5,5,-8,0,-.1,0,M.floorLobby);
 wall('x',-5,5,0,0,4,[[-1.5,1.5,0,3],[-4.3,-2.3,.9,3.1,WV],[2.3,4.3,.9,3.1,WV]],M.wall);
-wall('z',-8,0,-5,0,4,[],M.wall);
-wall('z',-8,0,5,0,4,[],M.wall,{grp:'east'});
+{const SL=[[-1.85,-1.35,.5,3.5,WV],[-4.25,-3.75,.5,3.5,WV],[-6.65,-6.15,.5,3.5,WV]];wall('z',-8,0,-5,0,4,SL,M.wall);wall('z',-8,0,5,0,4,SL,M.wall,{grp:'east'});}
 wall('x',-5,5,-8,0,4,[[-1.2,1.2,0,2.4]],M.wall);
 roof(-5,5,0,-8,4,{id:'veredicto'});
+slab(-2.3,2.3,.12,1.7,3.02,3.2,M.corten);slab(-2.2,2.2,1.55,1.62,2.98,3.02,ledMat('veredicto'),{cast:false});
 sign(['ENZO MENEGHINI','Redes e infraestructura IT · más de 6 años'],5.4,.85,0,3.45,.14,0,{glow:1.1,id:'veredicto',bg:'#101317'});
 sign(['LA CUESTA','cada capítulo, un andén más arriba'],4.6,1.3,0,3.2,-7.86,0,{bg:'#1a1f25',frame:'#f2c14e'});
 for(const sx of[-3.6,3.6]){box(.5,.42,2.4,sx,0,-4,M.wood);box(.08,.04,7,sx*.72,3.86,-4,stripMat('veredicto',0xfff1dd,1.6),{cast:false});}
@@ -358,8 +381,7 @@ roomLight('veredicto',0,3.6,-4,0xfff1dd,30,14);
 
 /* ---------- 02 ORIGEN ---------- */
 slab(-5,5,-17,-8,-.1,0,M.floorWarm);
-wall('z',-17,-8,-5,0,2.8,[],M.wall);
-wall('z',-17,-8,5,0,2.8,[],M.wall,{grp:'east'});
+{const WO=winMat('origen');wall('z',-17,-8,-5,0,2.8,[[-9.9,-9.4,.45,2.45,WO],[-15.9,-15.4,.45,2.45,WO]],M.wall);wall('z',-17,-8,5,0,2.8,[[-14.6,-14.1,.45,2.45,WO]],M.wall,{grp:'east'});}
 wall('x',-5,5,-17,0,5,[[-1.4,1.4,0,2.4]],M.wall);
 roof(-5,5,-8,-17,2.8,{ov:{s:0,n:0},sw:1.2,id:'origen'});
 slab(-4.875,-4.84,-13.7,-11.3,.8,2.0,M.peg);
@@ -377,8 +399,7 @@ roomLight('origen',1.5,2.4,-13.5,0xffb36b,18,10);
 
 /* ---------- 03 BASE ---------- */
 slab(-5,5,-24,-17,-.1,0,M.floorLobby);
-wall('z',-24,-17,-5,0,5,[],M.wall);
-wall('z',-24,-17,5,0,5,[],M.wall,{grp:'east'});
+{const WB=winMat('base'),SB=[[-21.9,-21.4,.6,4.4,WB],[-23.3,-22.8,.6,4.4,WB]];wall('z',-24,-17,-5,0,5,SB,M.wall);wall('z',-24,-17,5,0,5,SB,M.wall,{grp:'east'});}
 roof(-5,5,-17,-24,5,{ov:{n:0,s:0},cx:0,id:'base'});
 stairs('z',0,-18.5,-24,0,2.5,2.4,M.stone);
 for(const sx of[-1.25,1.25]){bar(V3(sx,1.05,-18.5),V3(sx,3.55,-24),.03,M.steel);for(const [pz,py] of[[-18.6,.25],[-21.25,1.4],[-23.9,2.5]])bar(V3(sx,py,pz),V3(sx,py+1.05,pz),.02,M.steel);}
@@ -404,6 +425,7 @@ wall('z',-40,-24,-10.95,2.4,6,[[-39,-35.5,3.3,5.4,WA],[-28.5,-25,3.3,5.4,WA]],M.
 wall('x',-10.95,-1.25,-24,2.4,6,[],M.wall);
 wall('x',-10.95,-1.25,-40,2.4,6,[],M.wall);
 roof(-10.95,-1.25,-24,-40,6,{ov:{e:0},id:'agua'});
+for(let z=-24.5;z>-39.6;z-=.8)box(.38,3.5,.06,-11.27,2.45,z,M.corten);
 box(2.8,.1,2.6,-6.4,3.3,-32,M.slate);for(const lx of[-7.6,-5.2])for(const lz of[-33.1,-30.9])box(.08,.8,.08,lx,2.5,lz,M.steel);
 const MAPX=-6.6,MAPZ=-32;
 const mapUV=(lon,lat)=>[-(lat+23.2)*.7,(lon+65.67)*.644];
@@ -501,7 +523,7 @@ wall('z',-64,-46,-14,3.9,11.5,[],M.c4);
 wall('z',-64,-46,14,3.9,11.5,[],M.c4,E);
 wall('z',-64,-46,6,5,11.5,[[-48.4,-46,5,7.6]],M.glass,{t:.04,cast:false});
 for(let z=-64;z<=-46;z+=2)box(.06,6.5,.06,6,5,z,M.steel);
-roof(-14,14,-46,-64,11.5,{sky:false,ov:{n:0}});
+roof(-14,14,-46,-64,11.5,{sky:false,ov:{n:0},id:'canal4'});
 stairs('z',10.5,-59,-64,5,8,2.4,M.steel,5);
 for(const sx of[9.3,11.7])bar(V3(sx,6.05,-59),V3(sx,9.05,-64),.03,M.steel);
 box(18.6,6.6,.2,-4,4.2,-63.75,M.black);
@@ -556,10 +578,10 @@ rail(-3,-86,12.2,-86,8);rail(12.2,-76,12.2,-86,8);rail(-3,-76,-3,-80,8);
 stairs('x',-83,6.6,-3,8,13,2.2,M.stone,8);
 for(const z of[-84.1,-81.9])bar(V3(6.6,9.1,z),V3(-3,14.05,z),.03,M.steel);
 slab(-9,-3,-86,-80,-.1,12.9,M.stone);slab(-9,-3,-86,-80,12.9,13,M.wood);
-rail(-9,-80,-9,-86,13);rail(-9,-86,-3,-86,13);rail(-9,-80,-3,-80,13);rail(-3,-80,-3,-81.9,13);rail(-3,-84.1,-3,-86,13);
+{const RG={glass:M.railGlass};rail(-9,-80,-9,-86,13,1.05,RG);rail(-9,-86,-3,-86,13,1.05,RG);rail(-9,-80,-3,-80,13,1.05,RG);rail(-3,-80,-3,-81.9,13,1.05,RG);rail(-3,-84.1,-3,-86,13,1.05,RG);}
 for(const [x,z] of[[-8.7,-80.3],[-8.7,-85.7],[-3.3,-85.7],[-3.3,-80.3]]){box(.14,.5,.14,x,13,z,M.dark);box(.12,.06,.12,x,13.5,z,stripMat('mirador',0xffd27a,2.5),{cast:false});}
-box(.08,.85,.08,-6,13,-85.62,M.steel);
-sign(['CONTACTO','contacto@enzo-meneghini.com'],1.7,.55,-6,13.98,-85.55,0,{rx:-.7,bg:'#14181d',frame:'#f2c14e'});
+box(.08,.85,.08,-8.5,13,-82.6,M.steel);
+sign(['CONTACTO','contacto@enzo-meneghini.com'],1.7,.55,-8.43,13.98,-82.6,PI/2,{rx:-.7,bg:'#14181d',frame:'#f2c14e'});
 roomLight('mirador',-6,14.5,-83,0xffe2b0,15,8);
 for(const [x,z] of[[7.1,-81.8],[9.7,-81.8],[7.1,-79.2],[9.7,-79.2]])bar(V3(x,8,z),V3(x,12,z),.04,M.yellow);
 for(const y of[9,11,12]){bar(V3(7.1,y,-81.8),V3(9.7,y,-81.8),.03,M.yellow);bar(V3(7.1,y,-79.2),V3(9.7,y,-79.2),.03,M.yellow);bar(V3(7.1,y,-81.8),V3(7.1,y,-79.2),.03,M.yellow);bar(V3(9.7,y,-81.8),V3(9.7,y,-79.2),.03,M.yellow);}
@@ -578,21 +600,70 @@ const beaconMat=new THREE.MeshBasicMaterial({color:0xff2a1a});const beacon=new T
 
 flush();
 
-/* ---------- terreno ---------- */
-const bdist=(x,z)=>Math.hypot(x,z>14?z-14:z<-92?z+92:0);
-function Hgt(x,z){const d=bdist(x,z),rise=smooth(22,120,d),k=smooth(-92,-130,z),xc=30*Math.sin(z*.009+.8),valley=1+(.12+.88*smooth(18,90,Math.abs(x-xc))-1)*k;
-  return rise*valley*(22+85*fbm(x*.0065,z*.0065))+(fbm(x*.05+7,z*.05-3)-.5)*2.5*smooth(10,40,d)-.05;}
-let tg=new THREE.PlaneGeometry(700,560,175,140);tg.rotateX(-PI/2);tg.translate(0,0,-110);
-{const tp=tg.attributes.position;for(let i=0;i<tp.count;i++)tp.setY(i,Hgt(tp.getX(i),tp.getZ(i)));}
-tg=tg.toNonIndexed();tg.computeVertexNormals();
-{const P=tg.attributes.position,col=new Float32Array(P.count*3),PAL=[0xc4613f,0xe0a25e,0x9c6d93,0x7d9256,0xe9cfa0,0xb4774c,0xd9875a].map(h=>new THREE.Color(h)),SAND=new THREE.Color(0xb89770),c=new THREE.Color();
-  for(let f=0;f<P.count;f+=3){const x=(P.getX(f)+P.getX(f+1)+P.getX(f+2))/3,y=(P.getY(f)+P.getY(f+1)+P.getY(f+2))/3,z=(P.getZ(f)+P.getZ(f+1)+P.getZ(f+2))/3;
-    const s=y*.16+x*.025+fbm(x*.02,z*.02)*3.2;c.copy(y<1.2?SAND:PAL[((Math.floor(s)%7)+7)%7]).multiplyScalar(.9+rnd()*.2);
-    for(let k=0;k<3;k++)c.toArray(col,(f+k)*3);}
-  tg.setAttribute('color',new THREE.BufferAttribute(col,3));}
-const terrain=new THREE.Mesh(tg,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));terrain.receiveShadow=true;scene.add(terrain);
-const cardones=new THREE.InstancedMesh(CACT[2],M.plant,70);
-{let n=0,tries=0;while(n<70&&tries<5000){tries++;const x=(rnd()-.5)*300,z=60-rnd()*310,d=bdist(x,z);if(d<16||d>110)continue;const y=Hgt(x,z);if(y>30)continue;cardones.setMatrixAt(n++,MX(x,y,z,rnd()*6,.8+rnd()*.7));}cardones.count=n;}
+/* ---------- terreno: repisa al borde de la quebrada ---------- */
+const FP=[[-10,10,0,14,-.1],[-5,5,-24,0,-.1],[-11.1,11.1,-40.2,-23.8,2.3],[-1.7,1.7,-46,-40,2.3],[-14.2,14.2,-64.2,-45.8,3.8],[-3.2,12.4,-86.2,-64,7.8],[-9.1,-2.9,-86.1,-79.9,12.8]];
+const fpd=(x,z)=>{let d=1e9,f=null;for(const r of FP){const e=Math.hypot(Math.max(r[0]-x,0,x-r[1]),Math.max(r[2]-z,0,z-r[3]));if(e<d){d=e;f=r;}}return [d,f];};
+const xEdge=z=>-20+(fbm(z*.022+3.1,1.7)-.5)*8+6.5*Math.exp(-(((z+84)/13)**2));
+const xRiver=z=>-118+26*Math.sin(z*.006+.6);
+const ridge=(x,z)=>{const r=1-Math.abs(2*fbm(x,z)-1);return r*r;};
+function shelf(x,z){let h=z>16?-.05-(z-16)*.06:z>-96?mix(-.05,6.8,smooth(-10,-92,z)):6.8+Math.max(0,-128-z)*.3+((fbm(x*.02,z*.02)-.5)*10+34*ridge(x*.009+4,z*.006)+9*ridge(x*.035+2,z*.013+5))*smooth(-110,-260,z);
+  return h+smooth(26,150,x)*(8+44*fbm(x*.008+2,z*.008))+(fbm(x*.05+7,z*.05-3)-.5)*1.6*smooth(16,40,Math.abs(x)+Math.max(0,z-14));}
+/* cordones: [distancia al río, ancho, altura, frecuencia de cumbres] */
+const RANGES=[[215,105,78,.011],[350,130,118,.007],[550,170,170,.0045],[800,260,245,.003]];
+function farH(x,z){const d=xRiver(z)-20-x;let h=-58;
+  for(let k=0;k<4;k++){const [D,W,A,f]=RANGES[k],dd=d-D-70*(fbm(z*.003+k*3.7,k+.5)-.5);if(Math.abs(dd)>W)continue;
+    const p=.5+.5*Math.cos(PI*dd/W),amp=A*(.42+.4*fbm(z*f+k*7.3,k*2.1+.3)+.28*ridge(z*f*2.3+k,k*1.7+x*f*.6));
+    h=Math.max(h,-58+Math.pow(p,.8)*amp);}
+  return h-(h+58)*.2*ridge(x*.006+1.3,z*.028+.7)*smooth(420,120,d);}
+function Hgt(x,z,raw){const xe=xEdge(z),xv=xRiver(z),dW=xe-x,sh=shelf(x,z);let h=sh;
+  if(dW>0){const n=fbm(x*.06,z*.06);h=sh-24*smooth(0,6+6*n,dW)-(sh+34)*smooth(5,70,dW)+(n-.5)*3*smooth(0,8,dW)*smooth(80,30,dW);}
+  if(x<xv-20)h=Math.max(h,farH(x,z));
+  const dv=Math.abs(x-xv);h+=(fbm(x*.03,z*.03)-.5)*2*smooth(-40,-55,h)-2.4*smooth(9,0,dv);
+  if(!raw){const [d,f]=fpd(x,z);if(d<1.1)h=Math.min(h,f[4]-.25);}
+  return h;}
+const STRATA=[0xa4553a,0xc4945c,0x8a6476,0x7a8a5c,0xd9c39a,0xb86f52,0xb79a4e,0x7d6a6e].map(h=>new THREE.Color(h));
+const terrMat=new THREE.MeshLambertMaterial({vertexColors:true});
+terrMat.onBeforeCompile=sh=>{sh.uniforms.pal={value:STRATA};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aux;varying vec2 vAux;varying vec3 vWp;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\nvAux=aux;vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 pal[8];varying vec2 vAux;varying vec3 vWp;\nfloat h1(float n){return fract(sin(n*127.1)*43758.5453);}')
+    .replace('#include <color_fragment>',`#include <color_fragment>
+  float s=(vWp.y+.62*vWp.z-.22*vWp.x+10.*sin(vWp.z*.006+vWp.x*.003))/13.+vAux.y;float bI=floor(s);
+  vec3 st=pal[int(mod(bI,8.))]*(.82+.3*h1(bI));st*=.9+.18*smoothstep(.0,.1,fract(s))*smoothstep(1.,.88,fract(s));
+  diffuseColor.rgb=mix(diffuseColor.rgb,st,vAux.x);`);};
+let tg;{const NX=300,NZ=280,wp=u=>u*(.25+.75*Math.pow(Math.abs(u),1.5)),pos=[],idx=[];
+  for(let j=0;j<=NZ;j++){const v=j/NZ*2-1,z=-40+(v<0?wp(v)*980:wp(v)*620);
+    for(let i=0;i<=NX;i++){const u=i/NX*2-1,x=-20+(u<0?wp(u)*1080:wp(u)*300);pos.push(x,Hgt(x,z),z);}}
+  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;idx.push(a,c,b,b,c,d);}
+  tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));tg.setIndex(idx);tg.computeVertexNormals();
+  const P=tg.attributes.position,N=tg.attributes.normal,col=new Float32Array(P.count*3),aux=new Float32Array(P.count*2),c=new THREE.Color(),
+    DUST=new THREE.Color(0xc9a274),DUST2=new THREE.Color(0xa98563),GRAV=new THREE.Color(0x8c8676),BED=new THREE.Color(0xa8a294),FIELD=new THREE.Color(0x6f8a3c),
+    FARD=new THREE.Color(0xb99a70),VEG=new THREE.Color(0x76814a),PUNA=new THREE.Color(0xa39466);
+  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),ny=N.getY(i),steep=1-ny,xv=xRiver(z),n=fbm(x*.04+1,z*.04+2),d=xv-20-x;
+    let st=smooth(.1,.4,steep);
+    if(y<-50){const dv=Math.abs(x-xv);c.copy(GRAV).lerp(BED,smooth(16,6,dv));if(dv>11&&dv<95&&fbm(x*.025,z*.025)>.44)c.lerp(FIELD,.85);st*=smooth(-56,-48,y);}
+    else if(x<xv){c.copy(FARD).lerp(DUST2,n).lerp(PUNA,smooth(380,560,d));
+      const veg=smooth(-18,-50,y)*smooth(.6,.25,steep)*(.45+.6*fbm(x*.03+9,z*.03));c.lerp(VEG,clamp(veg,0,.9));
+      st=Math.max(st*.8,smooth(-50,-30,y)*mix(.72,.12,smooth(280,560,d))*(1-veg*.85))*mix(.25,1,smooth(.4,.62,fbm(x*.005+11,z*.005+3)));}
+    else{c.copy(DUST).lerp(DUST2,n*.8);if(y>6){c.multiplyScalar(.86+.26*fbm(x*.09+3,z*.022));const vg=smooth(.45,.15,steep)*smooth(.45,.65,fbm(x*.035+4,z*.035));c.lerp(VEG,vg*.6);st=Math.max(st,.6*smooth(8,32,y)*(1-vg)*smooth(.35,.6,fbm(x*.01+5,z*.01)));}}
+    c.multiplyScalar(.92+rnd()*.12);c.toArray(col,i*3);aux[i*2]=st;aux[i*2+1]=(fbm(x*.012,z*.012)-.5)*2.6;}
+  tg.setAttribute('color',new THREE.BufferAttribute(col,3));tg.setAttribute('aux',new THREE.BufferAttribute(aux,2));}
+const terrain=new THREE.Mesh(tg,terrMat);terrain.receiveShadow=true;scene.add(terrain);
+/* río y álamos */
+const river=new THREE.Group();scene.add(river);
+{const pos=[],idx=[];let k=0;for(let z=560;z>=-980;z-=8){const xv=xRiver(z),w=2.2+1.4*fbm(z*.02,3.3),y=Hgt(xv,z,true)+.35;pos.push(xv-w,y,z,xv+w,y,z);if(k){const a=(k-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}k++;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  river.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x6f8c99,roughness:.12,metalness:0,envMapIntensity:1.4,side:THREE.DoubleSide})));}
+const POPLAR=new THREE.ConeGeometry(1.1,1,6).translate(0,.5,0);
+const NAL=560,alamos=new THREE.InstancedMesh(POPLAR,new THREE.MeshLambertMaterial({flatShading:true}),NAL);
+{let n=0,t=0;const cA=new THREE.Color(0x6f8a3a),cB=new THREE.Color(0xcfae45),c=new THREE.Color();
+  while(n<NAL&&t<9000){t++;const z=300-rnd()*1000,xv=xRiver(z),side=rnd()<.5?-1:1,x=xv+side*(10+rnd()*40);const y=Hgt(x,z,true);if(y>-52)continue;
+    const hh=7+rnd()*6;alamos.setMatrixAt(n,MX(x,y-.3,z,0,[.9+rnd()*.5,hh,.9+rnd()*.5]));c.copy(cA).lerp(cB,rnd()<.3?.8+rnd()*.2:rnd()*.25).multiplyScalar(.85+rnd()*.25);alamos.setColorAt(n,c);n++;}
+  alamos.count=n;}
+river.add(alamos);
+const cardones=new THREE.InstancedMesh(CACT[2],M.plant,90);
+{let n=0,tries=0;while(n<90&&tries<8000){tries++;const x=-22+rnd()*120,z=50-rnd()*240;if(x<xEdge(z)+2)continue;const [d]=fpd(x,z);if(d<3||d>70)continue;
+  const y=Hgt(x,z),sl=Math.abs(Hgt(x+1,z)-Hgt(x-1,z))+Math.abs(Hgt(x,z+1)-Hgt(x,z-1));if(sl>1.1||y>40)continue;cardones.setMatrixAt(n++,MX(x,y-.05,z,rnd()*6,.8+rnd()*.7));}cardones.count=n;}
 cardones.castShadow=true;scene.add(cardones);
 const section=new THREE.Mesh(new THREE.BoxGeometry(52,7.94,140),std(0x7a5642,.95));section.position.set(-4,-4.03,-40);section.visible=false;scene.add(section);
 
@@ -643,17 +714,17 @@ function drawWall(g,W,H){
 
 /* ---------- vistas ---------- */
 const VIEWS=[
- {key:'aerea',chip:'Aérea',over:true,p:V3(46,52,8),t:V3(0,4,-46),f:45,title:'Vista aérea',small:'concepto',fact:'Ocho capítulos en orden cronológico, sobre un solo camino de fibra. Agua Potable y Escala comparten andén porque fueron en paralelo.',note:'Canal 4 es el pico de escala: la sala más grande del recorrido.'},
+ {key:'aerea',chip:'Aérea',over:true,p:V3(62,40,22),t:V3(-14,0,-46),f:46,title:'Vista aérea',small:'concepto',fact:'Ocho capítulos en orden cronológico, sobre un solo camino de fibra. Agua Potable y Escala comparten andén porque fueron en paralelo.',note:'Canal 4 es el pico de escala: la sala más grande del recorrido.'},
  {key:'corte',chip:'Corte',over:true,sep:true,p:V3(190,12,-40),t:V3(0,10,-40),f:22,title:'Corte lateral',small:'alturas',fact:'0 m: lobby, origen y base · +2,5 m: Agua Potable y Escala · +5 m: Canal 4 · +8 m: BEXCA · +13 m: mirador',note:'Cada capítulo con más responsabilidad queda un andén más arriba. Nunca se baja.'},
  {key:'veredicto',n:'01',chip:'01 Veredicto',title:'Veredicto',small:'hoy',p:V3(6.5,1.75,13),t:V3(-1.5,5.5,-42),f:55,fact:'Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic',note:'La antena del fondo marca el mirador: el final del camino se ve desde la entrada.'},
  {key:'origen',n:'02',chip:'02 Origen',title:'Origen',small:'2013 · 2020–2024',p:V3(3.4,1.6,-9.2),t:V3(-2.6,1.2,-14.2),f:62,fact:'Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi',note:'Pegboard con 25 etiquetas sin nombre: los clientes quedan bajo NDA.'},
- {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(-3.9,1.7,-17.7),t:V3(.3,2.7,-24),f:60,fact:'Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI',note:'La escalera sube al primer andén: el desarrollo es la base, no el centro.'},
+ {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(1.6,1.65,-17.25),t:V3(5.2,1.5,-22.2),f:66,fact:'Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI',note:'La escalera sube al primer andén: el desarrollo es la base, no el centro.'},
  {key:'agua',n:'04',chip:'04 Agua Potable',title:'Agua Potable de Jujuy',small:'2025 – abr 2026',p:V3(-2.1,4.9,-32),t:V3(-6.6,3.2,-32),f:60,fact:'Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4',note:'Mesa: mapa de Jujuy con 21 puntos de ubicación ilustrativa.'},
  {key:'escala',n:'05',chip:'05 Escala',title:'Escala · Accenture',small:'oct 2025 – abr 2026',p:V3(2,4.4,-25.3),t:V3(9.5,3.6,-34),f:62,fact:'Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participó en la migración de 1.500 equipos · unas 2.000 personas',note:'Campamento minero, puertas adentro: EPP, rotación y notebooks que pasan de ámbar a verde.'},
  {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(0,6.75,-46.7),t:V3(-4,7.2,-63.5),f:58,fact:'Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio',note:'El video wall muestra solo datos del CV: +50.000, cercana al 99% y 10 minutos.'},
  {key:'bexca',n:'07',chip:'07 BEXCA',title:'Taller BEXCA',small:'desde sep 2026',p:V3(10.3,9.75,-65.3),t:V3(1,8.9,-72.5),f:62,fact:'Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests',note:'Tres maquetas, una por oficina. En la pared, isitmyisp.'},
- {key:'mirador',n:'08',chip:'08 Mirador',title:'Mirador · Contacto',small:'hoy',p:V3(-6,14.7,-81.4),t:V3(-4,11,-170),f:58,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',note:'La obra amarilla es lo que está en curso. Seguí a «Atrás» para ver todo el recorrido.'},
- {key:'atras',chip:'Atrás',title:'Mirar atrás',small:'visión integral',p:V3(-3,27,-93),t:V3(.5,1.5,-26),f:50,dur:2400,fact:'Todo el recorrido a la vista, del lobby al mirador. El pulso recorre la fibra y cada capítulo se enciende al pasar.'}
+ {key:'mirador',n:'08',chip:'08 Mirador',title:'Mirador · Contacto',small:'hoy',p:V3(-3.5,14.75,-80.5),t:V3(-200,-15,-114),f:54,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',note:'La obra amarilla es lo que está en curso. Seguí a «Atrás» para ver todo el recorrido.'},
+ {key:'atras',chip:'Atrás',title:'Mirar atrás',small:'visión integral',p:V3(52,42,-122),t:V3(-34,8,-42),f:50,dur:2600,fact:'Todo el recorrido a la vista, del lobby al mirador. El pulso recorre la fibra y cada capítulo se enciende al pasar.'}
 ];
 const LBL={aerea:[['<b>01</b>Veredicto',[0,4.6,-4]],['<b>02</b>Origen',[0,3.4,-12.5]],['<b>03</b>Base',[0,5.6,-20.5]],['<b>04</b>Agua Potable',[-6.1,6.6,-32]],['<b>05</b>Escala',[6.1,6.6,-32]],['<b>06</b>Canal 4 · NOC',[-4,12.1,-55]],['<b>07</b>BEXCA',[4.6,11.8,-70]],['<b>08</b>Mirador',[-6,14.2,-83]]],
  corte:[['<b>0 m</b>lobby · origen · base',[5.5,.5,-12]],['<b>+2,5 m</b>Agua · Escala',[11.5,3,-32]],['<b>+5 m</b>Canal 4',[14.5,5.5,-55]],['<b>+8 m</b>BEXCA',[12.7,8.5,-70]],['<b>+13 m</b>mirador',[-3,13.5,-83]]]};
@@ -676,8 +747,8 @@ const roofOn=k=>k!=='aerea'&&k!=='atras';
 function setMode(v,keepRoof){
   if(!keepRoof)LAYER.roof.visible=roofOn(v.key);
   LAYER.east.visible=v.key!=='corte';
-  terrain.visible=cardones.visible=v.key!=='corte';section.visible=v.key==='corte';
-  scene.fog.near=v.key==='corte'?2000:180;scene.fog.far=v.key==='corte'?3000:700;}
+  terrain.visible=cardones.visible=river.visible=v.key!=='corte';section.visible=v.key==='corte';
+  scene.fog.density=v.key==='corte'?0:FOGD;}
 function placeCam(v,to){
   camera.position.copy(to.p);camera.fov=to.f;camera.updateProjectionMatrix();
   if(v.over){controls.target.copy(to.t);Object.assign(controls,{enableZoom:true,enablePan:true,minDistance:15,maxDistance:400,minPolarAngle:0,maxPolarAngle:.5*PI,rotateSpeed:.6});}
