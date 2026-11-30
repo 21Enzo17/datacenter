@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>La Cuesta · v0.4</title>
+<title>La Cuesta · v0.5</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,10 +31,36 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .chips button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 .chips button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .chips .sep{flex:none;width:1px;background:var(--line);margin:4px 3px}
+.top{position:fixed;top:var(--gt);right:var(--gr);display:flex;gap:6px;align-items:center}
+.top a,.top button{font:500 12px/1 var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
+.top a:hover,.top button:hover{border-color:#4a5462}
+.top button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.top a:focus-visible,.top button:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top .tip{font:400 11.5px/1 var(--mono);color:var(--muted);padding-right:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.top #stopBtn{display:none}
+body.auto-on .top #stopBtn{display:inline-block}
+.hero{position:fixed;left:var(--gx);top:50%;transform:translateY(-52%);width:min(600px,50vw);display:none}
+body.hero-on .hero{display:block}
+body.hero-on .cap,body.hero-on .labels{display:none}
+.hero::before{content:"";position:absolute;inset:-45% -40% -45% -60%;background:radial-gradient(closest-side,rgba(8,9,12,.8),rgba(8,9,12,.5) 55%,rgba(8,9,12,0));z-index:-1;pointer-events:none}
+.hero .id{display:flex;gap:18px;align-items:center}
+.hero img{width:86px;height:86px;flex:none;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#222}
+.hero .k{margin:0 0 8px;font:500 12px/1 var(--mono);color:var(--gold);letter-spacing:.1em;text-transform:uppercase}
+.hero h1{margin:0;font:600 clamp(46px,5.6vw,80px)/.9 var(--display);letter-spacing:.01em;text-transform:uppercase;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.hero .headline{margin:16px 0 0;font:500 14.5px/1.45 var(--mono);color:var(--fg)}
+.hero .stats{list-style:none;margin:20px 0 0;padding:16px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid rgba(255,255,255,.16)}
+.hero .stats b{display:block;font:600 36px/1 var(--display);color:var(--gold)}
+.hero .stats span{display:block;margin-top:6px;font:400 12.5px/1.35 var(--sans);color:rgba(227,231,236,.82)}
+.hero .lede{margin:18px 0 0;font:400 16px/1.55 var(--sans);max-width:54ch;color:rgba(227,231,236,.92)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.btn{font:600 14px/1 var(--sans);padding:13px 17px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(18,22,28,.6);color:var(--fg);cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
+.btn:hover{border-color:rgba(255,255,255,.45)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.primary:hover{filter:brightness(1.08)}
 .labels{position:fixed;inset:0;pointer-events:none;transition:opacity .25s}
 .lab{position:absolute;left:0;top:0;white-space:nowrap;font:500 11px/1 var(--mono);color:var(--fg);background:rgba(12,15,19,.74);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
 .lab b{color:var(--gold);font-weight:600;margin-right:6px}
-.card{position:fixed;top:var(--gt);right:var(--gr);width:290px;box-sizing:border-box;padding:16px 18px;background:rgba(18,22,28,.92);border:1px solid var(--gold);border-radius:12px;opacity:0;transform:translateY(-6px);transition:opacity .5s,transform .5s;pointer-events:none}
+.card{position:fixed;top:calc(var(--gt) + 46px);right:var(--gr);width:290px;box-sizing:border-box;padding:16px 18px;background:rgba(18,22,28,.92);border:1px solid var(--gold);border-radius:12px;opacity:0;transform:translateY(-6px);transition:opacity .5s,transform .5s;pointer-events:none}
 .card.on{opacity:1;transform:none;pointer-events:auto}
 .card .k{margin:0 0 6px;font:500 11px/1 var(--mono);color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
 .card h3{margin:0;font:600 28px/1.05 var(--display)}
@@ -44,11 +70,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font:500 13px var(--mono);color:var(--muted);transition:opacity .6s;padding:0 var(--gr) 0 var(--gx);text-align:center}
 #load.off{opacity:0;pointer-events:none}
 body.card-on .hint{display:none}
-@media (max-width:640px){.hint{display:none}.brand h1{font-size:24px}.card{top:calc(var(--gt) + 58px);left:var(--gx);right:var(--gr);width:auto}.cap{padding:10px 13px}.cap h2{font-size:20px}.cap p{font-size:13px}.cap .note{display:none}}
+@media (max-width:640px){.top .tip,.brand p{display:none}.top{gap:4px}.top a,.top button{padding:7px 9px;font-size:11px}.brand h1{font-size:22px}.hero{top:auto;bottom:calc(var(--gb) + 50px);transform:none;right:var(--gr);width:auto}.hero::before{inset:-30% -16px -70px -16px;background:linear-gradient(to top,rgba(8,9,12,.9) 55%,rgba(8,9,12,0))}.hero img{width:58px;height:58px}.hero .id{gap:12px}.hero h1{font-size:38px}.hero .headline{font-size:12.5px;margin-top:10px}.hero .stats{grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:12px;padding-top:12px}.hero .stats b{font-size:27px}.hero .stats span{font-size:11.5px}.hero .lede{display:none}.hero .cta{margin-top:14px;gap:6px}.btn{font-size:13px;padding:11px 13px}.card{top:calc(var(--gt) + 58px);left:var(--gx);right:var(--gr);width:auto}.cap{padding:10px 13px}.cap h2{font-size:20px}.cap p{font-size:13px}.cap .note{display:none}}
 </style>
 <canvas id="c" aria-label="Recorrido 3D por la carrera de Enzo Meneghini"></canvas>
-<div class="brand"><h1>La <b>Cuesta</b></h1><p>pase de estética v0.4</p></div>
-<div class="hint">arrastrá para mirar · ← → cambia de vista</div>
+<div class="brand"><h1>La <b>Cuesta</b></h1><p>pase de estética v0.5</p></div>
+<nav class="top" aria-label="Accesos"><span class="tip">arrastrá para mirar · ← → cambia de vista</span><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="freeBtn" aria-pressed="false">Modo libre</button></nav>
+<section class="hero" id="hero" aria-label="Presentación">
+<div class="id"><img src="me.webp" alt="Foto de Enzo Meneghini" width="86" height="86"><div><p class="k">01 · Veredicto</p><h1>Enzo Meneghini</h1></div></div>
+<p class="headline">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p>
+<ul class="stats"><li><b>99%</b><span>de disponibilidad, partiendo de caídas cada 30 minutos</span></li><li><b>−90%</b><span>en la factura de conectividad entre sedes</span></li><li><b>21</b><span>sucursales en la red que supervisé</span></li><li><b>10 min</b><span>promedio en incidentes críticos</span></li></ul>
+<p class="lede">Más de 6 años sosteniendo servicios críticos: de la red de 21 sucursales de un organismo público a la operación 24/7 de un ISP de más de 50.000 abonados.</p>
+<div class="cta"><button class="btn primary" type="button" id="enterBtn">Entrar a la cuesta →</button><button class="btn" type="button" id="autoBtn">Ver en 1 minuto ▶</button><a class="btn" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a></div>
+</section>
 <div class="labels" id="labels"></div>
 <aside class="card" id="card" aria-live="polite"><p class="k">Recorrido completo</p><h3>Enzo Meneghini</h3><p>Redes e infraestructura IT con liderazgo técnico</p><a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a><a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a></aside>
 <div class="hud"><div class="cap" id="cap"></div><nav class="chips" id="chips" aria-label="Vistas"></nav></div>
@@ -97,7 +130,7 @@ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 const scene=new THREE.Scene();
 const FOGD=.00115;scene.fog=new THREE.FogExp2(0xcaa6ab,FOGD);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,2000);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,3600);
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:4}));
 composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);
 composer.addPass(new RenderPass(scene,camera));
@@ -364,10 +397,9 @@ function diorama(x,z,seed){SEED=seed*101+3;
 for(let i=0;i<4;i++)rnd(); // la vieja plaza consumía 4 números: se conserva la secuencia
 
 /* ---------- 01 LOBBY ---------- */
-const WV=winMat('veredicto');
 slab(-5,5,-8,0,-.1,0,M.floorLobby);
-wall('x',-5,5,0,0,4,[[-1.5,1.5,0,3],[-4.3,-2.3,.9,3.1,WV],[2.3,4.3,.9,3.1,WV]],M.wall);
-{const SL=[[-1.85,-1.35,.5,3.5,WV],[-4.25,-3.75,.5,3.5,WV],[-6.65,-6.15,.5,3.5,WV]];wall('z',-8,0,-5,0,4,SL,M.wall);wall('z',-8,0,5,0,4,SL,M.wall,{grp:'east'});}
+wall('x',-5,5,0,0,4,[[-1.5,1.5,0,3]],M.wall);
+{const SL=[];wall('z',-8,0,-5,0,4,SL,M.wall);wall('z',-8,0,5,0,4,SL,M.wall,{grp:'east'});}
 wall('x',-5,5,-8,0,4,[[-1.2,1.2,0,2.4]],M.wall);
 roof(-5,5,0,-8,4,{id:'veredicto'});
 slab(-2.3,2.3,.12,1.7,3.02,3.2,M.corten);slab(-2.2,2.2,1.55,1.62,2.98,3.02,ledMat('veredicto'),{cast:false});
@@ -379,7 +411,7 @@ roomLight('veredicto',0,3.6,-4,0xfff1dd,30,14);
 
 /* ---------- 02 ORIGEN ---------- */
 slab(-5,5,-17,-8,-.1,0,M.floorWarm);
-{const WO=winMat('origen');wall('z',-17,-8,-5,0,2.8,[[-9.9,-9.4,.45,2.45,WO],[-15.9,-15.4,.45,2.45,WO]],M.wall);wall('z',-17,-8,5,0,2.8,[[-14.6,-14.1,.45,2.45,WO]],M.wall,{grp:'east'});}
+{wall('z',-17,-8,-5,0,2.8,[],M.wall);wall('z',-17,-8,5,0,2.8,[],M.wall,{grp:'east'});}
 wall('x',-5,5,-17,0,5,[[-1.4,1.4,0,2.4]],M.wall);
 roof(-5,5,-8,-17,2.8,{ov:{s:0,n:0},sw:1.2,id:'origen'});
 slab(-4.875,-4.84,-13.7,-11.3,.8,2.0,M.peg);
@@ -397,7 +429,7 @@ roomLight('origen',1.5,2.4,-13.5,0xffb36b,18,10);
 
 /* ---------- 03 BASE ---------- */
 slab(-5,5,-24,-17,-.1,0,M.floorLobby);
-{const WB=winMat('base'),SB=[[-21.9,-21.4,.6,4.4,WB],[-23.3,-22.8,.6,4.4,WB]];wall('z',-24,-17,-5,0,5,SB,M.wall);wall('z',-24,-17,5,0,5,SB,M.wall,{grp:'east'});}
+{const SB=[];wall('z',-24,-17,-5,0,5,SB,M.wall);wall('z',-24,-17,5,0,5,SB,M.wall,{grp:'east'});}
 roof(-5,5,-17,-24,5,{ov:{n:0,s:0},cx:0,id:'base'});
 stairs('z',0,-18.5,-24,0,2.5,2.4,M.stone);
 for(const sx of[-1.25,1.25]){bar(V3(sx,1.05,-18.5),V3(sx,3.55,-24),.03,M.steel);for(const [pz,py] of[[-18.6,.25],[-21.25,1.4],[-23.9,2.5]])bar(V3(sx,py,pz),V3(sx,py+1.05,pz),.02,M.steel);}
@@ -418,12 +450,10 @@ slab(-1.25,1.25,-40,-24,6,6.04,M.glass,{grp:'roof',cast:false});
 for(let z=-40;z<=-24;z+=2)box(2.5,.06,.06,0,6,z,M.steel,{grp:'roof'});
 
 /* ---------- 04 AGUA POTABLE ---------- */
-const WA=winMat('agua');
-wall('z',-40,-24,-10.95,2.4,6,[[-39,-35.5,3.3,5.4,WA],[-28.5,-25,3.3,5.4,WA]],M.wall);
+wall('z',-40,-24,-10.95,2.4,6,[],M.wall);
 wall('x',-10.95,-1.25,-24,2.4,6,[],M.wall);
 wall('x',-10.95,-1.25,-40,2.4,6,[],M.wall);
 roof(-10.95,-1.25,-24,-40,6,{ov:{e:0},id:'agua'});
-for(let z=-24.5;z>-39.6;z-=.8)box(.38,3.5,.06,-11.27,2.45,z,M.corten);
 box(2.8,.1,2.6,-6.4,3.3,-32,M.slate);for(const lx of[-7.6,-5.2])for(const lz of[-33.1,-30.9])box(.08,.8,.08,lx,2.5,lz,M.steel);
 const MAPX=-6.6,MAPZ=-32;
 const mapUV=(lon,lat)=>[-(lat+23.2)*.7,(lon+65.67)*.644];
@@ -464,8 +494,7 @@ for(const z of[-28,-36])box(8,.04,.1,-6.1,5.92,z,stripMat('agua',0xe6f2ff,1.4),{
 roomLight('agua',-4.2,5.6,-36,0xd8ecff,22,16);
 
 /* ---------- 05 ESCALA ---------- */
-const WE=winMat('escala');
-wall('z',-40,-24,10.95,2.4,6,[[-34.6,-32.4,3.5,5.4,WE],[-27.6,-25,3.5,5.4,WE]],M.chapaWall,{grp:'east'});
+wall('z',-40,-24,10.95,2.4,6,[],M.chapaWall,{grp:'east'});
 wall('x',1.25,10.95,-24,2.4,6,[],M.wall);
 wall('x',1.25,10.95,-40,2.4,6,[],M.wall);
 slab(1.25,10.83,-24.185,-24.125,2.5,5.9,M.chapa);slab(1.25,10.83,-39.875,-39.815,2.5,5.9,M.chapa);
@@ -539,19 +568,21 @@ const sideDraw=k=>(g,W,H)=>{g.fillStyle='#04070b';g.fillRect(0,0,W,H);g.fillStyl
   else for(let L=0;L<3;L++){g.strokeStyle=['#35e0ff','#f2c14e','#1fd17a'][L];g.lineWidth=3;g.beginPath();for(let i=0;i<=60;i++){const x=18+i*(W-36)/60,y=H*.55+Math.sin(i*.25+L*2)*H*.18*(1-L*.2)+Math.sin(i*.9+L)*H*.05;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}};
 panel(3.2,1.8,-10.6,8.4,-46.16,PI,sideDraw(0),{glow:1.1,id:'canal4',ppm:120});
 panel(3.2,1.8,-6.6,8.4,-46.16,PI,sideDraw(1),{glow:1.1,id:'canal4',ppm:120});
-/* datacenter cerrado bajo el entrepiso: dos filas, pasillo frío contenido */
+/* datacenter cerrado bajo el entrepiso: dos pods de pasillo frío, con las puertas de frente al NOC */
 for(let i=0;i<30;i++)rnd(); // conserva la secuencia aleatoria de la versión anterior
-{const DZ0=-47.9,N=25,ZE=DZ0-(N-1)*.6;
- for(let i=0;i<N;i++){const z=DZ0-i*.6;
-   if(i%6===3){for(const [x,ry] of[[8.7,PI/2],[12.3,-PI/2]]){box(1,2.2,.58,x,5,z,M.chapa);box(.02,1.7,.46,x+(ry>0?.51:-.51),5.3,z,M.perf,{cast:false});}continue;}
-   rack(8.7,5,z,PI/2,{mat:(i*7)%3?M.rackA:M.rackB});rack(12.3,5,z,-PI/2,{mat:(i*5+1)%3?M.rackB:M.rackA});}
- const za=DZ0+.3,zb=ZE-.3;
- slab(8.55,8.85,zb,za,7.42,7.48,M.yellow);slab(12.15,12.45,zb,za,7.42,7.48,M.yellow);
- slab(9.2,11.8,zb,za,7.2,7.24,M.glassBlue,{cast:false});
- for(const z of[za,zb]){slab(9.2,11.8,z-.02,z+.02,5,7.2,M.glassBlue,{cast:false});bar(V3(9.2,5,z),V3(9.2,7.2,z),.03,M.steel);bar(V3(11.8,5,z),V3(11.8,7.2,z),.03,M.steel);bar(V3(10.5,5,z),V3(10.5,7.2,z),.02,M.steel);}
- sign(['PASILLO FRÍO'],1.5,.28,10.5,6.95,za+.05,0,{bg:'#0d1b2a',hi:'#7fd1ff'});
- box(.08,.03,za-zb,10.5,7.17,(za+zb)/2,stripMat('canal4',0xdff3ff,1.5),{cast:false});
- for(const x of[7.1,13.4])box(.08,.03,17,x,7.64,-55,stripMat('canal4',0xdff3ff,1.2),{cast:false});
+{const X0=7.75,N=10,xa=X0-.35,xb=X0+(N-1)*.6+.35;
+ for(const [zc,pi] of[[-52.6,0],[-59.4,1]]){
+   for(let i=0;i<N;i++){const x=X0+i*.6;
+     if(i===4){for(const [z,ry] of[[zc+1.1,PI],[zc-1.1,0]]){box(.58,2.2,1,x,5,z,M.chapa);box(.46,1.7,.02,x,5.3,z+(ry?-.51:.51),M.perf,{cast:false});}continue;}
+     rack(x,5,zc+1.1,PI,{mat:(i*7+pi)%3?M.rackA:M.rackB});rack(x,5,zc-1.1,0,{mat:(i*5+1+pi)%3?M.rackB:M.rackA});}
+   // contención: techo vidriado y puertas en las dos puntas
+   slab(xa,xb,zc-.6,zc+.6,7.2,7.24,M.glassBlue,{cast:false});
+   for(const x of[xa,xb]){slab(x-.02,x+.02,zc-.6,zc+.6,5,7.2,M.glassBlue,{cast:false});
+     for(const z of[zc-.6,zc,zc+.6])bar(V3(x,5,z),V3(x,7.2,z),z===zc?.02:.03,M.steel);bar(V3(x,7.2,zc-.6),V3(x,7.2,zc+.6),.03,M.steel);}
+   sign(['PASILLO FRÍO '+(pi?'B':'A')],1.15,.25,xa-.04,6.92,zc,-PI/2,{bg:'#0d1b2a',hi:'#7fd1ff'});
+   box(xb-xa,.03,.08,(xa+xb)/2,7.17,zc,stripMat('canal4',0xdff3ff,1.5),{cast:false});
+   for(const z of[zc+1.1,zc-1.1])slab(xa,xb,z-.15,z+.15,7.42,7.48,M.yellow);}
+ for(const x of[6.7,13.75])box(.08,.03,17,x,7.64,-55,stripMat('canal4',0xdff3ff,1.2),{cast:false});
  // extinción por gas: tubos rojos al fondo del pasillo de servicio
  const RED=std(0xb8322a,.42,.3);for(const [k,z] of[[0,-63.45],[1,-62.9]])for(const x of[6.6,7.15,7.7]){put(new THREE.CylinderGeometry(.2,.2,1.45,14),RED,MX(x,5.73,z));put(new THREE.SphereGeometry(.2,12,6,0,PI*2,0,PI/2),RED,MX(x,6.45,z));}
  bar(V3(6.4,6.75,-63.7),V3(8,6.75,-63.7),.03,M.steel);
@@ -561,8 +592,8 @@ for(let i=0;i<30;i++)rnd(); // conserva la secuencia aleatoria de la versión an
  for(const z of[-50,-48])box(.08,2.32,.08,6,5,z,M.dark);box(.08,.08,2.08,6,7.28,-49,M.dark);
  slab(5.93,5.95,-49.98,-48.02,5.02,7.26,M.glassBlue,{cast:false});bar(V3(5.9,5.75,-48.3),V3(5.9,6.75,-48.3),.018,M.steel);
  box(.05,.16,.1,5.95,6.02,-50.3,M.dark);box(.012,.025,.025,5.92,6.15,-50.3,stripMat('canal4',0x1fd17a,2.2),{cast:false});
- sign(['DATACENTER','acceso restringido'],2.6,.56,5.93,6.86,-53.2,-PI/2,{bg:'#0d1b2a',hi:'#7fd1ff',fg:'#cfe3f5'});
- roomLight('canal4',10.5,7.1,-58.5,0x9fd0ff,26,12);}
+ sign(['DATACENTER','acceso restringido'],2.4,.52,5.93,6.86,-56,-PI/2,{bg:'#0d1b2a',hi:'#7fd1ff',fg:'#cfe3f5'});
+ roomLight('canal4',10.5,7.1,-56,0x9fd0ff,26,12);}
 roomLight('canal4',-4,10.2,-50,0xbfe6ff,35,18);roomLight('canal4',-4,9.5,-59,0x9fd8ff,45,18);roomLight('canal4',-4,7.5,-62.4,0x66ccff,40,12);roomLight('canal4',10.5,7,-53,0x7fb6ff,30,14);
 const LED=stripMat('canal4',0x35e0ff,1.8);
 box(28.3,.15,.04,0,11,-45.855,LED,{cast:false});box(.04,.15,18.3,14.145,11,-55,LED,{cast:false,grp:'east'});
@@ -714,7 +745,19 @@ let tg;{const NX=300,NZ=280,wp=u=>u*(.25+.75*Math.pow(Math.abs(u),1.5)),pos=[],i
 const terrain=new THREE.Mesh(tg,terrMat);terrain.receiveShadow=true;scene.add(terrain);
 /* paredón: cara casi vertical con el hueco del ventanal */
 const HOLE=[-64.7,-45.3,3.2,12.5];
-const rockMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:false});rockMat.onBeforeCompile=terrMat.onBeforeCompile;
+const rockMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:false});
+/* grano de roca en el fragmento: de cerca el paredón tiene vetas y fisuras sin sumar polígonos */
+rockMat.onBeforeCompile=sh=>{terrMat.onBeforeCompile(sh);
+  sh.fragmentShader=sh.fragmentShader.replace('float h1(float n){return fract(sin(n*127.1)*43758.5453);}',`float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}`)
+   .replace('diffuseColor.rgb=mix(diffuseColor.rgb,st,vAux.x);',`diffuseColor.rgb=mix(diffuseColor.rgb,st,vAux.x);
+  {vec3 q=vWp;float g=.5*vn3(q*vec3(.45,.8,.45))+.3*vn3(q*vec3(1.3,2.1,1.3)+7.)+.2*vn3(q*vec3(3.6,5.,3.6)+3.);
+   float v=vn3(q*vec3(1.6,.18,1.6)+11.);
+   diffuseColor.rgb*=(.7+.55*g)*(.86+.24*v);}`)
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n  totalEmissiveRadiance+=diffuseColor.rgb*.3; // relleno: el sol rasante no deja manchas negras');};
 function pdisp(y,z){const hz=Math.max(0,HOLE[0]-z,z-HOLE[1]),hy=Math.max(0,HOLE[2]-y,y-HOLE[3]),hd=Math.hypot(hz,hy),hdA=hd,near=smooth(.6,4.5,hdA),amp=1+1.4*smooth(40,300,Math.abs(z+50));
   const rk=2.6*fbm(y*.06+3,z*.06+1)+1.1*fbm(y*.25+1,z*.25+4),fl=1.7*fbm(z*.09+2,y*.012)*Math.pow(Math.abs(Math.sin(z*.37+5*fbm(y*.015+5,z*.03))),.8),fr=(y+5*fbm(z*.02,7.1))/9,ld=.35*smooth(.75,.95,fr-Math.floor(fr));
   return 2.25+near*(rk+fl+ld)*amp+smooth(4,40,hdA)*(8*fbm(z*.022+4,y*.011+1)+5*smooth(.45,.75,fbm(z*.05+9,y*.03)))+Math.max(0,-72-y)*.32+Math.max(0,-28-y)*.08;}
@@ -725,13 +768,35 @@ let pg;{const zs=[],ys=[];
   const Z=fix(zs,[HOLE[0],HOLE[1]]),Y=fix(ys,[HOLE[2],HOLE[3]]),NZp=Z.length,KT=26,rows=[...Y.map(y=>[()=>y,0]),...Array.from({length:KT},(_,i)=>[z=>mix(20,TOPY(z),(i+1)/KT),0]),[z=>TOPY(z)+.8,0],[z=>TOPY(z)-1.5,1]];
   const pos=[],col=[],aux=[],idx=[],C=new THREE.Color(),DU=new THREE.Color(0xa36a4c);
   for(const [fy,m] of rows)for(let k=0;k<NZp;k++){const z=Z[k],y=fy(z),xe=xEdge(z),x=m?xe+3.5:xe-pdisp(y,z);pos.push(x,y,z);
-    C.copy(DU).multiplyScalar(.78+.32*fbm(y*.05+2,z*.05));col.push(C.r,C.g,C.b);aux.push(.42,(fbm(x*.012,z*.012)-.5)*2.6);}
+    C.copy(DU).multiplyScalar(.78+.32*fbm(y*.05+2,z*.05));col.push(C.r,C.g,C.b);aux.push(.16,(fbm(x*.012,z*.012)-.5)*2.6);}
   for(let r=0;r<rows.length-1;r++)for(let k=0;k<NZp-1;k++){
     if(r<Y.length-1&&Y[r]>=HOLE[2]&&Y[r+1]<=HOLE[3]&&Z[k]>=HOLE[0]&&Z[k+1]<=HOLE[1])continue;
     const a=r*NZp+k,b=a+1,c=a+NZp,d=c+1;idx.push(a,b,c,b,d,c);}
   pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   pg.setAttribute('aux',new THREE.Float32BufferAttribute(aux,2));pg.setIndex(idx);pg.computeVertexNormals();}
 const paredon=new THREE.Mesh(pg,rockMat);paredon.castShadow=paredon.receiveShadow=true;scene.add(paredon);
+/* horizonte sin fin: tres cordones de bruma, solo siluetas, cada uno más pálido que el anterior */
+const haze=new THREE.Group();scene.add(haze);
+{const U=skyMat.uniforms,HU={hor:U.hor,horS:U.horS,sun:U.sun,fogC:{value:scene.fog.color}};
+ [[1350,330,.30,1.6,0],[1850,470,.2,2.7,1],[2550,660,.12,4.1,2]].forEach(([R,A,k,f,ri])=>{
+   const N=420,pos=new Float32Array((N+1)*6),idx=[];
+   for(let i=0;i<=N;i++){const a=i/N*PI*2,cx=Math.cos(a),sz=Math.sin(a),x=-60+R*cx,z=-50+R*sz;
+     const n=fbm(cx*f+ri*7.1+3,sz*f+ri*3.3+1),r=1-Math.abs(2*fbm(cx*f*2.7+ri*2+5,sz*f*2.7+9)-1);
+     pos.set([x,-800,z,x,-170+A*(.3+.45*n+.5*r*r),z],i*6);}
+   for(let i=0;i<N;i++){const p=i*2;idx.push(p,p+2,p+1,p+1,p+2,p+3);}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(idx);
+   const m=new THREE.ShaderMaterial({uniforms:{...HU,k:{value:k},y1:{value:-170+A*.9},tint:{value:new THREE.Color(0x4e4258)}},side:THREE.DoubleSide,
+     vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+     fragmentShader:`uniform vec3 hor,horS,sun,fogC,tint;uniform float k,y1;varying vec3 vW;
+     void main(){vec3 d=normalize(vW-cameraPosition);float sd=dot(normalize(vec3(d.x,0.,d.z)+1e-5),normalize(vec3(sun.x,0.,sun.z)));
+       vec3 H=mix(mix(hor,horS,smoothstep(-.1,1.,sd)),fogC,.55);
+       float t=k*mix(.18,1.,smoothstep(-170.,y1,vW.y));
+       gl_FragColor=vec4(mix(H,tint,t),1.);
+       #include <tonemapping_fragment>
+       #include <colorspace_fragment>
+     }`});
+   const mesh=new THREE.Mesh(g,m);mesh.renderOrder=-ri;haze.add(mesh);});}
+
 
 /* río y álamos */
 const river=new THREE.Group();scene.add(river);
@@ -762,7 +827,7 @@ const cloudTex=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width
 const CLOUDS=[];
 for(let i=0;i<18;i++){const low=i<12,w=low?30+wr()*42:46+wr()*50;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex[i%3],color:low?0xf6e6de:0xfaf0ea,transparent:true,opacity:0,depthWrite:false}));
-  s.scale.set(w,w*(.26+wr()*.12),1);s.position.set(low?-34-wr()*46:-48-wr()*36,low?-38+wr()*40:34+wr()*34,0);
+  s.scale.set(w,w*(.26+wr()*.12),1);s.position.set(low?-34-wr()*46:-48-wr()*36,low?-56+wr()*36:34+wr()*34,0);
   s.userData={z0:wr()*WZL,v:2.4+wr()*2.8,a:low?.32+wr()*.24:.2+wr()*.16,ph:wr()*6.28};wind.add(s);CLOUDS.push(s);}
 const WU={uT:{value:0},uPx:{value:400}};
 {const ND=1500,p=new Float32Array(ND*3),sd=new Float32Array(ND*4);
@@ -795,7 +860,7 @@ const condorG=(()=>{const R=[[.1,.62],[.17,.36],[.5,.33],[1,.28],[1.36,.22],[1.5
   const g=new THREE.ShapeGeometry(sh);g.rotateX(PI/2);const P=g.attributes.position;
   for(let i=0;i<P.count;i++)P.setY(i,.07*P.getX(i)**2+(Math.abs(P.getX(i))>1.25?.06:0));g.computeVertexNormals();return g;})();
 const condorM=new THREE.MeshLambertMaterial({color:0x1d1a18,side:THREE.DoubleSide});
-const CONDORS=[[-62,26,-62,27,40,0],[-72,44,-34,36,54,2.4]].map(([x,y,z,r,T,ph],k)=>{const m=new THREE.Mesh(condorG,condorM);m.castShadow=true;m.rotation.order='YXZ';m.userData={x,y,z,r,T,ph,d:k?-1:1};wind.add(m);return m;});
+const CONDORS=[[-27,19,-53,9,26,0],[-72,44,-34,36,54,2.4]].map(([x,y,z,r,T,ph],k)=>{const m=new THREE.Mesh(condorG,condorM);m.castShadow=true;m.rotation.order='YXZ';m.userData={x,y,z,r,T,ph,d:k?-1:1};wind.add(m);return m;});
 function stepWind(T){WU.uT.value=T;WU.uPx.value=renderer.domElement.height/2;
   for(const c of CLOUDS){const u=c.userData,z=(u.z0+T*u.v)%WZL;c.position.z=WZ0+z;
     c.material.opacity=u.a*smooth(0,45,z)*smooth(WZL,WZL-45,z);c.material.rotation=.04*Math.sin(T*.05+u.ph);}
@@ -850,25 +915,23 @@ function drawWall(g,W,H){
 
 /* ---------- vistas ---------- */
 const VIEWS=[
- {key:'veredicto',n:'01',chip:'01 Veredicto',title:'Veredicto',small:'hoy',p:V3(-130,-8,-55),t:V3(-15,26,-55),f:38,intro:{p:V3(-120,70,200),t:V3(-25,-20,-50),f:50,dur:9000},fact:'Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic',note:'El recorrido entra por adentro de la montaña y termina en este ventanal.'},
- {key:'aerea',chip:'Aérea',over:true,p:V3(62,40,22),t:V3(-14,0,-46),f:46,title:'Vista aérea',small:'concepto',fact:'Ocho capítulos en orden cronológico, sobre un solo camino de fibra. Agua Potable y Escala comparten andén porque fueron en paralelo.',note:'Canal 4 es el pico de escala: la sala más grande del recorrido.'},
- {key:'corte',chip:'Corte',over:true,p:V3(190,12,-40),t:V3(0,10,-40),f:22,title:'Corte lateral',small:'alturas',fact:'0 m: túnel, lobby, origen y base · +2,5 m: Agua Potable y Escala · +4 a +5 m: Canal 4 y el datacenter · +8 m: BEXCA, frente al ventanal',note:'Cada capítulo con más responsabilidad queda un andén más arriba.'},
+ {key:'veredicto',n:'01',chip:'01 Veredicto',title:'Veredicto',small:'hoy',p:V3(-48,6,-45),t:V3(-14,8,-60),f:46,fact:'Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic',note:'El recorrido entra por adentro de la montaña y termina en este ventanal.'},
  {key:'origen',n:'02',chip:'02 Origen',title:'Origen',small:'2013 · 2020–2024',p:V3(3.4,1.6,-9.2),t:V3(-2.6,1.2,-14.2),f:62,fact:'Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi',note:'Pegboard con 25 etiquetas sin nombre: los clientes quedan bajo NDA.'},
  {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(1.6,1.65,-17.25),t:V3(5.2,1.5,-22.2),f:66,fact:'Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI',note:'La escalera sube al primer andén: el desarrollo es la base, no el centro.'},
  {key:'agua',n:'04',chip:'04 Agua Potable',title:'Agua Potable de Jujuy',small:'2025 – abr 2026',p:V3(-2.1,4.9,-32),t:V3(-6.6,3.2,-32),f:60,fact:'Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4',note:'Mesa: mapa de Jujuy con 21 puntos de ubicación ilustrativa.'},
  {key:'escala',n:'05',chip:'05 Escala',title:'Escala · Accenture',small:'oct 2025 – abr 2026',p:V3(2,4.4,-25.3),t:V3(9.5,3.6,-34),f:62,fact:'Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participó en la migración de 1.500 equipos · unas 2.000 personas',note:'Campamento minero, puertas adentro: EPP, rotación y notebooks que pasan de ámbar a verde.'},
- {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(0,6.75,-46.7),t:V3(-4,7.2,-63.5),f:58,fact:'Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio',note:'El video wall muestra solo datos del CV: +50.000, cercana al 99% y 10 minutos.'},
+ {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(-9,6.9,-47.2),t:V3(3.5,6.6,-60),f:60,fact:'Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio',note:'El video wall muestra solo datos del CV: +50.000, cercana al 99% y 10 minutos.'},
  {key:'bexca',n:'07',chip:'07 BEXCA',title:'Taller BEXCA',small:'desde sep 2026',p:V3(13.3,9.8,-46.6),t:V3(-8,7,-62),f:62,fact:'Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests',note:'Entrepiso sobre el NOC, frente al ventanal: tres maquetas, una por oficina. En la pared, isitmyisp.'},
- {key:'mirador',n:'08',chip:'08 Ventanal',sep:true,title:'Ventanal · Contacto',small:'hoy',p:V3(-15.6,5.75,-55.5),t:V3(-90,-24,-44),f:64,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',note:'El mismo ventanal del inicio, ahora desde adentro.'},
+ {key:'mirador',n:'08',chip:'08 Ventanal',sep:true,title:'Ventanal · Contacto',small:'hoy',p:V3(-3.5,6.7,-50.3),t:V3(-40,1,-57.5),f:58,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',note:'El mismo ventanal del inicio, ahora desde adentro.'},
  {key:'atras',chip:'Atrás',title:'Mirar atrás',small:'visión integral',p:V3(52,42,-122),t:V3(-34,8,-42),f:50,dur:2600,fact:'Todo el recorrido a la vista, del túnel al ventanal. El pulso recorre la fibra y cada capítulo se enciende al pasar.'}
 ];
-const LBL={aerea:[['<b>→</b>Entrada',[0,4.6,6]],['<b>02</b>Origen',[0,3.4,-12.5]],['<b>03</b>Base',[0,5.6,-20.5]],['<b>04</b>Agua Potable',[-6.1,6.6,-32]],['<b>05</b>Escala',[6.1,6.6,-32]],['<b>06</b>Canal 4 · NOC',[-3,10.5,-52]],['<b>07</b>BEXCA',[10,11.8,-58]],['<b>08</b>Ventanal',[-14.5,11.5,-60]]],
- corte:[['<b>0 m</b>lobby · origen · base',[5.5,.5,-12]],['<b>+2,5 m</b>Agua · Escala',[11.5,3,-32]],['<b>+4 a +5 m</b>Canal 4 · datacenter',[14.5,5.5,-50]],['<b>+8 m</b>BEXCA',[14.5,8.5,-60]]]};
+const LBL={};
 
 const controls=new OrbitControls(camera,canvas);
 const capEl=$('#cap'),chipsEl=$('#chips'),labelsEl=$('#labels'),cardEl=$('#card');
 const chipEls=[];
 VIEWS.forEach((v,i)=>{const b=document.createElement('button');b.type='button';b.textContent=v.chip;b.setAttribute('aria-pressed','false');b.onclick=()=>go(i);chipsEl.appendChild(b);chipEls.push(b);if(v.sep){const s=document.createElement('span');s.className='sep';chipsEl.appendChild(s);}});
+let free=false,auto=null;const keys=new Set();
 let cur=-1,anim=null,LABS=[],aguaT0=-1e9,escT0=-1e9,aguaSeen=false,escSeen=false,seq=null;
 const _v=new THREE.Vector3(),_m=new THREE.Matrix4(),_c=new THREE.Color();
 
@@ -879,12 +942,12 @@ function viewParams(v){const a=camera.aspect;let p=v.p.clone(),f=v.f;
   if(v.over){const k=Math.sqrt(Math.max(1,1.9/a));p=v.t.clone().add(v.p.clone().sub(v.t).multiplyScalar(k));}
   else if(a<1)f=Math.min(85,2*Math.atan(Math.tan(f*PI/360)*Math.min(1.6,1.25/a))*180/PI);
   return {p,t:v.t.clone(),f};}
-const roofOn=k=>k!=='aerea'&&k!=='atras';
-const xray=k=>k==='corte'||k==='aerea'||k==='atras';
+const roofOn=k=>free||k!=='atras';
+const xray=k=>!free&&k==='atras';
 function setMode(v,keepRoof){
   if(!keepRoof)LAYER.roof.visible=roofOn(v.key);
-  LAYER.east.visible=v.key!=='corte';
-  terrain.visible=paredon.visible=cardones.visible=river.visible=cave.visible=wind.visible=!xray(v.key);section.visible=xray(v.key);
+  LAYER.east.visible=true;
+  terrain.visible=paredon.visible=cardones.visible=river.visible=cave.visible=wind.visible=haze.visible=!xray(v.key);section.visible=xray(v.key);
   scene.fog.density=xray(v.key)?0:FOGD;}
 function placeCam(v,to){
   camera.position.copy(to.p);camera.fov=to.f;camera.updateProjectionMatrix();
@@ -893,11 +956,13 @@ function placeCam(v,to){
   controls.enableDamping=true;controls.dampingFactor=.12;controls.enabled=true;camera.lookAt(controls.target);controls.update();}
 const ypOf=(p,t)=>{const d=t.clone().sub(p).normalize();return [Math.atan2(d.x,d.z),Math.asin(clamp(d.y,-1,1))];};
 const dirOf=(y,p)=>V3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p));
-function go(i,instant){
+function go(i,instant,fromAuto){
+  if(!fromAuto)stopAuto();
+  if(free){free=false;keys.clear();freeBtn.setAttribute('aria-pressed','false');document.body.classList.remove('free-on');}
   i=(i+VIEWS.length)%VIEWS.length;const v=VIEWS[i],prev=cur>=0?VIEWS[cur]:null;cur=i;
   chipEls.forEach((c,j)=>c.setAttribute('aria-pressed',String(j===i)));
   const c=chipEls[i];chipsEl.scrollTo({left:c.offsetLeft-chipsEl.clientWidth/2+c.offsetWidth/2,behavior:instant?'auto':'smooth'});
-  renderCap(v);try{history.replaceState(null,'','#'+v.key);}catch(e){}
+  renderCap(v);document.body.classList.toggle('hero-on',v.key==='veredicto');try{history.replaceState(null,'','#'+v.key);}catch(e){}
   endSeq();hideCard();
   const late=!instant&&!RM&&prev&&!roofOn(prev.key)&&roofOn(v.key);
   setMode(v,late);labelsFor(v);
@@ -936,6 +1001,40 @@ function stepSeq(now){
   applyGlow();
   if(t>7000&&!seq.card){seq.card=true;showCard();}}
 
+const heroEl=$('#hero'),freeBtn=$('#freeBtn'),autoBtn=$('#autoBtn'),stopBtn=$('#stopBtn');
+function stopAuto(){if(!auto)return;auto=null;document.body.classList.remove('auto-on');}
+function startAuto(){auto={t:0};document.body.classList.add('auto-on');go(1,false,true);}
+function stepAuto(now){if(!auto||anim)return;if(!auto.t){auto.t=now;return;}
+  if(now-auto.t>6000){auto.t=0;const n=VIEWS[cur+1];if(n&&n.key!=='atras')go(cur+1,false,true);else stopAuto();}}
+function setFree(on){
+  if(on===free)return;
+  if(!on){go(cur);return;}
+  stopAuto();anim=null;endSeq();hideCard();free=true;freeBtn.setAttribute('aria-pressed','true');document.body.classList.add('free-on');document.body.classList.remove('hero-on');
+  setMode(VIEWS[cur]);LAYER.roof.visible=true;
+  const d=camera.getWorldDirection(new THREE.Vector3());controls.target.copy(camera.position).addScaledVector(d,6);
+  Object.assign(controls,{enabled:true,enableZoom:true,enablePan:true,screenSpacePanning:true,minDistance:.4,maxDistance:900,minPolarAngle:.02*PI,maxPolarAngle:.98*PI,rotateSpeed:.5});controls.update();
+  chipEls.forEach(c=>c.setAttribute('aria-pressed','false'));labelsEl.innerHTML='';LABS=[];
+  const touch=matchMedia('(pointer:coarse)').matches;
+  capEl.innerHTML=`<h2>Modo libre<small>explorá la cuesta</small></h2><p>${touch?'Arrastrá para girar · pellizcá para acercarte · dos dedos para desplazarte':'WASD o flechas para moverte · Q y E bajan y suben · Shift va más rápido · arrastrá para girar · rueda para acercarte'}</p><p class="note">Esc o cualquier vista de abajo vuelve al recorrido.</p>`;
+  try{history.replaceState(null,'','#libre');}catch(e){}}
+const _f=new THREE.Vector3(),_r=new THREE.Vector3(),_mv=new THREE.Vector3();
+function stepFree(dt){if(!free||!keys.size)return;camera.getWorldDirection(_f);_r.crossVectors(_f,camera.up).normalize();_mv.set(0,0,0);
+  if(keys.has('w')||keys.has('arrowup'))_mv.add(_f);if(keys.has('s')||keys.has('arrowdown'))_mv.sub(_f);
+  if(keys.has('d')||keys.has('arrowright'))_mv.add(_r);if(keys.has('a')||keys.has('arrowleft'))_mv.sub(_r);
+  if(keys.has('e'))_mv.y+=1;if(keys.has('q'))_mv.y-=1;
+  if(_mv.lengthSq()){_mv.normalize().multiplyScalar((keys.has('shift')?26:7)*dt);camera.position.add(_mv);controls.target.add(_mv);}}
+/* viento en la portada: la cámara tiembla apenas, con ráfagas */
+function shake(T){if(free||RM||anim||VIEWS[cur]?.key!=='veredicto')return;
+  const g=.5+.5*smooth(-.3,.9,Math.sin(T*.29)+.4*Math.sin(T*.83+1.3));
+  camera.rotateY(.0034*g*(Math.sin(T*1.13)+.55*Math.sin(T*2.71+.7)+.25*Math.sin(T*6.3+2.1)));
+  camera.rotateX(.0026*g*(Math.sin(T*1.37+.4)+.5*Math.sin(T*3.07+1.9)+.22*Math.sin(T*7.1)));
+  camera.rotateZ(.0016*g*Math.sin(T*.9+.3));}
+$('#enterBtn').onclick=()=>go(1);
+autoBtn.onclick=()=>startAuto();
+stopBtn.onclick=()=>stopAuto();
+freeBtn.onclick=()=>setFree(!free);
+canvas.addEventListener('pointerdown',()=>stopAuto());
+
 const DT=TOWNS.map(()=>.4+rnd()*3.5),LT=Array.from({length:24},()=>.8+rnd()*7.5);
 function stepDots(now){const inA=VIEWS[cur]?.key==='agua'&&!anim,t=(now-aguaT0)/1000;
   for(let i=0;i<TOWNS.length;i++){let c;
@@ -948,10 +1047,13 @@ function stepLaps(now){const inE=VIEWS[cur]?.key==='escala'&&!anim,t=((now-escT0
   LAPS.instanceColor.needsUpdate=true;}
 
 /* ---------- bucle ---------- */
-let frame=0,lastWall=0,lastRack=0,swap=false;
+let frame=0,lastWall=0,lastRack=0,swap=false,lastT=performance.now();
 renderer.setAnimationLoop(()=>{
   const now=performance.now(),T_=now/1000;
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  stepFree(dt);
   if(anim)stepAnim(now);else controls.update();
+  shake(T_);stepAuto(now);
   sky.position.copy(camera.position);
   for(let i=0;i<NP;i++){const p=curve.getPoint((T_*.025+i/NP)%1);_m.makeTranslation(p.x,p.y,p.z);pulses.setMatrixAt(i,_m);}pulses.instanceMatrix.needsUpdate=true;
   stepDots(now);stepLaps(now);stepWind(RM?20:T_);
@@ -963,8 +1065,13 @@ renderer.setAnimationLoop(()=>{
   if(LABS.length)updLabels();
   if(++frame===2)$('#load').classList.add('off');
 });
-addEventListener('resize',()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);bloom.resolution.set(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(cur>=0&&!anim)placeCam(VIEWS[cur],viewParams(VIEWS[cur]));});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
+addEventListener('resize',()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);bloom.resolution.set(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(cur>=0&&!anim&&!free)placeCam(VIEWS[cur],viewParams(VIEWS[cur]));});
+const MOVE=['w','a','s','d','q','e','shift','arrowup','arrowdown','arrowleft','arrowright'];
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(e.target.closest&&e.target.closest('a,button')&&(k===' '||k==='enter'))return;
+  if(free){if(k==='escape'){setFree(false);return;}if(MOVE.includes(k)){keys.add(k);e.preventDefault();}return;}
+  if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(k==='escape')stopAuto();});
+addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>keys.clear());
 const h0=location.hash.slice(1),i0=VIEWS.findIndex(v=>v.key===h0);
 camera.aspect=innerWidth/innerHeight;
 go(i0>=0?i0:0,true);
