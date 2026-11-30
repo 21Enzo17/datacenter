@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>La Cuesta · v0.6</title>
+<title>La Cuesta · v0.7</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +35,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--
 .top a,.top button{font:500 12px/1 var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px)}
 .top a:hover,.top button:hover{border-color:#4a5462}
 .top button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.top .snd{display:inline-flex;align-items:center;gap:6px}
+.top .snd[aria-pressed="true"]{background:var(--panel);border-color:var(--line);color:var(--fg)}
+.top .snd[aria-pressed="false"]{color:var(--muted)}
+.top .snd svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.top .snd .spk{fill:currentColor;stroke:none}.top .snd .off,.top .snd[aria-pressed="false"] .on{display:none}.top .snd[aria-pressed="false"] .off{display:inline}
 .top a:focus-visible,.top button:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .top .tip{font:400 11.5px/1 var(--mono);color:var(--muted);padding-right:6px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .top #stopBtn{display:none}
@@ -77,6 +82,12 @@ body.free-on .top .tip{display:none}
 .walkhint.off{opacity:0}
 .cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.45);display:none;pointer-events:none}
 body.locked .cross{display:block}
+.readout{position:fixed;left:50%;top:calc(50% + min(16vh,130px));transform:translate(-50%,6px);width:max-content;max-width:min(560px,calc(100vw - var(--gx) - var(--gr)));box-sizing:border-box;padding:9px 14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);backdrop-filter:blur(8px);text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
+.readout.on{opacity:1;transform:translate(-50%,0)}
+.readout b{display:block;font:600 20px/1.1 var(--display);letter-spacing:.02em;color:var(--gold)}
+.readout span{display:block;margin-top:4px;font:500 12px/1.4 var(--mono);color:var(--fg);text-wrap:balance}
+.readout span:empty{display:none}
+@media (pointer:fine){body.free-on #c{cursor:none}body.free-on .cross{display:block}}
 .joy,.run{display:none}
 .joy{position:fixed;left:var(--gx);bottom:calc(var(--gb) + 128px);width:128px;height:128px;border-radius:50%;background:rgba(18,22,28,.45);border:1px solid rgba(255,255,255,.22);touch-action:none;backdrop-filter:blur(6px)}
 .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(242,193,78,.85);pointer-events:none}
@@ -84,11 +95,11 @@ body.locked .cross{display:block}
 .run[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 @media (pointer:coarse){body.free-on .joy,body.free-on .run{display:block}}
 @media (max-width:640px){body.free-on .cap p{display:none}body.free-on .cap{padding:9px 12px}}
-@media (max-width:640px){.top .tip,.brand p{display:none}.top{gap:4px}.top a,.top button{padding:7px 9px;font-size:11px}.brand h1{font-size:22px}.hero{top:auto;bottom:calc(var(--gb) + 50px);transform:none;right:var(--gr);width:auto}.hero::before{inset:-30% -16px -70px -16px;background:linear-gradient(to top,rgba(8,9,12,.9) 55%,rgba(8,9,12,0))}.hero img{width:58px;height:58px}.hero .id{gap:12px}.hero h1{font-size:38px}.hero .headline{font-size:12.5px;margin-top:10px}.hero .stats{grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:12px;padding-top:12px}.hero .stats b{font-size:27px}.hero .stats span{font-size:11.5px}.hero .lede{display:none}.hero .cta{margin-top:14px;gap:6px}.btn{font-size:13px;padding:11px 13px}.card{top:calc(var(--gt) + 58px);left:var(--gx);right:var(--gr);width:auto}.cap{padding:10px 13px}.cap h2{font-size:20px}.cap p{font-size:13px}.cap .note{display:none}}
+@media (max-width:640px){.top .tip,.brand p,.top .snd span{display:none}.top{gap:4px}.top a,.top button{padding:7px 9px;font-size:11px}.brand h1{font-size:22px}.hero{top:auto;bottom:calc(var(--gb) + 50px);transform:none;right:var(--gr);width:auto}.hero::before{inset:-30% -16px -70px -16px;background:linear-gradient(to top,rgba(8,9,12,.9) 55%,rgba(8,9,12,0))}.hero img{width:58px;height:58px}.hero .id{gap:12px}.hero h1{font-size:38px}.hero .headline{font-size:12.5px;margin-top:10px}.hero .stats{grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:12px;padding-top:12px}.hero .stats b{font-size:27px}.hero .stats span{font-size:11.5px}.hero .lede{display:none}.hero .cta{margin-top:14px;gap:6px}.btn{font-size:13px;padding:11px 13px}.card{top:calc(var(--gt) + 58px);left:var(--gx);right:var(--gr);width:auto}.cap{padding:10px 13px}.cap h2{font-size:20px}.cap p{font-size:13px}.cap .note{display:none}}
 </style>
 <canvas id="c" aria-label="Recorrido 3D por la carrera de Enzo Meneghini"></canvas>
-<div class="brand"><h1>La <b>Cuesta</b></h1><p>caminata y mapa · v0.6</p></div>
-<nav class="top" aria-label="Accesos"><span class="tip">arrastrá para mirar · ← → cambia de vista</span><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="freeBtn" aria-pressed="false">Modo libre</button></nav>
+<div class="brand"><h1>La <b>Cuesta</b></h1><p>sonido y caminata · v0.7</p></div>
+<nav class="top" aria-label="Accesos"><span class="tip">arrastrá para mirar · ← → cambia de vista</span><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="sndBtn" class="snd" aria-pressed="true" aria-label="Sonido" title="Sonido · M lo silencia"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.7a6 6 0 0 1 0 8.6"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg><span>Sonido</span></button><button type="button" id="freeBtn" aria-pressed="false">Modo libre</button></nav>
 <section class="hero" id="hero" aria-label="Presentación">
 <div class="id"><img src="me.webp" alt="Foto de Enzo Meneghini" width="86" height="86"><div><p class="k">01 · Veredicto</p><h1>Enzo Meneghini</h1></div></div>
 <p class="headline">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p>
@@ -99,7 +110,7 @@ body.locked .cross{display:block}
 <div class="labels" id="labels"></div>
 <aside class="card" id="card" aria-live="polite"><p class="k">Recorrido completo</p><h3>Enzo Meneghini</h3><p>Redes e infraestructura IT con liderazgo técnico</p><a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a><a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a></aside>
 <div class="hud"><div class="cap" id="cap"></div><nav class="chips" id="chips" aria-label="Vistas"></nav></div>
-<div class="walkui" id="walkui"><p class="walkhint" id="walkhint" aria-live="polite"></p><div class="cross"></div><div class="joy" id="joy" aria-label="Joystick para caminar"><div class="knob" id="knob"></div></div><button type="button" class="run" id="runBtn" aria-pressed="false">Correr</button></div>
+<div class="walkui" id="walkui"><p class="walkhint" id="walkhint" aria-live="polite"></p><div class="cross"></div><div class="readout" id="readout" aria-live="polite"><b></b><span></span></div><div class="joy" id="joy" aria-label="Joystick para caminar"><div class="knob" id="knob"></div></div><button type="button" class="run" id="runBtn" aria-pressed="false">Correr</button></div>
 <div id="load">Armando la cuesta…</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -262,6 +273,8 @@ const STRIP={};function stripMat(id,hex,k=1.5){const key=id+'|'+hex+'|'+k;if(STR
 function glowMat(hex,k){const m=new THREE.MeshBasicMaterial({color:hex});m.color.multiplyScalar(k);return m;}
 
 /* ---------- carteles ---------- */
+const READ=[]; // [malla, líneas] que se pueden leer apuntando con la mira
+function readable(lines,...a){const m=panel(...a);READ.push([m,lines]);return m;}
 function panel(w,h,x,y,z,ry,draw,o={}){
   const ppm=o.ppm||160,W=Math.min(4096,Math.round(w*ppm)),H=Math.min(4096,Math.round(h*ppm));
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');draw(g,W,H);
@@ -280,7 +293,7 @@ function panel(w,h,x,y,z,ry,draw,o={}){
 function redraw(m){const u=m.userData;u.draw(u.g,u.W,u.H);u.tex.needsUpdate=true;}
 function fit(g,t,x,y,maxW,fam,size){let s=size;g.font=fam.replace('{}',s);const w=g.measureText(t).width;if(w>maxW){s=Math.max(6,Math.floor(s*maxW/w));g.font=fam.replace('{}',s);}g.fillText(t,x,y);return s;}
 function sign(lines,w,h,x,y,z,ry,o={}){
-  return panel(w,h,x,y,z,ry,(g,W,H)=>{
+  const m=panel(w,h,x,y,z,ry,(g,W,H)=>{
     g.fillStyle=o.bg||'#14181d';g.fillRect(0,0,W,H);
     if(o.frame){const lw=Math.max(2,H*.035);g.strokeStyle=o.frame;g.lineWidth=lw;g.strokeRect(lw/2,lw/2,W-lw,H-lw);}
     if(o.bar){g.fillStyle=o.bar;g.fillRect(0,0,Math.max(6,W*.012),H);}
@@ -289,6 +302,7 @@ function sign(lines,w,h,x,y,z,ry,o={}){
     lines.forEach((t,i)=>{const s=u[i]*k;g.fillStyle=i?(o.fg||'#c9d0d8'):(o.hi||'#f2c14e');
       fit(g,t,W/2,yy,W*.88,i?'500 {}px "IBM Plex Mono"':'600 {}px "Barlow Condensed"',Math.round(s));yy+=s+gap*k;});
   },o);
+  READ.push([m,lines]);return m;
 }
 
 /* ---------- texturas ---------- */
@@ -463,9 +477,10 @@ slab(-10.95,-1.25,-40,-24,2.4,2.5,M.floorCool);
 slab(1.25,10.95,-40,-24,2.4,2.5,M.floorGrey);
 slab(-1.25,1.25,-40,-24,2.4,2.5,M.floorLobby);
 for(const sx of[-1.25,1.25]){for(const [a,b] of[[-40,-33],[-31,-24]])slab(sx-.02,sx+.02,a,b,2.5,6,M.glass,{cast:false});
-  for(const z of[-40,-38,-36,-34,-33,-31,-30,-28,-26,-24])box(.06,3.5,.06,sx,2.5,z,M.steel);} // marcos de puerta en -33 y -31: el paso queda libre
-slab(-1.25,1.25,-40,-24,6,6.04,M.glass,{grp:'roof',cast:false});
-for(let z=-40;z<=-24;z+=2)box(2.5,.06,.06,0,6,z,M.steel,{grp:'roof'});
+  for(const z of[-40,-33,-31,-24])box(.06,3.5,.06,sx,2.5,z,M.steel);} // vidrio estructural: solo puntas y marco de la puerta, así no cortan los carteles
+slab(-1.25,1.25,-40.25,-23.75,6,6.18,M.ceil,{grp:'roof'}); // techo macizo: arriba hay roca, no cielo
+for(let z=-39;z<=-25;z+=2)box(2.5,.06,.06,0,5.94,z,M.steel,{grp:'roof'});
+box(.06,.03,15.6,0,5.9,-32,glowMat(0xfff0dc,1.4),{cast:false,grp:'roof'});
 
 /* ---------- 04 AGUA POTABLE ---------- */
 wall('z',-40,-24,-10.95,2.4,6,[],M.wall);
@@ -510,7 +525,7 @@ sign(['+15 SERVIDORES','físicos y virtuales'],2.6,.8,-9.3,5.25,-24.14,PI,{bg:'#
 [-9.4,-7.6,-5.8,-4.0].forEach((dx,i)=>desk(dx,2.5,-39.3,0,{w:1.4,n:2,scr:k=>scrMat('agua',(i+k)%3,i*2+k)}));
 sign(['EQUIPO DE 4','Encargado de Infraestructura TI'],3.2,.8,-6.7,5.25,-39.86,0,{bg:'#1a1f25'});
 for(const z of[-28,-36])box(8,.04,.1,-6.1,5.92,z,stripMat('agua',0xe6f2ff,1.4),{cast:false});
-roomLight('agua',-4.2,5.6,-36,0xd8ecff,22,16);
+roomLight('agua',-4.2,4.3,-36,0xd8ecff,17,16);
 
 /* ---------- 05 ESCALA ---------- */
 wall('z',-40,-24,10.95,2.4,6,[],M.chapaWall,{grp:'east'});
@@ -534,11 +549,11 @@ for(let i=0;i<6;i++){const z=-28.85-i*.46;put(helmet,i%3===2?M.white:M.yellow,MX
   slab(10.7,10.76,z-.17,z+.17,3.38,3.92,M.vest,E);slab(10.694,10.7,z-.17,z+.17,3.52,3.56,M.reflect,E);slab(10.694,10.7,z-.17,z+.17,3.78,3.82,M.reflect,E);}
 sign(['USO OBLIGATORIO DE EPP','casco · chaleco reflectivo'],2.8,.9,10.8,5.45,-30,-PI/2,{bg:'#1d4f91',hi:'#ffffff',fg:'#dce8ff',parent:LAYER.east});
 for(let i=0;i<4;i++){const z=-35.75-i*.5;box(.5,1.9,.48,10.575,2.5,z,M.locker,E);for(let k=0;k<4;k++)box(.005,.02,.3,10.322,4.05+k*.06,z,M.dark,E);}
-panel(2.6,1.7,4.2,4.3,-39.8,0,(g,W,H)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,W,H);g.fillStyle='#17324a';g.fillRect(0,0,W,H*.2);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';fit(g,'ROTACIÓN · 14 DÍAS',W*.05,H*.1,W*.9,'600 {}px "Barlow Condensed"',Math.round(H*.14));
+readable(['ROTACIÓN · 14 DÍAS','relevo con el equipo entrante'],2.6,1.7,4.2,4.3,-39.8,0,(g,W,H)=>{g.fillStyle='#f4f1ea';g.fillRect(0,0,W,H);g.fillStyle='#17324a';g.fillRect(0,0,W,H*.2);g.fillStyle='#fff';g.textAlign='left';g.textBaseline='middle';fit(g,'ROTACIÓN · 14 DÍAS',W*.05,H*.1,W*.9,'600 {}px "Barlow Condensed"',Math.round(H*.14));
   const cw=W*.9/7,chh=H*.28;for(let r=0;r<2;r++)for(let c=0;c<7;c++){const x=W*.05+c*cw,y=H*.25+r*(chh+H*.04),d=r*7+c;g.fillStyle='#ffffff';g.fillRect(x+3,y,cw-6,chh);g.strokeStyle='#b9b2a4';g.lineWidth=2;g.strokeRect(x+3,y,cw-6,chh);g.fillStyle='#6b6458';g.font=`500 ${Math.round(chh*.22)}px "IBM Plex Mono"`;g.textAlign='left';g.textBaseline='top';g.fillText(String(d+1),x+10,y+6);
    if(d<9){g.strokeStyle='#d9472b';g.lineWidth=5;g.beginPath();g.moveTo(x+16,y+chh*.38);g.lineTo(x+cw-16,y+chh-12);g.moveTo(x+cw-16,y+chh*.38);g.lineTo(x+16,y+chh-12);g.stroke();}}
   g.fillStyle='#17324a';g.textAlign='center';g.textBaseline='middle';fit(g,'relevo con el equipo entrante',W/2,H*.93,W*.9,'500 {}px "IBM Plex Mono"',Math.round(H*.07));},{ppm:200});
-panel(2.8,1.3,8.2,4.3,-39.8,0,(g,W,H)=>{g.fillStyle='#f7f7f4';g.fillRect(0,0,W,H);g.strokeStyle='#9aa0a8';g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);g.textAlign='left';g.textBaseline='top';g.fillStyle='#17324a';
+readable(['MIGRACIÓN · 1.500 EQUIPOS','participé en la migración · unas 2.000 personas'],2.8,1.3,8.2,4.3,-39.8,0,(g,W,H)=>{g.fillStyle='#f7f7f4';g.fillRect(0,0,W,H);g.strokeStyle='#9aa0a8';g.lineWidth=8;g.strokeRect(4,4,W-8,H-8);g.textAlign='left';g.textBaseline='top';g.fillStyle='#17324a';
   fit(g,'MIGRACIÓN · 1.500 EQUIPOS',W*.06,H*.1,W*.88,'600 {}px "Barlow Condensed"',Math.round(H*.2));
   g.fillStyle='#d8dcdf';g.fillRect(W*.06,H*.45,W*.88,H*.13);g.fillStyle='#1f9d55';g.fillRect(W*.06,H*.45,W*.88,H*.13);
   g.fillStyle='#3a3f46';fit(g,'participé en la migración · unas 2.000 personas',W*.06,H*.68,W*.88,'500 {}px "IBM Plex Mono"',Math.round(H*.085));},{ppm:200});
@@ -547,7 +562,7 @@ sign(['SUPPORT ENGINEER · SITE LEAD','equipo de 4 · rotaciones de 14 días'],4
 for(const sx of[4.6,8.2])bar(V3(sx,5.52,-36.3),V3(sx,6,-36.3),.008,M.black);
 for(const [bx_,by_,bz_,s] of[[9.8,2.5,-25.2,.6],[10.2,2.5,-25.9,.5],[9.85,3.1,-25.25,.45],[9.2,2.5,-25.1,.4]])box(s,s,s*.8,bx_,by_,bz_,M.kraft);
 for(const [x,z] of[[4,-28.5],[8,-28.5],[4,-34.5],[8,-34.5]])bay(x,6,z,'escala');
-roomLight('escala',6,5.6,-32,0xfff0d8,45,16);
+roomLight('escala',6,4.3,-32,0xfff0d8,32,16); // lejos del techo: sin mancha quemada arriba
 
 /* ---------- TÚNEL ---------- */
 slab(-1.4,1.4,-45.875,-40.125,-.1,2.4,M.stone);
@@ -572,13 +587,14 @@ roof(-14,14,-46,-64,11.5,{sky:false,ov:{n:0},id:'canal4'});
 stairs('x',-47.05,1.9,5.95,5,8,1.5,M.steel,5);
 bar(V3(1.9,6.05,-47.78),V3(5.95,9.05,-47.78),.03,M.steel);for(const t of[0,.5,1])bar(V3(1.9+4.05*t,5+3*t,-47.78),V3(1.9+4.05*t,6.05+3*t,-47.78),.02,M.steel);
 box(18.6,6.6,.2,-4,4.2,-63.75,M.black);
-const wallMesh=panel(18,6,-4,7.5,-63.58,0,drawWall,{glow:1.25,back:false,id:'canal4',ppm:133.3});
+const wallMesh=readable(['+50.000 · ABONADOS · 24/7','disponibilidad cercana al 99%','incidentes críticos: 10 min promedio de resolución'],18,6,-4,7.5,-63.58,0,drawWall,{glow:1.25,back:false,id:'canal4',ppm:133.3});
 box(18.6,.05,.1,-4,4.12,-63.6,stripMat('canal4',0x35e0ff,2.2),{cast:false});
 [[4,-57.2,-12,2.5,7],[4.5,-53.4,-11,2.6,6]].forEach(([y,z,x0,st,n],r)=>{for(let i=0;i<n;i++)desk(x0+i*st,y,z,0,{w:1.8,n:3,top:M.deskDark,scr:k=>scrMat('canal4',(i+k+r)%3,(i*3+k+r)%6)});});
 [-6.4,-3.8,-1.2].forEach((x,i)=>desk(x,5,-49.8,0,{w:1.8,n:3,top:M.deskDark,scr:k=>scrMat('canal4',(i+k)%3,(i+k)%6)}));
 box(20,.03,.04,-4,4.97,-51.02,stripMat('canal4',0x35e0ff,2.4),{cast:false});box(20,.03,.04,-4,4.47,-54.52,stripMat('canal4',0x35e0ff,2.4),{cast:false});
-rail(-12.8,-51,6,-51,5,1.05);
-stairs('z',-13.4,-51.6,-51,4.5,5,1.1,M.noc,3.9);stairs('z',-13.4,-55.1,-54.5,4,4.5,1.1,M.noc,3.9); // bajada a la nave del ventanal
+// gradas: un escalón intermedio a todo lo ancho entre cada nivel, así se baja al ventanal desde cualquier punto
+slab(-14,6,-51.3,-51,3.9,4.75,M.noc);slab(-14,6,-54.8,-54.5,3.9,4.25,M.noc);
+box(20,.03,.04,-4,4.72,-51.32,stripMat('canal4',0x35e0ff,2.4),{cast:false});box(20,.03,.04,-4,4.22,-54.82,stripMat('canal4',0x35e0ff,2.4),{cast:false});
 for(const z of[-49,-53,-57,-61])box(19.6,.04,.12,-4,11.26,z,stripMat('canal4',0xcfefff,1.6),{cast:false});
 for(const x of[-12,-8,-4,0,4])box(.08,.5,8,x,10.4,-52,M.baffle);
 const ringMat=glowMat(0x35e0ff,2.2);addGlow('canal4',ringMat,1,1.2);
@@ -1046,7 +1062,7 @@ function floorAt(x,z,feet){let f=-Infinity;const lim=feet+STEP;
   return f;}
 function blocked(x,z,feet){let hit=false;const y0=feet+STEP,y1=feet+HEAD;
   nearCol(x-R,x+R,z-R,z+R,b=>{if(!hit&&b[0]<x+R&&b[1]>x-R&&b[4]<z+R&&b[5]>z-R&&b[2]<y1&&b[3]>y0)hit=true;});return hit;}
-const W={x:0,z:0,feet:0,eye:0,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,bob:0,mdx:0,mdy:0,skip:0,keys:new Set(),jx:0,jy:0,drag:null,run:false,locked:false,noLock:false,unlockT:0,zone:''};
+const W={x:0,z:0,feet:0,eye:0,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,bob:0,mdx:0,mdy:0,hx:0,hy:0,skip:0,keys:new Set(),jx:0,jy:0,drag:null,run:false,locked:false,noLock:false,unlockT:0,zone:''};
 function tryMove(nx,nz){const f=floorAt(nx,nz,W.feet);if(f===-Infinity||W.feet-f>DROP||blocked(nx,nz,f))return false;W.x=nx;W.z=nz;W.feet=f;return true;}
 function spotAt(x,z,fg){const f=floorAt(x,z,fg+.6);return f===-Infinity||Math.abs(f-fg)>1.3||blocked(x,z,f)?null:f;}
 function findSpot(x,z,fg){for(let r=0;r<=3.01;r+=.25){const n=r?Math.max(6,Math.round(r*8)):1;for(let i=0;i<n;i++){const a=i/n*2*PI,px=x+r*Math.cos(a),pz=z+r*Math.sin(a),f=spotAt(px,pz,fg);if(f!==null)return [px,pz,f];}}return null;}
@@ -1060,12 +1076,12 @@ function zoneCheck(force){const k=zoneAt()||(force?VIEWS[cur]?.key:null);if(!k||
   if(k==='agua'){aguaT0=performance.now();aguaSeen=true;}if(k==='escala'){escT0=performance.now();escSeen=true;}
   try{history.replaceState(null,'','#'+k);}catch(e){}}
 const hintEl=$('#walkhint'),joyEl=$('#joy'),knobEl=$('#knob'),runBtn=$('#runBtn');let hintT=0;
-function walkHint(){hintEl.textContent=TOUCH?'Joystick para caminar · arrastrá para mirar':W.locked?'Mouse para mirar · WASD camina · Shift corre · Esc suelta el mouse':W.noLock?'Arrastrá para mirar · WASD o flechas · Shift corre · Esc vuelve':'Clic para mirar · WASD o flechas · Shift corre · Esc vuelve';
+function walkHint(){hintEl.textContent=TOUCH?'Joystick para caminar · arrastrá para mirar':W.locked?'Mouse para mirar · WASD camina · Shift corre · Esc suelta el mouse':W.noLock?'Mové el mouse para mirar · WASD o flechas · Shift corre · Esc vuelve':'Mové el mouse para mirar · clic lo captura · WASD camina · Esc vuelve';
   hintEl.classList.remove('off');hintT=performance.now();}
 function lockMouse(){if(TOUCH||W.noLock||document.pointerLockElement===canvas||!canvas.requestPointerLock)return;W.skip=2;
-  const fail=()=>{W.noLock=true;walkHint();};
-  try{const r=canvas.requestPointerLock({unadjustedMovement:true});if(r&&r.catch)r.catch(()=>{try{const r2=canvas.requestPointerLock();if(r2&&r2.catch)r2.catch(fail);}catch(e){fail();}});}
-  catch(e){try{canvas.requestPointerLock();}catch(e2){fail();}}}
+  // si el navegador o el visor no deja capturar, queda el modo "mirar moviendo"; un rechazo justo después de soltar con Esc no cuenta
+  const fail=()=>{if(performance.now()-W.unlockT>1500)W.noLock=true;if(free)walkHint();};
+  try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(fail);}catch(e){fail();}}
 const _eul=new THREE.Euler(0,0,0,'YXZ'),MIR=[-11,-50.2,5];
 function enterWalk(){if(free)return;if(!SEEN)colIndex();
   stopAuto();anim=null;endSeq();hideCard();
@@ -1079,7 +1095,7 @@ function enterWalk(){if(free)return;if(!SEEN)colIndex();
   document.body.classList.add('free-on');document.body.classList.remove('hero-on');
   setMode(v);LAYER.roof.visible=true;camera.fov=camera.aspect<1?80:62;camera.updateProjectionMatrix();
   zoneCheck(true);walkHint();lockMouse();}
-function exitWalk(back=true){if(!free)return;free=false;W.keys.clear();W.jx=W.jy=0;W.drag=null;knobEl.style.transform='';
+function exitWalk(back=true){if(!free)return;free=false;W.keys.clear();W.jx=W.jy=W.hx=W.hy=0;W.drag=null;knobEl.style.transform='';
   if(document.pointerLockElement===canvas)document.exitPointerLock();
   freeBtn.setAttribute('aria-pressed','false');freeBtn.textContent='Modo libre';document.body.classList.remove('free-on','locked');
   controls.target.copy(camera.position).addScaledVector(camera.getWorldDirection(_v),.6);
@@ -1094,7 +1110,9 @@ function stepWalk(dt){
   if(Math.abs(W.vx)>1e-4&&!tryMove(W.x+W.vx*dt,W.z))W.vx=0;
   if(Math.abs(W.vz)>1e-4&&!tryMove(W.x,W.z+W.vz*dt))W.vz=0;
   const v=Math.hypot(W.vx,W.vz);W.bob+=v*dt*5.2;
+  const st=Math.floor((W.bob-PI*1.5)/(PI*2));if(st!==W.st){W.st=st;if(v>.6)footstep(v,W.feet>7.3&&W.x>5.9?'hueco':'piso');}
   if(W.mdx||W.mdy){const k=.0021;W.yaw-=W.mdx*k;W.pitch=clamp(W.pitch-W.mdy*k,-1.35,1.35);W.ty=W.yaw;W.tp=W.pitch;W.mdx=W.mdy=0;}
+  if(!W.locked&&(W.hx||W.hy)){W.ty-=W.hx*1.8*dt;W.tp=clamp(W.tp-W.hy*1.1*dt,-1.35,1.35);} // cursor contra el borde: sigue girando
   const kl=1-Math.exp(-dt/.06);W.yaw+=(W.ty-W.yaw)*kl;W.pitch+=(W.tp-W.pitch)*kl;
   W.eye+=(W.feet+EYE-W.eye)*(1-Math.exp(-dt/.08));
   camera.position.set(W.x,W.eye+(RM?0:Math.sin(W.bob)*.028*Math.min(1,v/2.6)),W.z);
@@ -1103,14 +1121,19 @@ function stepWalk(dt){
   if(hintT&&performance.now()-hintT>7000){hintEl.classList.add('off');hintT=0;}}
 // mirar: mouse capturado o arrastre (si el navegador no deja capturar, o en pantallas táctiles)
 let lastMove=0;
-canvas.addEventListener('pointerdown',e=>{if(!free)return;if(e.pointerType==='mouse'&&!W.locked)lockMouse();
-  if(!W.locked){W.drag=[e.clientX,e.clientY,e.pointerId];try{canvas.setPointerCapture(e.pointerId);}catch(_){}}});
-canvas.addEventListener('pointermove',e=>{if(!free||W.locked||!W.drag||e.pointerId!==W.drag[2])return;
+canvas.addEventListener('pointerdown',e=>{if(!free)return;if(e.pointerType==='mouse'){if(!W.locked)lockMouse();return;}
+  W.drag=[e.clientX,e.clientY,e.pointerId];try{canvas.setPointerCapture(e.pointerId);}catch(_){}});
+const edge=(q,a)=>Math.abs(q)>a?Math.sign(q)*Math.min(1,(Math.abs(q)-a)/(1-a)):0;
+canvas.addEventListener('pointermove',e=>{if(!free||W.locked)return;
+  if(e.pointerType==='mouse'){W.hx=edge(e.clientX/innerWidth*2-1,.82);W.hy=edge(e.clientY/innerHeight*2-1,.8);
+    if(W.skip>0){W.skip--;return;}W.mdx+=clamp(e.movementX||0,-90,90);W.mdy+=clamp(e.movementY||0,-90,90);return;}
+  if(!W.drag||e.pointerId!==W.drag[2])return;
   const k=e.pointerType==='touch'?.006:.0035,dx=e.clientX-W.drag[0],dy=e.clientY-W.drag[1];W.drag[0]=e.clientX;W.drag[1]=e.clientY;W.ty-=dx*k;W.tp=clamp(W.tp-dy*k,-1.35,1.35);});
+canvas.addEventListener('pointerleave',()=>{W.hx=W.hy=0;});
 const endDrag=e=>{if(W.drag&&e.pointerId===W.drag[2])W.drag=null;};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
 document.addEventListener('mousemove',e=>{if(!free||!W.locked)return;if(W.skip>0){W.skip--;return;}
   const t=performance.now(),lim=150+6*Math.min(250,t-lastMove);lastMove=t;W.mdx+=clamp(e.movementX,-lim,lim);W.mdy+=clamp(e.movementY,-lim,lim);});
-document.addEventListener('pointerlockchange',()=>{W.locked=document.pointerLockElement===canvas;document.body.classList.toggle('locked',W.locked);if(!W.locked)W.unlockT=performance.now();if(free)walkHint();});
+document.addEventListener('pointerlockchange',()=>{W.locked=document.pointerLockElement===canvas;W.hx=W.hy=0;document.body.classList.toggle('locked',W.locked);if(!W.locked)W.unlockT=performance.now();if(free)walkHint();});
 document.addEventListener('pointerlockerror',()=>{W.noLock=true;if(free)walkHint();});
 // joystick y botón de correr en pantallas táctiles
 {let jid=null;const dz=q=>Math.sign(q)*Math.max(0,(Math.abs(q)-.12)/.88)**1.4;
@@ -1119,7 +1142,7 @@ document.addEventListener('pointerlockerror',()=>{W.noLock=true;if(free)walkHint
  joyEl.addEventListener('pointermove',e=>{if(e.pointerId===jid)setJ(e);});
  const endJ=e=>{if(e.pointerId!==jid)return;jid=null;W.jx=W.jy=0;knobEl.style.transform='';};joyEl.addEventListener('pointerup',endJ);joyEl.addEventListener('pointercancel',endJ);
  runBtn.onclick=()=>{W.run=!W.run;runBtn.setAttribute('aria-pressed',String(W.run));};}
-if(new URLSearchParams(location.search).has('debug'))window.__walk={W,COL,floorAt,blocked,enterWalk,exitWalk,tryMove,step:stepWalk,get cur(){return VIEWS[cur]?.key;},get cam(){return camera;}};
+if(new URLSearchParams(location.search).has('debug'))window.__walk={get SND(){return SND;},W,COL,floorAt,blocked,enterWalk,exitWalk,tryMove,step:stepWalk,get cur(){return VIEWS[cur]?.key;},get cam(){return camera;}};
 /* viento en la portada: la cámara tiembla apenas, con ráfagas */
 function shake(T){if(free||RM||anim||VIEWS[cur]?.key!=='veredicto')return;
   const g=.5+.5*smooth(-.3,.9,Math.sin(T*.29)+.4*Math.sin(T*.83+1.3));
@@ -1143,6 +1166,111 @@ function stepLaps(now){const inE=VIEWS[cur]?.key==='escala'&&!anim,t=((now-escT0
   for(let i=0;i<24;i++){const green=backMode||(inE?t>=LT[i]:escSeen);_c.copy(green?LAP_ON:LAP_AMB);if(backMode)_c.multiplyScalar(lvl.escala??1);LAPS.setColorAt(i,_c);}
   LAPS.instanceColor.needsUpdate=true;}
 
+/* ---------- sol solo por el ventanal ---------- */
+// adentro de la montaña la luz directa llega únicamente a través del hueco del ventanal; el mapa de sombras
+// se encarga del marco. Con los techos ocultos (vista Atrás) el sol vuelve a todo.
+const SUNIN={value:0};
+{const d=SUN_DIR,f=v=>v.toFixed(5),done=new Set(),skip=new Set();
+ for(const o of[terrain,paredon,cardones,river,wind,haze,sky])o.traverse(n=>{if(n.material)[].concat(n.material).forEach(m=>skip.add(m));});
+ const FN=`uniform float uSunIn;varying vec3 vSunW;
+float sunPortal(){if(uSunIn>.5||vSunW.x< -15.6)return 1.;
+  vec3 q=vSunW+vec3(${f(d.x)},${f(d.y)},${f(d.z)})*((-15.6-vSunW.x)/(${f(d.x)}));
+  return step(3.6,q.y)*step(q.y,11.9)*step(-64.6,q.z)*step(q.z,-45.4);}
+`;
+ const KEY='getDirectionalLightInfo( directionalLight, directLight );';
+ if(!THREE.ShaderChunk.lights_fragment_begin.includes(KEY))console.warn('sunPortal: cambió el chunk de luces');
+ const LFB=THREE.ShaderChunk.lights_fragment_begin.replace(KEY,KEY+'\n\t\tdirectLight.color *= sunPortal();');
+ const patch=m=>{if(!m||done.has(m)||skip.has(m)||!(m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial))return;done.add(m);
+   const prev=m.onBeforeCompile;
+   m.onBeforeCompile=(sh,r)=>{prev&&prev.call(m,sh,r);sh.uniforms.uSunIn=SUNIN;
+     sh.vertexShader='varying vec3 vSunW;\n'+sh.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+  {vec4 sw=vec4(transformed,1.);
+  #ifdef USE_INSTANCING
+  sw=instanceMatrix*sw;
+  #endif
+  vSunW=(modelMatrix*sw).xyz;}`);
+     sh.fragmentShader=FN+sh.fragmentShader.replace('#include <lights_fragment_begin>',LFB);};
+   const pk=prev?prev.toString():'';m.customProgramCacheKey=()=>'sunPortal|'+pk;m.needsUpdate=true;};
+ const each=o=>o.traverse(n=>{if(n.material)[].concat(n.material).forEach(patch);});
+ [LAYER.base,LAYER.east,LAYER.roof,cave,mapMesh].forEach(each);
+ scene.children.forEach(o=>{if(o.userData&&o.userData.tex)each(o);});}
+
+/* ---------- lectura de carteles ---------- */
+// rayo desde la mira: el primer cartel de frente a menos de 18 m, si no lo tapa una pared (el vidrio, los parantes y las barandas no tapan)
+const RC=new THREE.Raycaster(),RC0=new THREE.Vector2(),readEl=$('#readout');let readT=0,readCur=null;
+function rayBox(o,d,b,tmax){let t0=0,t1=tmax;
+  for(let a=0;a<3;a++){const lo=b[a*2],hi=b[a*2+1],oa=a?a>1?o.z:o.y:o.x,da=a?a>1?d.z:d.y:d.x;
+    if(Math.abs(da)<1e-9){if(oa<lo||oa>hi)return false;continue;}
+    let ta=(lo-oa)/da,tb=(hi-oa)/da;if(ta>tb){const q=ta;ta=tb;tb=q;}t0=Math.max(t0,ta);t1=Math.min(t1,tb);if(t0>t1)return false;}
+  return true;}
+function stepRead(now){
+  if(!free){if(readCur){readCur=null;readEl.classList.remove('on');}return;}
+  if(now-readT<120)return;readT=now;
+  RC.setFromCamera(RC0,camera);RC.far=18;
+  const objs=[];for(const [m] of READ){let v=m.visible,p=m.parent;while(v&&p){v=p.visible;p=p.parent;}if(v)objs.push(m);}
+  const hit=RC.intersectObjects(objs,false)[0];let pick=hit?hit.object:null;
+  if(pick){const o=RC.ray.origin,d=RC.ray.direction,tm=hit.distance-.08;
+    for(const b of COL){if(Math.min(b[1]-b[0],b[5]-b[4])<.09)continue;if(rayBox(o,d,b,tm)){pick=null;break;}}}
+  if(pick===readCur)return;readCur=pick;
+  if(!pick){readEl.classList.remove('on');return;}
+  const L=READ.find(r=>r[0]===pick)[1];readEl.firstChild.textContent=L[0];readEl.lastChild.textContent=L.slice(1).join(' · ');readEl.classList.add('on');}
+
+/* ---------- sonido ---------- */
+// todo sintetizado, sin archivos: viento afuera (se oye apagado a través del vidrio), zumbido y aire de equipos
+// adentro (más fuerte en el datacenter), pasos al caminar. Arranca con el primer gesto; el botón o la M lo silencian.
+const sndBtn=$('#sndBtn'),SND={ctx:null,on:true,t:0,sus:0,n:0};
+try{if(localStorage.getItem('cuesta-sonido')==='no')SND.on=false;}catch(e){}
+function sndUI(){sndBtn.setAttribute('aria-pressed',String(SND.on));}
+function noiseBuf(c,sec,brown){const n=c.sampleRate*sec|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;
+  for(let i=0;i<n;i++){const w=Math.random()*2-1;if(brown){l=(l+.02*w)/1.02;d[i]=l*3.5;}else d[i]=w;}return b;}
+function sndInit(){if(SND.ctx)return true;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  let c;try{c=new AC();}catch(e){return false;}
+  const G=v=>{const g=c.createGain();g.gain.value=v;return g;},F=(type,f,q)=>{const b=c.createBiquadFilter();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;return b;};
+  const brown=noiseBuf(c,4,true),white=noiseBuf(c,2,false),loop=b=>{const x=c.createBufferSource();x.buffer=b;x.loop=true;x.start(0,Math.random()*b.duration);return x;};
+  const master=G(0);master.connect(c.destination);
+  // viento: rumor grave + silbido que sube con las ráfagas; el pasabajos se cierra adentro
+  const wind=G(0),wlp=F('lowpass',5000);wind.connect(wlp).connect(master);
+  loop(brown).connect(F('lowpass',380)).connect(G(1)).connect(wind);
+  const whi=F('bandpass',900,4),wg=G(.3);loop(white).connect(whi).connect(wg).connect(wind);
+  // sala: zumbido eléctrico y aire de los equipos
+  const hum=G(0);hum.connect(master);
+  for(const [f,g] of [[50,.05],[100,.035],[150,.012],[300,.004]]){const o=c.createOscillator();o.frequency.value=f;o.connect(G(g)).connect(hum);o.start();}
+  loop(brown).connect(F('lowpass',850)).connect(G(.5)).connect(hum);
+  const steps=G(.9);steps.connect(master);
+  Object.assign(SND,{ctx:c,master,wind,wlp,whi,wg,hum,steps,white});return true;}
+function sndFade(to,tc){const c=SND.ctx,g=SND.master.gain;g.cancelScheduledValues(c.currentTime);g.setValueAtTime(g.value,c.currentTime);g.setTargetAtTime(to,c.currentTime,tc);}
+function sndStart(){if(!SND.on||!sndInit())return;clearTimeout(SND.sus);const c=SND.ctx;if(c.state!=='running'){const r=c.resume();if(r&&r.catch)r.catch(()=>{});}sndFade(.8,.6);SND.t=0;}
+function sndKick(e){if(!SND.on||(SND.ctx&&SND.ctx.state==='running'))return;
+  if(e.type==='keydown'&&e.key&&e.key.toLowerCase()==='m')return;if(e.target&&e.target.closest&&e.target.closest('#sndBtn'))return;sndStart();}
+for(const ev of['pointerdown','keydown','touchend'])addEventListener(ev,sndKick,{capture:true,passive:true});
+function toggleSnd(){SND.on=!SND.on;try{localStorage.setItem('cuesta-sonido',SND.on?'si':'no');}catch(e){}sndUI();
+  if(SND.on)sndStart();else if(SND.ctx){const c=SND.ctx;sndFade(0,.12);clearTimeout(SND.sus);SND.sus=setTimeout(()=>{if(!SND.on)c.suspend();},700);}}
+sndBtn.onclick=toggleSnd;sndUI();
+document.addEventListener('visibilitychange',()=>{if(!SND.ctx)return;if(document.hidden)SND.ctx.suspend();else if(SND.on)SND.ctx.resume();});
+function footstep(v,kind){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;SND.n++;
+  const t=c.currentTime,a=Math.min(1,.4+v/6)*(.8+.4*Math.random()),hollow=kind==='hueco';
+  const x=c.createBufferSource();x.buffer=SND.white;x.playbackRate.value=.8+.4*Math.random();
+  const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=(hollow?760:430)*(.9+.2*Math.random());bp.Q.value=hollow?2.4:1.1;
+  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1.3*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+(hollow?.15:.11));
+  x.connect(bp).connect(g).connect(SND.steps);x.start(t,Math.random()*1.6,.2);
+  const o=c.createOscillator();o.frequency.setValueAtTime(hollow?150:95,t);o.frequency.exponentialRampToValueAtTime(48,t+.09);
+  const og=c.createGain();og.gain.setValueAtTime(.0001,t);og.gain.exponentialRampToValueAtTime(.3*a,t+.005);og.gain.exponentialRampToValueAtTime(.0001,t+.1);
+  o.connect(og).connect(SND.steps);o.start(t);o.stop(t+.13);}
+// mezcla según dónde está la cámara: afuera del vidrio curvo o con los techos ocultos (vista Atrás) es exterior
+function stepSound(now){if(!SND.ctx||!SND.on||now-SND.t<100)return;SND.t=now;
+  const p=camera.position,c=SND.ctx,t=c.currentTime,T=now/1000;
+  const gx=p.z>VA.z0&&p.z<VA.z1?VCX-Math.sqrt(VR*VR-(p.z-VCZ)**2):-14;
+  const inside=LAYER.roof.visible&&p.x>gx&&p.x<16&&p.z>-66&&p.z<2&&p.y<13;
+  const gust=.5+.5*smooth(-.3,.9,Math.sin(T*.29)+.4*Math.sin(T*.83+1.3)); // las mismas ráfagas que mueven la cámara en la vista inicial
+  let w=1,lp=5000,h=0;
+  if(inside){const hall=p.z<-46,d=Math.max(0,p.x-gx);
+    w=hall?.07+.3*Math.exp(-d/5):p.z<-40?.05:.02;lp=hall?420+900*Math.exp(-d/4):380;
+    h=hall?(p.x>5.9&&p.y>9?1:.55):p.z<-40?.4:p.z<-24?(Math.abs(p.x)>1.25?.45:.3):.25;}
+  const k=.38*(.45+.55*gust);
+  SND.wind.gain.setTargetAtTime(w*k,t,.4);SND.wlp.frequency.setTargetAtTime(lp,t,.4);
+  SND.wg.gain.setTargetAtTime(.15+1.1*(gust-.5),t,.5);SND.whi.frequency.setTargetAtTime(650+600*gust+60*Math.sin(T*2.3),t,.3);
+  SND.hum.gain.setTargetAtTime(h*.5,t,.6);}
+
 /* ---------- bucle ---------- */
 let frame=0,lastWall=0,lastRack=0,swap=false,lastT=performance.now();
 renderer.setAnimationLoop(()=>{
@@ -1156,7 +1284,8 @@ renderer.setAnimationLoop(()=>{
   if(now-lastRack>500){lastRack=now;swap=!swap;M.rackA.emissiveMap=swap?tLB:tLA;M.rackB.emissiveMap=swap?tLA:tLB;}
   const d=new Date();hM.rotation.z=-(d.getMinutes()+d.getSeconds()/60)/60*PI*2;hH.rotation.z=-((d.getHours()%12)+d.getMinutes()/60)/12*PI*2;
   if(now-lastWall>1000){lastWall=now;redraw(wallMesh);}
-  stepSeq(now);
+  stepSeq(now);stepRead(now);stepSound(now);
+  SUNIN.value=LAYER.roof.visible?0:1;
   composer.render();
   if(LABS.length)updLabels();
   if(++frame===2)$('#load').classList.add('off');
@@ -1164,6 +1293,7 @@ renderer.setAnimationLoop(()=>{
 addEventListener('resize',()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);bloom.resolution.set(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(free){camera.fov=camera.aspect<1?80:62;camera.updateProjectionMatrix();}else if(cur>=0&&!anim)placeCam(VIEWS[cur],viewParams(VIEWS[cur]));});
 const MOVE=['w','a','s','d','shift','arrowup','arrowdown','arrowleft','arrowright'];
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(k==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){toggleSnd();return;}
   if(e.target.closest&&e.target.closest('a,button')&&(k===' '||k==='enter'))return;
   if(free){if(k==='escape'){if(!W.locked&&performance.now()-W.unlockT>400)exitWalk();return;}if(MOVE.includes(k)){W.keys.add(k);e.preventDefault();}return;}
   if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);else if(k==='escape')stopAuto();});
