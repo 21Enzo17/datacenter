@@ -1134,8 +1134,8 @@ function thunder(k){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;c
   const x=c.createBufferSource();x.buffer=SND.brown;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(420,t);lp.frequency.exponentialRampToValueAtTime(70,t+2.6);
   const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1.6*k,t+.09);g.gain.exponentialRampToValueAtTime(.5*k,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+3.4);
   x.connect(lp).connect(g).connect(SND.master);x.start(t,Math.random()*.4,3.5);}
-function rainSnd(inside,t){const v=CL.w[2]*(inside?.05:.28);if(!SND.rainG){if(v<.005)return;const c=SND.ctx,x=c.createBufferSource();x.buffer=SND.white;x.loop=true;
-    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;
+function rainSnd(inside,t){const v=CL.w[2]*(inside?.035:.15);if(!SND.rainG){if(v<.005)return;const c=SND.ctx,x=c.createBufferSource();x.buffer=SND.white;x.loop=true;
+    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4500;
     SND.rainG=c.createGain();SND.rainG.gain.value=0;x.connect(hp).connect(lp).connect(SND.rainG).connect(SND.master);x.start();}
   SND.rainG.gain.setTargetAtTime(v,t,.8);}
 const _cc=C3(0);
@@ -1617,7 +1617,7 @@ function stepSound(now){if(!SND.ctx||!SND.on||now-SND.t<100)return;SND.t=now;
   let w=1,lp=5000,h=0;
   if(inside){const hall=p.z<-46;w=0;lp=380; // adentro de la montaña el viento no se oye
     h=hall?(p.x>5.9&&p.y>9?1:.55):p.z<-40?.4:p.z<-24?(Math.abs(p.x)>1.25?.45:.3):.25;}
-  const k=.38*(.45+.55*gust);
+  const k=.24*(.45+.55*gust);
   SND.wind.gain.setTargetAtTime(w*k,t,.4);SND.wlp.frequency.setTargetAtTime(lp,t,.4);
   SND.wg.gain.setTargetAtTime(.15+1.1*(gust-.5),t,.5);SND.whi.frequency.setTargetAtTime(650+600*gust+60*Math.sin(T*2.3),t,.3);
   SND.hum.gain.setTargetAtTime(h*.5,t,.6);rainSnd(inside,t);}
