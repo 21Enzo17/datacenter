@@ -129,10 +129,39 @@ body.help-on .dlg{display:grid}
 .dlg dt{font:500 12px/1.55 var(--mono);color:var(--gold)}
 .dlg dd{margin:0;font:400 14px/1.5 var(--sans);color:var(--fg)}
 .dlg .btn{margin-top:20px}
-#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font:500 13px var(--mono);color:var(--muted);transition:opacity .6s;padding:0 var(--gr) 0 var(--gx);text-align:center;z-index:9}
-#load.off{opacity:0;pointer-events:none}
-/* la portada se lee desde el primer cuadro: el aviso de carga es una píldora y la escena aparece con un fundido */
-#load{inset:auto auto calc(var(--gb) + 8px) 50%;transform:translateX(-50%);display:block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;white-space:nowrap}
+/* carga: una llama comiendo ichu donde va a aparecer la escena (la portada se lee desde el primer cuadro).
+   Cada pieza es un <svg> aparte animado con transform: lo mueve el compositor, así sigue viva aunque el hilo principal esté armando la escena */
+#load{position:fixed;z-index:9;left:calc((100vw + min(600px,50vw) + var(--gx)) / 2);top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;transition:opacity .6s;font:500 12px/1.4 var(--mono);color:var(--muted);text-align:center}
+#load.off{opacity:0}
+.llama{position:relative;width:min(280px,36vw);aspect-ratio:4/3}
+.llama svg,.llama .nk,.llama .nk2,.llama .hd{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.llama .sky{position:absolute;left:16.667%;top:6.667%;width:66.667%;height:88.889%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.llama .sky svg{overflow:hidden}
+.llama .cl{animation:drift 38s linear infinite}
+.llama .nk{transform-origin:60.83% 56.67%;animation:graze 6.5s cubic-bezier(.45,0,.3,1) infinite}
+.llama .nk2{transform-origin:62.92% 36.67%;animation:graze2 6.5s cubic-bezier(.45,0,.3,1) infinite}
+.llama .hd{transform-origin:67.5% 17.78%;animation:headc 6.5s cubic-bezier(.45,0,.3,1) infinite}
+.llama .jaw{transform-origin:71.67% 22.22%;animation:chew .4s ease-in-out infinite alternate}
+.llama .ear{transform-origin:66.67% 12.22%;animation:ear 6.5s ease-in-out infinite}
+.llama .eye{transform-origin:70% 16.11%;animation:blink 4.3s infinite}
+.llama .tail{transform-origin:25.83% 48.89%;animation:tail 2.9s ease-in-out infinite}
+.llama .bd{transform-origin:43.75% 88.89%;animation:breathe 3.2s ease-in-out infinite}
+.llama .grass{transform-origin:88% 88.89%;animation:sway 3.4s ease-in-out infinite alternate}
+@keyframes graze{0%,14%{transform:rotate(0)}21%{transform:rotate(-5deg)}36%,74%{transform:rotate(80deg)}88%,100%{transform:rotate(0)}}
+@keyframes graze2{0%,16%{transform:rotate(0)}36%,74%{transform:rotate(35deg)}43%,55%,67%{transform:rotate(29deg)}49%,61%{transform:rotate(36deg)}88%,100%{transform:rotate(0)}}
+@keyframes headc{0%,18%{transform:rotate(0)}36%,74%{transform:rotate(-40deg)}88%,100%{transform:rotate(0)}}
+@keyframes chew{to{transform:rotate(12deg)}}
+@keyframes ear{0%,6%,11%,90%,100%{transform:rotate(0)}8%{transform:rotate(-14deg)}86%{transform:rotate(9deg)}}
+@keyframes blink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@keyframes tail{0%,68%,100%{transform:rotate(0)}76%{transform:rotate(-26deg)}84%{transform:rotate(10deg)}}
+@keyframes breathe{50%{transform:scale(1.01,1.018)}}
+@keyframes sway{from{transform:skewX(-4deg)}to{transform:skewX(5deg)}}
+@keyframes drift{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+#load .bar{position:relative;width:132px;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+#load .bar i{position:absolute;inset:0;width:40%;background:var(--gold);border-radius:2px;animation:bar 1.3s ease-in-out infinite}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:640px){#load{left:50%;top:calc(var(--gt) + 56px);transform:translateX(-50%)}.llama{width:180px}}
+@media (prefers-reduced-motion:reduce){.llama *,#load .bar i{animation:none!important}}
 #c{transition:opacity .8s}body:not(.ready) #c{opacity:0}
 body:not(.ready) .rail,body:not(.ready) #walkBtn,body:not(.ready) #stopBtn,body:not(.ready) #climaBtn{visibility:hidden}
 body:not(.ready) #enterBtn,body:not(.ready) #autoBtn{opacity:.45;pointer-events:none}
@@ -229,7 +258,36 @@ body.locked .cross{display:block}
 <div class="dlg" id="morebox" role="dialog" aria-modal="true" aria-labelledby="moreT"><div><p class="k" id="moreK"></p><h2 id="moreT"></h2><p class="sub" id="moreS"></p><ul id="moreL"></ul><button type="button" class="btn primary" id="moreOk">Volver al recorrido</button></div></div>
 <div class="dlg" id="helpbox" role="dialog" aria-modal="true" aria-labelledby="helpT"><div><p class="k">Cómo se recorre</p><h2 id="helpT">Ayuda</h2><dl><dt>Avanzar</dt><dd><span class="pc">Rueda del mouse, flechas o la barra de abajo. Cada paso es un capítulo.</span><span class="tc">Deslizá hacia arriba para avanzar. Los puntos del costado saltan a un capítulo.</span></dd><dt>Mirar</dt><dd>Arrastrá para mirar alrededor. Al avanzar, la cámara se recentra.</dd><dt class="pc">Caminar</dt><dd class="pc">C o el botón Caminar: WASD para moverte, mouse para mirar, Shift corre, E abre el “Leer más” de la sala (o la puerta, si estás al lado) y Esc vuelve al recorrido.</dd><dt>Solo</dt><dd>“Ver en 1 minuto” pasa los capítulos sin tocar nada. Cualquier gesto lo frena.</dd><dt>Sonido</dt><dd>M o el botón del parlante. Arranca apagado.</dd><dt>Clima</dt><dd>N o el botón del clima: día, noche con estrellas o tormenta. Arranca de día y no cambia solo.</dd></dl><button type="button" class="btn primary" id="helpOk">Entendido</button></div></div>
 <article id="txt" aria-labelledby="txtT"><div class="wrap"><button type="button" class="btn" id="txtClose">Volver al recorrido ✕</button><header class="th"><p class="k">Versión en texto</p><h2 id="txtT">Enzo Meneghini</h2><p class="hl">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p></header><p class="nomsg" id="nomsg" hidden></p><section data-k="origen"><p class="k">02 · 2013 · 2020–2024</p><h2>Origen</h2><p class="fact">Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi</p><h3>Tecnicatura y freelance</h3><p class="sub">Clientes bajo NDA: no se nombran.</p><ul><li>Tecnicatura en Hardware de PC y Redes, Universidad Nacional de Catamarca (2013).</li><li>De 2020 a 2024, como proveedor independiente: diseño, instalación y mantenimiento de redes y cableado estructurado para más de 25 clientes, incluidos trabajos como contratista de una empresa del sector eléctrico.</li><li>Armado de racks e instalación de equipamiento MikroTik, Cisco y UniFi en oficinas.</li><li>Problemas de interferencia y rendimiento causados por cableado deficiente, resueltos en el lugar.</li><li>DNS, dominios y certificados TLS para clientes; cambios de firewall con plan de vuelta atrás y verificación posterior.</li></ul></section><section data-k="base"><p class="k">03 · 2022–2024</p><h2>Base de desarrollo</h2><p class="fact">Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI</p><h3>Formación y primer puesto</h3><ul><li>Analista Programador Universitario, Universidad Nacional de Jujuy (2022–2024), promedio 8,35.</li><li>Fullstack Developer Jr. en Agua Potable de Jujuy (ago–dic 2024): migración de sistemas heredados de GeneXus a Java y Angular, con impacto directo en la facturación de más de 100.000 habitantes.</li><li>En enero de 2025, ascenso interno a Encargado de Infraestructura TI.</li><li>Lo que quedó del desarrollo en la infraestructura: despliegue automático al hacer merge a main, scripts en Bash y Python, y procedimientos documentados.</li></ul></section><section data-k="agua"><p class="k">04 · 2025 – abr 2026</p><h2>Agua Potable de Jujuy</h2><p class="fact">Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4</p><h3>Encargado de Infraestructura TI</h3><p class="sub">ene 2025 – abr 2026 · organismo público</p><ul><li>Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad, atacando las causas en la red y en el cableado.</li><li>−90% en la factura de conectividad entre sedes. Una sucursal dependía de una fibra exclusiva cara, con muy poca velocidad y atada al internet de la sede central: le contraté su propia conexión.</li><li>VPN entre sedes: al principio todas usaban L2TP con IPsec. En el enlace que más estabilidad necesitaba los cortes eran frecuentes, así que lo pasé a WireGuard.</li><li>Más de 15 servidores físicos y virtuales sobre Proxmox VE y Windows Server, con soporte N3 de red y bases de datos.</li><li>Seguridad: segmentación por VLANs, cierre de puertos verificado desde afuera, equipos y sistemas actualizados y contraseñas únicas con gestor.</li><li>Gestión: equipo de 4 personas, contratistas en el recableado de dos edificios de más de 100 usuarios, compras y proveedores del área, plan de backups y de recuperación ante desastres, inventario con GLPI.</li></ul></section><section data-k="escala"><p class="k">05 · oct 2025 – abr 2026</p><h2>Escala · Accenture</h2><p class="fact">Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participé en la migración de 1.500 equipos · unas 2.000 personas</p><h3>Support Engineer, Site Lead</h3><p class="sub">oct 2025 – abr 2026, en paralelo a Agua Potable</p><ul><li>Soporte presencial en un sitio minero para Accenture, en rotaciones de 14 días.</li><li>A cargo de un equipo de 4 técnicos, con el relevo coordinado con el equipo entrante para que el servicio no se corte.</li><li>Participé en la migración de 1.500 equipos al sistema operativo homologado del cliente, dando soporte a unas 2.000 personas.</li><li>Incidentes de hardware, software y red resueltos en el momento junto al equipo de IT local.</li><li>Gestión de dispositivos con Intune, identidades en Entra ID y tickets en ServiceNow; cableado y montaje de switches en el sitio.</li></ul></section><section data-k="canal4"><p class="k">06 · abr – ago 2026</p><h2>Canal 4 · NOC</h2><p class="fact">Red FTTH del ISP en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio</p><h3>Especialista de Redes, NOC</h3><p class="sub">abr – ago 2026</p><ul><li>Operación 24/7 de la red FTTH del ISP y de su data center.</li><li>Participé en la migración a dual stack IPv4/IPv6 con ruteo dinámico (BGP y OSPF), con una disponibilidad cercana al 99%.</li><li>Provisión y diagnóstico de abonados sobre OLTs y ONTs; monitoreo con Grafana y Prometheus.</li><li>Incidentes críticos resueltos en 10 minutos de promedio y reuniones técnicas en inglés con equipos internacionales.</li><li>Central telefónica VoIP, DNS y certificados TLS; solicitudes en Jira y procedimientos documentados.</li></ul></section><section data-k="bexca"><p class="k">07 · desde sep 2026</p><h2>Taller BEXCA</h2><p class="fact">Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests</p><h3>Mi empresa</h3><p class="sub">desde sep 2026</p><ul><li>Diseño e instalación de la red de 3 oficinas de más de 20 puestos cada una: cableado estructurado, racks, switching y Wi-Fi UniFi, con técnicos contratados por obra.</li><li>Proyectos de punta a punta, desde el relevamiento hasta la puesta en marcha.</li><li>Consultoría para Agua Potable (nov 2026): el acceso a escritorios remotos se caía por un desfase horario que rompía Kerberos; corregí la sincronización NTP del dominio y el acceso volvió.</li><li>Servidores domésticos con videovigilancia sobre Frigate.</li><li>isitmyisp: software open source que distingue si la falla es de la red interna, del router o del ISP y arma un informe con evidencia. 5 versiones publicadas y 277 tests.</li></ul></section><section data-k="mirador"><p class="k">08 · hoy</p><h2>Ventanal · Contacto</h2><p class="fact">Busco mi próximo puesto en redes e infraestructura IT · <a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam</p><h3>Lo que busco y lo que estudio</h3><ul><li>Busco mi próximo puesto en redes e infraestructura IT: operación de redes, NOC o infraestructura y soporte.</li><li>Beca NetDreamTeam: CCNA y CCNP, en curso.</li><li>Lightera (ex Furukawa): FCP Fibras Ópticas, y DCS Base y DCS Lab de cableado estructurado (2026).</li><li>Inglés C1: reuniones técnicas con equipos internacionales.</li><li>Jujuy, Argentina.</li></ul></section><p class="links"><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV (PDF)</a> · <a href="https://www.enzo-meneghini.com/cv/en.pdf" target="_blank" rel="noopener" hreflang="en" lang="en">Resume in English (PDF)</a> · <a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a></p></div></article>
-<div id="load" role="status">Armando el recorrido 3D…</div>
+<div id="load" role="status"><div class="llama" aria-hidden="true">
+<div class="sky"><svg viewBox="40 12 160 160" preserveAspectRatio="none"><defs><linearGradient id="lsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18202c"/><stop offset=".75" stop-color="#2d2b34"/><stop offset="1" stop-color="#3b3134"/></linearGradient></defs>
+<rect x="40" y="12" width="160" height="160" fill="url(#lsk)"/><circle cx="66" cy="44" r=".9" fill="#cfd6df" opacity=".7"/><circle cx="92" cy="30" r=".7" fill="#cfd6df" opacity=".5"/><circle cx="150" cy="36" r=".8" fill="#cfd6df" opacity=".6"/>
+<circle cx="168" cy="96" r="11" fill="var(--gold)" opacity=".85"/>
+<path d="M40 118l18-14 16 8 22-22 18 14 14-8 22 18 16-10 34 20v48H40z" fill="#3a3340"/>
+<path d="M40 132q22-20 44-12t40-8q22 2 40 12t36 6v42H40z" fill="#7a4b3c"/>
+<path d="M40 140q30-12 60-6t60-4 40 8v6q-22-6-40-3t-60 4-60 3z" fill="#9b6a41" opacity=".85"/>
+<path d="M40 148q36-8 70-3t60-2 30 4v4q-20-4-34-2t-58 4-68 1z" fill="#6f7449" opacity=".8"/>
+<rect x="40" y="158" width="160" height="20" fill="#26221d"/>
+<g fill="#3f5a3e"><rect x="52" y="98" width="7" height="62" rx="3.5"/><path d="M52 128h-6a3 3 0 0 1-3-3v-14a3.5 3.5 0 0 1 7 0v10h2zM59 120h5v-10a3.5 3.5 0 0 1 7 0v13a3 3 0 0 1-3 3h-9z"/></g><g stroke="#2f452f" stroke-width=".7"><path d="M55.5 100v58M46.5 110v14M67.5 109v13"/></g></svg>
+<svg class="cl" viewBox="40 12 160 160" preserveAspectRatio="none"><g fill="#cfd6df" opacity=".14"><rect x="70" y="52" width="34" height="7" rx="3.5"/><rect x="78" y="47" width="18" height="8" rx="4"/><rect x="130" y="64" width="26" height="5" rx="2.5"/></g></svg></div>
+<svg viewBox="0 0 240 180"><ellipse cx="110" cy="161" rx="54" ry="4" fill="#000" opacity=".4"/><path d="M14 160.5H226" stroke="var(--line2)" stroke-width="1.2" stroke-linecap="round"/></svg>
+<svg class="tail" viewBox="0 0 240 180"><path d="M62 86q-12-6-15 4q-1 7 6 7q7-1 10-6z" fill="#dccaa8"/><path d="M52 91q2-2 6-1" stroke="#c9b691" stroke-width="1" fill="none"/></svg>
+<svg class="bd" viewBox="0 0 240 180"><defs><linearGradient id="lbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1e6cf"/><stop offset="1" stop-color="#dccaa8"/></linearGradient></defs>
+<g fill="#c9b691"><path d="M80 116q-3 14 1 26l0 14q0 3 3 3h4q2 0 2-3l-1-16q0-12 3-24z"/><path d="M140 116l-1 40q0 3 3 3h4q2 0 2-3l1-40z"/></g>
+<g fill="url(#lbd)"><path d="M64 108q-8 20 4 34l0 14q0 3 3 3h5q2 0 2-3l-1-16q2-14 8-30z"/><path d="M126 114q-3 10 0 18l-1 24q0 3 3 3h5q2 0 2-3l1-24q3-10 1-20z"/></g>
+<g fill="#5d4a3a"><rect x="68" y="156" width="10" height="4" rx="2"/><rect x="81" y="156" width="9" height="4" rx="2"/><rect x="125" y="156" width="10" height="4" rx="2"/><rect x="139" y="156" width="9" height="4" rx="2"/></g>
+<path d="M62 92q-4-12 8-16q5-5 11-2q5-5 11-1q5-4 11-1q5-4 11-1q5-4 11 0q6-3 11 2q12 3 16 14q4 12-2 20q-5 7-14 9q-32 5-64 0q-12-3-14-14q-1-6 3-10z" fill="url(#lbd)"/>
+<path d="M86 79q10-5 22-2q10-4 20 1q8 6 4 15q-3 7-12 6q-8 4-18 1q-10 3-15-4q-5-8-1-17z" fill="#b9733f" opacity=".92"/>
+<g fill="none" stroke="#dccaa8" stroke-width="1.1" stroke-linecap="round"><path d="M72 94q3-3 6 0M78 104q3-3 6 0M138 100q3-3 6 0M70 112q3-3 6 0M146 110q3-3 6 0"/></g>
+</svg>
+<div class="nk"><svg viewBox="0 0 240 180"><circle cx="146" cy="102" r="14" fill="#f1e6cf"/><path d="M133 104q3-20 10-38h16q-3 20 1 38z" fill="#f1e6cf"/><circle cx="151" cy="66" r="8" fill="#f1e6cf"/><path d="M135 98q-3-4 0-8q-2-4 2-8q-1-4 3-8" fill="none" stroke="#dccaa8" stroke-width="2" stroke-linecap="round"/></svg>
+<div class="nk2"><svg viewBox="0 0 240 180"><circle cx="151" cy="66" r="8" fill="#f1e6cf"/><path d="M143 66q5-22 13-38q4-6 10-3q4 4 2 9q-8 16-9 32z" fill="#f1e6cf"/><path d="M144 64q-1-4 2-8q0-4 3-7q0-4 3-7" fill="none" stroke="#dccaa8" stroke-width="2" stroke-linecap="round"/><path d="M155 44q-3 10-4 20" fill="none" stroke="#dccaa8" stroke-width="1.4" stroke-linecap="round" opacity=".7"/></svg>
+<div class="hd"><svg class="ear" viewBox="0 0 240 180"><path d="M157 26q-8-10-5-22q8 7 9 21z" fill="#c9b691"/><path d="M164 23q-3-13 4-21q6 9 0 21z" fill="#f1e6cf"/><path d="M165.5 20q-1-9 2.5-14" stroke="#dccaa8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path d="M153 5l-2-4M168 3l1-4" stroke="#7a6a58" stroke-width=".8"/><circle cx="150.5" cy="0" r="3" fill="#d9658a"/><circle cx="169.5" cy="-1.5" r="3.2" fill="#c8463a"/><circle cx="172.5" cy="2" r="2.4" fill="var(--gold)"/></svg>
+<svg class="jaw" viewBox="0 0 240 180"><path d="M170 40q10 3 19 1q3 3-1 6q-10 2-18-2z" fill="#dccaa8"/></svg>
+<svg viewBox="0 0 240 180"><path d="M154 30q1-11 14-11q9 0 15 6q4 4 9 6q4 3 1 8q-6 4-17 3q-13-1-19-6q-4-3-3-6z" fill="#f1e6cf"/><path d="M186 30q4 1 6 3" stroke="#dccaa8" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M188.5 33.5q1.5 1 1.5 2.5M180 39q6 1 12-1" stroke="#5d4a3a" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+<svg class="eye" viewBox="0 0 240 180"><ellipse cx="168.5" cy="29" rx="2.4" ry="2.6" fill="#1d1813"/><circle cx="169.3" cy="28" r=".8" fill="#fff"/><path d="M165.5 26.5l-1.5-1.5M167.5 25.8l-.6-1.8M169.8 25.8l.4-1.9" stroke="#1d1813" stroke-width=".8" stroke-linecap="round"/></svg></div></div></div>
+<svg class="grass" viewBox="0 0 240 180"><g fill="none" stroke-linecap="round" stroke-width="2.2"><path stroke="#8f8a4c" d="M198 160q-4-16-13-27M203 160q-1-19-6-34M208 160q1-21 0-37M213 160q3-19 9-32M218 160q5-14 15-23M205 160q-7-12-17-18"/><path stroke="#c2b46a" d="M201 160q-2-14-8-25M210 160q2-17 6-30M215 160q4-12 12-19"/></g></svg>
+</div><span id="loadT">Descargando el motor 3D…</span><span class="bar"><i></i></span></div>
 <script>
 /* arranque sin módulo: portada visible ya, versión texto y respaldo sin 3D */
 (()=>{const B=document.body,H=document.documentElement,q=new URLSearchParams(location.search),txt=document.getElementById('txt'),msg=document.getElementById('nomsg');
@@ -272,10 +330,13 @@ main().catch(e=>{console.error(e);goNo3D('error');});
 
 async function main(){
 if(window.NO3D)return;
+const step=async t=>{const e=document.getElementById('loadT');if(e)e.textContent=t;await new Promise(r=>{requestAnimationFrame(()=>setTimeout(r,0));setTimeout(r,120);});};
+await step('Esperando las tipografías…');
 /* ---------- fuentes ---------- */
 await new Promise(r=>{const l=$('#gf');if(l.sheet)return r();l.addEventListener('load',r);l.addEventListener('error',r);setTimeout(r,2000);});
 await Promise.race([Promise.all(['800 condensed 40px "Archivo"','500 20px "Chivo Mono"','400 20px "Archivo"'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
 
+await step('Levantando el búnker…');
 /* ---------- utilidades ---------- */
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
@@ -1660,6 +1721,7 @@ function stepDoor(now,dt){
 actEl.addEventListener('click',e=>{e.preventDefault();if(free)toggleDoor();});
 
 /* ---------- bucle ---------- */
+await step('Encendiendo los equipos…');
 let frame=0,lastWall=0,lastRack=0,swap=false,lastT=performance.now();
 renderer.setAnimationLoop(()=>{
   const now=performance.now(),T_=now/1000;
