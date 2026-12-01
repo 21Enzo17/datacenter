@@ -28,7 +28,9 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
 .top a,.top button{font:500 12px/1 var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;text-decoration:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .top a:hover,.top button:hover{border-color:var(--line2)}
 .top button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
-.top .snd,.top #helpBtn{display:inline-flex;align-items:center;gap:6px}
+.top .snd,.top #helpBtn,.top .clima{display:inline-flex;align-items:center;gap:6px}
+.top .clima svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.top .clima g{display:none}.top .clima[data-c="0"] .i0,.top .clima[data-c="1"] .i1,.top .clima[data-c="2"] .i2{display:inline}.top .clima:not([data-c="0"]) svg{color:var(--gold)}
 .top .snd[data-on="true"] svg{color:var(--gold)}
 .top .snd svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .top .snd .spk{fill:currentColor;stroke:none}.top .snd .off,.top .snd[data-on="false"] .on{display:none}.top .snd[data-on="false"] .off{display:inline}
@@ -128,7 +130,7 @@ body.help-on .dlg{display:grid}
 /* la portada se lee desde el primer cuadro: el aviso de carga es una píldora y la escena aparece con un fundido */
 #load{inset:auto auto calc(var(--gb) + 8px) 50%;transform:translateX(-50%);display:block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;white-space:nowrap}
 #c{transition:opacity .8s}body:not(.ready) #c{opacity:0}
-body:not(.ready) .rail,body:not(.ready) #walkBtn,body:not(.ready) #stopBtn{visibility:hidden}
+body:not(.ready) .rail,body:not(.ready) #walkBtn,body:not(.ready) #stopBtn,body:not(.ready) #climaBtn{visibility:hidden}
 body:not(.ready) #enterBtn,body:not(.ready) #autoBtn{opacity:.45;pointer-events:none}
 .hero .cue{transition:opacity .4s .7s}body:not(.ready) .hero .cue{opacity:0;transition:none}
 .hero .seek{margin:10px 0 0;padding-left:10px;border-left:2px solid var(--gold);font:500 13.5px/1.45 var(--sans);color:var(--fg)}
@@ -155,7 +157,7 @@ body.txt-on #txt{display:block;position:fixed;inset:0;z-index:8;overflow:auto;ba
 #txt .nomsg .btn{margin-left:6px;padding:8px 12px;font-size:13px}
 /* sin 3D: la portada y el texto pasan a ser una página común */
 html.no3d{scroll-snap-type:none;scrollbar-width:auto}html.no3d::-webkit-scrollbar{display:revert}
-body.no3d :is(#story,#c,#fade,#chap,.hud,.rail,.labels,.walkui,#load,#helpBtn,#stopBtn,#sndBtn,#walkBtn,#txtBtn,#enterBtn,#autoBtn,.brand,#txtClose,#txt .th),body.no3d .hero .cue{display:none!important}
+body.no3d :is(#story,#c,#fade,#chap,.hud,.rail,.labels,.walkui,#load,#helpBtn,#stopBtn,#sndBtn,#climaBtn,#walkBtn,#txtBtn,#enterBtn,#autoBtn,.brand,#txtClose,#txt .th),body.no3d .hero .cue{display:none!important}
 body.no3d .hero{display:block;position:relative;inset:auto;transform:none;width:auto;max-width:720px;margin:0 auto;padding:calc(var(--gt) + 56px) var(--gr) 0 var(--gx)}
 body.no3d .hero::before{display:none}
 body.no3d #txt{display:block}body.no3d #txt .wrap{padding-top:0}
@@ -182,7 +184,7 @@ body.locked .cross{display:block}
 .run[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
 @media (pointer:coarse){body.free-on .joy,body.free-on .run{display:block}}
 @media (max-width:640px){
- .brand p,.top .snd span,#helpBtn span{display:none}.top{gap:4px}.top a,.top button{padding:7px 9px;font-size:11px}
+ .brand p,.top .snd span,.top .clima span,#helpBtn span{display:none}.top{gap:4px}.top a,.top button{padding:7px 9px;font-size:11px}
  .brand{top:calc(var(--gt) + 40px)}body.hero-on .brand,body.free-on .brand{display:none}.brand h1{font-size:21px}
  .hero{top:auto;bottom:calc(var(--gb) + 6px);transform:none;right:var(--gr);width:auto}.hero::before{inset:-30% -16px -70px -16px;background:linear-gradient(to top,rgba(8,9,12,.92) 55%,rgba(8,9,12,0))}
  .hero img{width:58px;height:58px}.hero .id{gap:12px}.hero h1{font-size:42px}.hero .headline{font-size:13px;margin-top:10px}
@@ -205,7 +207,7 @@ body.locked .cross{display:block}
 <div id="fade"></div>
 <div id="chap" aria-hidden="true"><p>Capítulo 02</p><h2>Origen</h2><hr><small>2013 · 2020–2024</small></div>
 <div class="brand"><h1>Enzo <b>Meneghini</b></h1><p>portfolio</p></div>
-<nav class="top" aria-label="Accesos"><button type="button" id="helpBtn" aria-haspopup="dialog" title="Cómo se recorre (tecla H)"><i>?</i><span>Ayuda</span></button><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="txtBtn" aria-haspopup="dialog" title="Toda la trayectoria en texto (tecla T)">Texto</button><button type="button" id="sndBtn" class="snd" data-on="false" title="Activar sonido (tecla M)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.7a6 6 0 0 1 0 8.6"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg><span>Activar sonido</span></button><button type="button" id="walkBtn" aria-pressed="false" title="Caminar en primera persona (tecla C)">Caminar</button></nav>
+<nav class="top" aria-label="Accesos"><button type="button" id="helpBtn" aria-haspopup="dialog" title="Cómo se recorre (tecla H)"><i>?</i><span>Ayuda</span></button><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="txtBtn" aria-haspopup="dialog" title="Toda la trayectoria en texto (tecla T)">Texto</button><button type="button" id="climaBtn" class="clima" data-c="0"><svg viewBox="0 0 16 16" aria-hidden="true"><g class="i0"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></g><g class="i1"><path d="M13 9.6A5.5 5.5 0 1 1 6.4 3a4.4 4.4 0 0 0 6.6 6.6z"/></g><g class="i2"><path d="M4.6 10.4h7a2.6 2.6 0 0 0 .2-5.2 3.6 3.6 0 0 0-6.9.9 2.2 2.2 0 0 0-.3 4.3zM6 12.4l-.7 1.8M9 12.4l-.7 1.8M12 12.4l-.7 1.8"/></g></svg><span>Día</span></button><button type="button" id="sndBtn" class="snd" data-on="false" title="Activar sonido (tecla M)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.7a6 6 0 0 1 0 8.6"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg><span>Activar sonido</span></button><button type="button" id="walkBtn" aria-pressed="false" title="Caminar en primera persona (tecla C)">Caminar</button></nav>
 <section class="hero" id="hero" aria-label="Presentación">
 <div class="id"><img src="me.webp" alt="Foto de Enzo Meneghini" width="86" height="86"><div><p class="k">01 · Veredicto</p><h1>Enzo Meneghini</h1></div></div>
 <p class="headline">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p>
@@ -221,7 +223,7 @@ body.locked .cross{display:block}
 <div class="walkui" id="walkui"><p class="walkhint" id="walkhint" aria-live="polite"></p><div class="cross"></div><button type="button" class="act" id="actBtn" tabindex="-1"><kbd>E</kbd><span>Abrir puerta</span></button><div class="readout" id="readout" aria-live="polite"><b></b><span></span></div><div class="joy" id="joy" aria-label="Joystick para caminar"><div class="knob" id="knob"></div></div><button type="button" class="run" id="runBtn" aria-pressed="false">Correr</button></div>
 <div id="area" aria-live="polite"></div>
 <div class="dlg" id="morebox" role="dialog" aria-modal="true" aria-labelledby="moreT"><div><p class="k" id="moreK"></p><h2 id="moreT"></h2><p class="sub" id="moreS"></p><ul id="moreL"></ul><button type="button" class="btn primary" id="moreOk">Volver al recorrido</button></div></div>
-<div class="dlg" id="helpbox" role="dialog" aria-modal="true" aria-labelledby="helpT"><div><p class="k">Cómo se recorre</p><h2 id="helpT">Ayuda</h2><dl><dt>Avanzar</dt><dd><span class="pc">Rueda del mouse, flechas o la barra de abajo. Cada paso es un capítulo.</span><span class="tc">Deslizá hacia arriba para avanzar. Los puntos del costado saltan a un capítulo.</span></dd><dt>Mirar</dt><dd>Arrastrá para mirar alrededor. Al avanzar, la cámara se recentra.</dd><dt class="pc">Caminar</dt><dd class="pc">C o el botón Caminar: WASD para moverte, mouse para mirar, Shift corre, E abre el “Leer más” de la sala (o la puerta, si estás al lado) y Esc vuelve al recorrido.</dd><dt>Solo</dt><dd>“Ver en 1 minuto” pasa los capítulos sin tocar nada. Cualquier gesto lo frena.</dd><dt>Sonido</dt><dd>M o el botón del parlante. Arranca apagado.</dd></dl><button type="button" class="btn primary" id="helpOk">Entendido</button></div></div>
+<div class="dlg" id="helpbox" role="dialog" aria-modal="true" aria-labelledby="helpT"><div><p class="k">Cómo se recorre</p><h2 id="helpT">Ayuda</h2><dl><dt>Avanzar</dt><dd><span class="pc">Rueda del mouse, flechas o la barra de abajo. Cada paso es un capítulo.</span><span class="tc">Deslizá hacia arriba para avanzar. Los puntos del costado saltan a un capítulo.</span></dd><dt>Mirar</dt><dd>Arrastrá para mirar alrededor. Al avanzar, la cámara se recentra.</dd><dt class="pc">Caminar</dt><dd class="pc">C o el botón Caminar: WASD para moverte, mouse para mirar, Shift corre, E abre el “Leer más” de la sala (o la puerta, si estás al lado) y Esc vuelve al recorrido.</dd><dt>Solo</dt><dd>“Ver en 1 minuto” pasa los capítulos sin tocar nada. Cualquier gesto lo frena.</dd><dt>Sonido</dt><dd>M o el botón del parlante. Arranca apagado.</dd><dt>Clima</dt><dd>N o el botón del clima: día, noche con estrellas o tormenta. Arranca de día y no cambia solo.</dd></dl><button type="button" class="btn primary" id="helpOk">Entendido</button></div></div>
 <article id="txt" aria-labelledby="txtT"><div class="wrap"><button type="button" class="btn" id="txtClose">Volver al recorrido ✕</button><header class="th"><p class="k">Versión en texto</p><h2 id="txtT">Enzo Meneghini</h2><p class="hl">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p></header><p class="nomsg" id="nomsg" hidden></p><section data-k="origen"><p class="k">02 · 2013 · 2020–2024</p><h2>Origen</h2><p class="fact">Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi</p><h3>Tecnicatura y freelance</h3><p class="sub">Clientes bajo NDA: no se nombran.</p><ul><li>Tecnicatura en Hardware de PC y Redes, Universidad Nacional de Catamarca (2013).</li><li>De 2020 a 2024, como proveedor independiente: diseño, instalación y mantenimiento de redes y cableado estructurado para más de 25 clientes, incluidos trabajos como contratista de una empresa del sector eléctrico.</li><li>Armado de racks e instalación de equipamiento MikroTik, Cisco y UniFi en oficinas.</li><li>Problemas de interferencia y rendimiento causados por cableado deficiente, resueltos en el lugar.</li><li>DNS, dominios y certificados TLS para clientes; cambios de firewall con plan de vuelta atrás y verificación posterior.</li></ul></section><section data-k="base"><p class="k">03 · 2022–2024</p><h2>Base de desarrollo</h2><p class="fact">Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI</p><h3>Formación y primer puesto</h3><ul><li>Analista Programador Universitario, Universidad Nacional de Jujuy (2022–2024), promedio 8,35.</li><li>Fullstack Developer Jr. en Agua Potable de Jujuy (ago–dic 2024): migración de sistemas heredados de GeneXus a Java y Angular, con impacto directo en la facturación de más de 100.000 habitantes.</li><li>En enero de 2025, ascenso interno a Encargado de Infraestructura TI.</li><li>Lo que quedó del desarrollo en la infraestructura: despliegue automático al hacer merge a main, scripts en Bash y Python, y procedimientos documentados.</li></ul></section><section data-k="agua"><p class="k">04 · 2025 – abr 2026</p><h2>Agua Potable de Jujuy</h2><p class="fact">Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4</p><h3>Encargado de Infraestructura TI</h3><p class="sub">ene 2025 – abr 2026 · organismo público</p><ul><li>Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad, atacando las causas en la red y en el cableado.</li><li>−90% en la factura de conectividad entre sedes. Una sucursal dependía de una fibra exclusiva cara, con muy poca velocidad y atada al internet de la sede central: le contraté su propia conexión.</li><li>VPN entre sedes: al principio todas usaban L2TP con IPsec. En el enlace que más estabilidad necesitaba los cortes eran frecuentes, así que lo pasé a WireGuard.</li><li>Más de 15 servidores físicos y virtuales sobre Proxmox VE y Windows Server, con soporte N3 de red y bases de datos.</li><li>Seguridad: segmentación por VLANs, cierre de puertos verificado desde afuera, equipos y sistemas actualizados y contraseñas únicas con gestor.</li><li>Gestión: equipo de 4 personas, contratistas en el recableado de dos edificios de más de 100 usuarios, compras y proveedores del área, plan de backups y de recuperación ante desastres, inventario con GLPI.</li></ul></section><section data-k="escala"><p class="k">05 · oct 2025 – abr 2026</p><h2>Escala · Accenture</h2><p class="fact">Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participé en la migración de 1.500 equipos · unas 2.000 personas</p><h3>Support Engineer, Site Lead</h3><p class="sub">oct 2025 – abr 2026, en paralelo a Agua Potable</p><ul><li>Soporte presencial en un sitio minero para Accenture, en rotaciones de 14 días.</li><li>A cargo de un equipo de 4 técnicos, con el relevo coordinado con el equipo entrante para que el servicio no se corte.</li><li>Participé en la migración de 1.500 equipos al sistema operativo homologado del cliente, dando soporte a unas 2.000 personas.</li><li>Incidentes de hardware, software y red resueltos en el momento junto al equipo de IT local.</li><li>Gestión de dispositivos con Intune, identidades en Entra ID y tickets en ServiceNow; cableado y montaje de switches en el sitio.</li></ul></section><section data-k="canal4"><p class="k">06 · abr – ago 2026</p><h2>Canal 4 · NOC</h2><p class="fact">Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio</p><h3>Especialista de Redes, NOC</h3><p class="sub">abr – ago 2026</p><ul><li>Operación 24/7 de la red FTTH de más de 50.000 abonados y de su data center.</li><li>Participé en la migración a dual stack IPv4/IPv6 con ruteo dinámico (BGP y OSPF), con una disponibilidad cercana al 99%.</li><li>Provisión y diagnóstico de abonados sobre OLTs y ONTs; monitoreo con Grafana y Prometheus.</li><li>Incidentes críticos resueltos en 10 minutos de promedio y reuniones técnicas en inglés con equipos internacionales.</li><li>Central telefónica VoIP, DNS y certificados TLS; solicitudes en Jira y procedimientos documentados.</li></ul></section><section data-k="bexca"><p class="k">07 · desde sep 2026</p><h2>Taller BEXCA</h2><p class="fact">Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests</p><h3>Mi empresa</h3><p class="sub">desde sep 2026</p><ul><li>Diseño e instalación de la red de 3 oficinas de más de 20 puestos cada una: cableado estructurado, racks, switching y Wi-Fi UniFi, con técnicos contratados por obra.</li><li>Proyectos de punta a punta, desde el relevamiento hasta la puesta en marcha.</li><li>Consultoría para Agua Potable (nov 2026): el acceso a escritorios remotos se caía por un desfase horario que rompía Kerberos; corregí la sincronización NTP del dominio y el acceso volvió.</li><li>Servidores domésticos con videovigilancia sobre Frigate.</li><li>isitmyisp: software open source que distingue si la falla es de la red interna, del router o del ISP y arma un informe con evidencia. 5 versiones publicadas y 277 tests.</li></ul></section><section data-k="mirador"><p class="k">08 · hoy</p><h2>Ventanal · Contacto</h2><p class="fact">Busco mi próximo puesto en redes e infraestructura IT · <a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam</p><h3>Lo que busco y lo que estudio</h3><ul><li>Busco mi próximo puesto en redes e infraestructura IT: operación de redes, NOC o infraestructura y soporte.</li><li>Beca NetDreamTeam: CCNA y CCNP, en curso.</li><li>Lightera (ex Furukawa): FCP Fibras Ópticas, y DCS Base y DCS Lab de cableado estructurado (2026).</li><li>Inglés C1: reuniones técnicas con equipos internacionales.</li><li>Jujuy, Argentina.</li></ul></section><p class="links"><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV (PDF)</a> · <a href="https://www.enzo-meneghini.com/cv/en.pdf" target="_blank" rel="noopener" hreflang="en" lang="en">Resume in English (PDF)</a> · <a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a></p></div></article>
 <div id="load" role="status">Armando el recorrido 3D…</div>
 <script>
@@ -306,16 +308,18 @@ composer.addPass(bloom);composer.addPass(new OutputPass());
 /* ---------- cielo y luz ---------- */
 const SUN_DIR=V3(-.38,.4,.83).normalize();
 const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-uniforms:{zen:{value:new THREE.Color(0x2b3d78)},mid:{value:new THREE.Color(0x8c88b4)},hor:{value:new THREE.Color(0xcaa6ab)},horS:{value:new THREE.Color(0xf2b07a)},low:{value:new THREE.Color(0x8a6a62)},sun:{value:SUN_DIR}},
+uniforms:{zen:{value:new THREE.Color(0x2b3d78)},mid:{value:new THREE.Color(0x8c88b4)},hor:{value:new THREE.Color(0xcaa6ab)},horS:{value:new THREE.Color(0xf2b07a)},low:{value:new THREE.Color(0x8a6a62)},sun:{value:SUN_DIR},uSun:{value:1},uMoon:{value:0},uFl:{value:0}},
 vertexShader:`varying vec3 vD;
 void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-fragmentShader:`uniform vec3 zen;uniform vec3 mid;uniform vec3 hor;uniform vec3 horS;uniform vec3 low;uniform vec3 sun;varying vec3 vD;
+fragmentShader:`uniform vec3 zen;uniform vec3 mid;uniform vec3 hor;uniform vec3 horS;uniform vec3 low;uniform vec3 sun;uniform float uSun,uMoon,uFl;varying vec3 vD;
 void main(){vec3 d=normalize(vD);float h=d.y;vec3 c;
 float sd=dot(normalize(vec3(d.x,0.,d.z)+1e-5),normalize(vec3(sun.x,0.,sun.z)));vec3 H=mix(hor,horS,smoothstep(-.1,1.,sd));
 if(h>=0.){c=mix(H,mid,smoothstep(0.,.3,h));c=mix(c,zen,smoothstep(.25,.85,h));c+=vec3(.16,.06,.08)*exp(-pow((h-.07)/.05,2.))*(1.-smoothstep(-.3,.5,sd));}
 else{c=mix(H,low,1.-smoothstep(-.15,0.,h));}
 float s=max(dot(d,sun),0.);
-c+=vec3(1.,.78,.5)*(pow(s,900.)*6.+pow(s,24.)*.5+pow(s,4.)*.18);
+c+=uSun*vec3(1.,.78,.5)*(pow(s,900.)*6.+pow(s,24.)*.5+pow(s,4.)*.18);
+c+=uMoon*vec3(.78,.84,1.)*(smoothstep(.99972,.99982,s)*2.2+pow(s,300.)*.25+pow(s,18.)*.05);
+c=mix(c,vec3(.72,.77,.92),uFl*(.3+.45*smoothstep(-.05,.6,h)));
 gl_FragColor=vec4(c,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
@@ -323,7 +327,7 @@ gl_FragColor=vec4(c,1.);
 const sky=new THREE.Mesh(new THREE.SphereGeometry(900,32,16),skyMat);sky.frustumCulled=false;sky.renderOrder=-1;scene.add(sky);
 const pmrem=new THREE.PMREMGenerator(renderer);
 const envScene=new THREE.Scene();envScene.add(new THREE.Mesh(sky.geometry,skyMat));
-scene.environment=pmrem.fromScene(envScene,.02,1,1000).texture;
+let envRT=pmrem.fromScene(envScene,.02,1,1000);scene.environment=envRT.texture;
 const SUN0=2.8,HEMI0=.45,ENV0=.5;scene.environmentIntensity=ENV0;
 const sun=new THREE.DirectionalLight(0xffb27a,SUN0);
 sun.target.position.set(0,0,-45);sun.position.copy(sun.target.position).addScaledVector(SUN_DIR,160);
@@ -938,10 +942,11 @@ let tg;{const NX=300,NZ=280,wp=u=>u*(.25+.75*Math.pow(Math.abs(u),1.5)),pos=[],i
 const terrain=new THREE.Mesh(tg,terrMat);terrain.receiveShadow=true;scene.add(terrain);
 /* paredón: cara casi vertical con el hueco del ventanal */
 const HOLE=[-64.7,-45.3,3.2,12.5];
-const rockMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:false});
+const rockMat=new THREE.MeshLambertMaterial({vertexColors:true,flatShading:false}),FILL={value:1};
 /* grano de roca en el fragmento: de cerca el paredón tiene vetas y fisuras sin sumar polígonos */
-rockMat.onBeforeCompile=sh=>{terrMat.onBeforeCompile(sh);
+rockMat.onBeforeCompile=sh=>{terrMat.onBeforeCompile(sh);sh.uniforms.uFill=FILL;
   sh.fragmentShader=sh.fragmentShader.replace('float h1(float n){return fract(sin(n*127.1)*43758.5453);}',`float h1(float n){return fract(sin(n*127.1)*43758.5453);}
+uniform float uFill;
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
@@ -950,7 +955,7 @@ float vn3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
   {vec3 q=vWp;float g=.5*vn3(q*vec3(.45,.8,.45))+.3*vn3(q*vec3(1.3,2.1,1.3)+7.)+.2*vn3(q*vec3(3.6,5.,3.6)+3.);
    float v=vn3(q*vec3(1.6,.18,1.6)+11.);
    diffuseColor.rgb*=(.7+.55*g)*(.86+.24*v);}`)
-   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n  totalEmissiveRadiance+=diffuseColor.rgb*.3; // relleno: el sol rasante no deja manchas negras');};
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n  totalEmissiveRadiance+=diffuseColor.rgb*.3*uFill; // relleno: el sol rasante no deja manchas negras');};
 function pdisp(y,z){const hz=Math.max(0,HOLE[0]-z,z-HOLE[1]),hy=Math.max(0,HOLE[2]-y,y-HOLE[3]),hd=Math.hypot(hz,hy),hdA=hd,near=smooth(.6,4.5,hdA),amp=1+1.4*smooth(40,300,Math.abs(z+50));
   const rk=2.6*fbm(y*.06+3,z*.06+1)+1.1*fbm(y*.25+1,z*.25+4),fl=1.7*fbm(z*.09+2,y*.012)*Math.pow(Math.abs(Math.sin(z*.37+5*fbm(y*.015+5,z*.03))),.8),fr=(y+5*fbm(z*.02,7.1))/9,ld=.35*smooth(.75,.95,fr-Math.floor(fr));
   return 2.25+near*(rk+fl+ld)*amp+smooth(4,40,hdA)*(8*fbm(z*.022+4,y*.011+1)+5*smooth(.45,.75,fbm(z*.05+9,y*.03)))+Math.max(0,-72-y)*.32+Math.max(0,-28-y)*.08;}
@@ -1021,7 +1026,7 @@ for(let i=0;i<18;i++){const low=i<12,w=low?30+wr()*42:46+wr()*50;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex[i%3],color:low?0xf6e6de:0xfaf0ea,transparent:true,opacity:0,depthWrite:false}));
   s.scale.set(w,w*(.26+wr()*.12),1);s.position.set(low?-34-wr()*46:-48-wr()*36,low?-56+wr()*36:34+wr()*34,0);
   s.userData={z0:wr()*WZL,v:2.4+wr()*2.8,a:low?.32+wr()*.24:.2+wr()*.16,ph:wr()*6.28};wind.add(s);CLOUDS.push(s);}
-const WU={uT:{value:0},uPx:{value:400}};
+const WU={uT:{value:0},uPx:{value:400},uDay:{value:1}};
 {const ND=1500,p=new Float32Array(ND*3),sd=new Float32Array(ND*4);
   for(let i=0;i<ND;i++){p.set([-21-wr()*86,-48+wr()*100,WZ0+wr()*WZL],i*3);sd.set([wr(),wr(),wr(),wr()],i*4);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('seed',new THREE.BufferAttribute(sd,4));
@@ -1032,7 +1037,7 @@ const WU={uT:{value:0},uPx:{value:400}};
       vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
       gl_PointSize=clamp((.06+.12*seed.w)*projectionMatrix[1][1]*uPx/-mv.z,1.,3.5);
       vA=(.3+.45*seed.y)*smoothstep(${WZ0}.,${WZ0+35}.,p.z)*smoothstep(${WZ0+WZL}.,${WZ0+WZL-35}.,p.z)*smoothstep(6.,26.,-mv.z);}`,
-    fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.88,.74,.56,.8*vA*smoothstep(.5,.05,d));}`}));
+    fragmentShader:`uniform float uDay;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(.88,.74,.56,.8*vA*uDay*smoothstep(.5,.05,d));}`}));
   dust.frustumCulled=false;wind.add(dust);}
 {const NS=80,p=new Float32Array(NS*6),ax=new Float32Array(NS*6);
   for(let i=0;i<NS;i++){const x=-24-wr()*72,y=-44+wr()*92,z=WZ0+wr()*WZL,a=wr(),L=6+wr()*14;p.set([x,y,z,x,y,z],i*6);ax.set([0,a,L,1,a,L],i*6);}
@@ -1044,7 +1049,7 @@ const WU={uT:{value:0},uPx:{value:400}};
       vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
       float gate=smoothstep(.55,.9,sin(uT*.35+aux.y*31.));
       vA=.15*(1.-aux.x)*gate*smoothstep(${WZ0}.,${WZ0+35}.,z)*smoothstep(${WZ0+WZL}.,${WZ0+WZL-35}.,z)*smoothstep(8.,30.,-mv.z);}`,
-    fragmentShader:`varying float vA;void main(){gl_FragColor=vec4(1.,.95,.88,vA);}`}));
+    fragmentShader:`uniform float uDay;varying float vA;void main(){gl_FragColor=vec4(1.,.95,.88,vA*uDay);}`}));
   gust.frustumCulled=false;wind.add(gust);}
 /* cóndores planeando frente al paredón */
 const condorG=(()=>{const R=[[.1,.62],[.17,.36],[.5,.33],[1,.28],[1.36,.22],[1.52,.14],[1.4,.08],[1.56,.02],[1.38,-.03],[1.5,-.1],[1.3,-.12],[.9,-.24],[.4,-.29],[.2,-.33],[.22,-.62],[0,-.68]];
@@ -1055,10 +1060,95 @@ const condorM=new THREE.MeshLambertMaterial({color:0x1d1a18,side:THREE.DoubleSid
 const CONDORS=[[-27,19,-53,9,26,0],[-72,44,-34,36,54,2.4]].map(([x,y,z,r,T,ph],k)=>{const m=new THREE.Mesh(condorG,condorM);m.castShadow=true;m.rotation.order='YXZ';m.userData={x,y,z,r,T,ph,d:k?-1:1};wind.add(m);return m;});
 function stepWind(T){WU.uT.value=T;WU.uPx.value=renderer.domElement.height/2;
   for(const c of CLOUDS){const u=c.userData,z=(u.z0+T*u.v)%WZL;c.position.z=WZ0+z;
-    c.material.opacity=u.a*smooth(0,45,z)*smooth(WZL,WZL-45,z);c.material.rotation=.04*Math.sin(T*.05+u.ph);}
+    if(u.y0===undefined){u.y0=c.position.y;u.c0=c.material.color.clone();}
+    c.material.opacity=Math.min(.9,u.a*CL.ca)*smooth(0,45,z)*smooth(WZL,WZL-45,z);c.position.y=u.y0+(u.y0>0?CL.cy:0);
+    {const w=CL.w,q=CLP[1].cl,r=CLP[2].cl;c.material.color.setRGB(u.c0.r*w[0]+q.r*w[1]+r.r*w[2],u.c0.g*w[0]+q.g*w[1]+r.g*w[2],u.c0.b*w[0]+q.b*w[1]+r.b*w[2]);}c.material.rotation=.04*Math.sin(T*.05+u.ph);}
   for(const m of CONDORS){const u=m.userData,a=u.ph+u.d*T*2*PI/u.T;
     m.position.set(u.x+u.r*Math.cos(a),u.y+2.5*Math.sin(a*2+u.ph),u.z+u.r*Math.sin(a));
     m.rotation.set(0,Math.atan2(-u.d*Math.sin(a),u.d*Math.cos(a)),u.d*.32+.05*Math.sin(T*1.3+u.ph));}}
+
+/* ---------- clima: día, noche y tormenta ----------
+   Es un juguete aparte: arranca siempre de día (lo de siempre), no sigue la hora ni el pronóstico
+   y el recorrido no lo cambia solo. No suma luces: mueve las que ya hay. */
+const C3=h=>new THREE.Color(h);
+const CLP=[
+ {zen:C3(0x2b3d78),mid:C3(0x8c88b4),hor:C3(0xcaa6ab),horS:C3(0xf2b07a),low:C3(0x8a6a62),fog:C3(0xcaa6ab),fd:FOGD,sunC:C3(0xffb27a),sun:SUN0,
+  hemiS:C3(0x9fb0e0),hemiG:C3(0x6e4a33),hemi:HEMI0,env:ENV0,cl:C3(0xf6e6de),ca:1,cy:0,uSun:1,uMoon:0,star:0,rain:0},
+ {zen:C3(0x02040b),mid:C3(0x08102a),hor:C3(0x1b2240),horS:C3(0x232a4a),low:C3(0x0c0e16),fog:C3(0x151b31),fd:.0011,sunC:C3(0x9db4e8),sun:.32,
+  hemiS:C3(0x4a5a90),hemiG:C3(0x1c1a22),hemi:.3,env:.2,cl:C3(0x2c344a),ca:.7,cy:0,uSun:0,uMoon:1,star:1,rain:0},
+ {zen:C3(0x23272f),mid:C3(0x3d434d),hor:C3(0x5c6168),horS:C3(0x60646b),low:C3(0x34343a),fog:C3(0x50565e),fd:.0024,sunC:C3(0xb8c4d4),sun:.45,
+  hemiS:C3(0x8994a8),hemiG:C3(0x3a3631),hemi:.5,env:.28,cl:C3(0x5d6370),ca:2.3,cy:-16,uSun:0,uMoon:0,star:0,rain:1}];
+const CLN=['Día','Noche','Tormenta'];
+const CL={i:0,w:[1,0,0],ca:1,cy:0,fl:0,f0:-1e9,fk:1,nf:0,env:false,thu:[]};
+function clC(o,k){o.setRGB(0,0,0);for(let j=0;j<3;j++){const c=CLP[j][k],x=CL.w[j];if(x){o.r+=c.r*x;o.g+=c.g*x;o.b+=c.b*x;}}return o;}
+function clN(k){let v=0;for(let j=0;j<3;j++)v+=CLP[j][k]*CL.w[j];return v;}
+// estrellas: un domo lejano (más allá de los cordones de bruma, que las tapan) con una franja de Vía Láctea
+const STARU={uN:{value:0},uT:{value:0},uPx:{value:1}};
+const stars=(()=>{let sd=91;const r=()=>(sd=sd*16807%2147483647)/2147483647;const P=[],A=[];
+  for(let i=0;i<1500;i++){const y=-.04+r()*1.04,a=r()*PI*2,h=Math.sqrt(1-y*y);P.push(h*Math.cos(a),y,h*Math.sin(a));A.push(Math.pow(r(),3));}
+  const n=V3(.35,.55,.76).normalize(),u=V3(0,1,0).cross(n).normalize(),v=n.clone().cross(u);
+  for(let i=0;i<1100;i++){const a=r()*PI*2,g=(r()+r()+r()-1.5)*.09,p=u.clone().multiplyScalar(Math.cos(a)).addScaledVector(v,Math.sin(a)).addScaledVector(n,g).normalize();
+    if(p.y<-.03)continue;P.push(p.x,p.y,p.z);A.push(Math.pow(r(),5)*.7);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('a',new THREE.Float32BufferAttribute(A,1));
+  const m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:STARU,transparent:true,depthWrite:false,fog:false,
+    vertexShader:`uniform float uN,uT,uPx;attribute float a;varying float vA;
+    void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position*3200.,1.);
+      float tw=.78+.22*sin(uT*(1.1+a*2.7)+position.x*91.+position.z*37.);
+      vA=uN*(.22+.78*a)*tw*smoothstep(-.03,.14,position.y);gl_PointSize=(1.1+1.9*a)*uPx;}`,
+    fragmentShader:`varying float vA;void main(){vec2 q=gl_PointCoord-.5;float d=dot(q,q);if(d>.25)discard;
+      gl_FragColor=vec4(vec3(.86,.9,1.)*1.25,vA*(1.-d*3.4));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`}));
+  m.frustumCulled=false;m.renderOrder=-.5;m.visible=false;sky.add(m);return m;})();
+// lluvia: gotas en una caja que acompaña a la cámara; nunca adentro del búnker
+const RAINU={uT:{value:0},uCam:{value:V3()},uS:{value:0},uFl:{value:0}},RAIN_N=2600;
+const rain=(()=>{let sd=7;const r=()=>(sd=sd*16807%2147483647)/2147483647;const S=new Float32Array(RAIN_N*8),E=new Float32Array(RAIN_N*2),Z=new Float32Array(RAIN_N*6);
+  for(let i=0;i<RAIN_N;i++){const a=[r(),r(),r(),r()];S.set(a,i*8);S.set(a,i*8+4);E[i*2+1]=1;}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Z,3));g.setAttribute('seed',new THREE.BufferAttribute(S,4));g.setAttribute('e',new THREE.BufferAttribute(E,1));
+  const m=new THREE.LineSegments(g,new THREE.ShaderMaterial({uniforms:RAINU,transparent:true,depthWrite:false,fog:false,
+    vertexShader:`uniform float uT;uniform vec3 uCam;attribute vec4 seed;attribute float e;varying vec3 vW;varying float vF;
+    void main(){const vec3 B=vec3(46.,30.,46.);vec3 vel=vec3(3.2,-(15.+7.*seed.w),1.1);vec3 o=uCam-B*.5;
+      vec3 p=o+mod(seed.xyz*B+vel*uT-o,B);p+=vel*e*.05;vW=p;
+      vec3 dd=(p-uCam)/(B*.5);vF=1.-smoothstep(.55,1.,max(length(dd.xz),abs(dd.y)));
+      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+    fragmentShader:`uniform float uS,uFl;varying vec3 vW;varying float vF;
+    void main(){float gx=-14.;if(vW.z>${VA.z0}.&&vW.z<${VA.z1}.)gx=${VCX.toFixed(3)}-sqrt(max(0.,${(VR*VR).toFixed(3)}-pow(vW.z-(${VCZ.toFixed(3)}),2.)));
+      if(vW.x>gx&&vW.x<16.&&vW.z>-66.&&vW.z<2.&&vW.y<13.)discard;
+      gl_FragColor=vec4(vec3(.72,.77,.84)*(1.+2.5*uFl),uS*.5*vF);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`}));
+  m.frustumCulled=false;m.visible=false;scene.add(m);return m;})();
+const clBtn=$('#climaBtn');
+function clUI(){clBtn.dataset.c=CL.i;clBtn.lastChild.textContent=CLN[CL.i];const nx=CLN[(CL.i+1)%3].toLowerCase();
+  clBtn.setAttribute('aria-label','Clima: '+CLN[CL.i].toLowerCase()+'. Cambiar a '+nx);clBtn.title='Clima: '+CLN[CL.i].toLowerCase()+' · cambiar a '+nx+' (tecla N)';}
+function setClima(i){CL.i=(i+3)%3;CL.nf=performance.now()+2500+Math.random()*2500;if(RM)CL.w=[0,1,2].map(j=>j===CL.i?1:0);clUI();}
+clBtn.onclick=()=>setClima(CL.i+1);clUI();window._clima=setClima;
+function thunder(k){const c=SND.ctx;if(!c||!SND.on||c.state!=='running')return;const t=c.currentTime+.5+Math.random()*1.7;
+  if(!SND.brown)SND.brown=noiseBuf(c,4,true);
+  const x=c.createBufferSource();x.buffer=SND.brown;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(420,t);lp.frequency.exponentialRampToValueAtTime(70,t+2.6);
+  const g=c.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(1.6*k,t+.09);g.gain.exponentialRampToValueAtTime(.5*k,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+3.4);
+  x.connect(lp).connect(g).connect(SND.master);x.start(t,Math.random()*.4,3.5);}
+function rainSnd(inside,t){const v=CL.w[2]*(inside?.05:.28);if(!SND.rainG){if(v<.005)return;const c=SND.ctx,x=c.createBufferSource();x.buffer=SND.white;x.loop=true;
+    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;
+    SND.rainG=c.createGain();SND.rainG.gain.value=0;x.connect(hp).connect(lp).connect(SND.rainG).connect(SND.master);x.start();}
+  SND.rainG.gain.setTargetAtTime(v,t,.8);}
+const _cc=C3(0);
+function stepClima(now,dt){const w=CL.w,k=RM?1:dt/1.6;let moved=false;
+  for(let j=0;j<3;j++){const tg=j===CL.i?1:0,d=tg-w[j];if(d){w[j]+=Math.max(-k,Math.min(k,d));if(Math.abs(tg-w[j])<1e-4)w[j]=tg;moved=true;}}
+  // relámpagos: solo con la tormenta ya armada y sin "reducir movimiento"
+  if(w[2]>.85&&!RM&&!document.hidden&&now>CL.nf){CL.f0=now;CL.fk=.55+Math.random()*.45;CL.nf=now+5000+Math.random()*9000;thunder(CL.fk);}
+  const t=(now-CL.f0)/1000,fl=w[2]<.5||t<0||t>.9?0:CL.fk*(t<.06?1:t<.12?.18:t<.2?.75:.75*Math.exp(-(t-.2)*7));
+  if(!moved&&fl===CL.fl&&!CL.fl){if(CL.env){CL.env=false;skyMat.uniforms.uFl.value=0;const o=envRT;envRT=pmrem.fromScene(envScene,.02,1,1000);scene.environment=envRT.texture;o.dispose();}}
+  else{CL.fl=fl;if(moved)CL.env=true;const U=skyMat.uniforms;
+    for(const n of['zen','mid','hor','horS','low'])clC(U[n].value,n);clC(scene.fog.color,'fog');scene.fog.density=clN('fd');
+    clC(sun.color,'sunC');sun.intensity=clN('sun')+fl*.6;clC(hemi.color,'hemiS');clC(hemi.groundColor,'hemiG');hemi.intensity=clN('hemi')+fl*2.4;
+    scene.environmentIntensity=clN('env')+fl*.5;U.uSun.value=clN('uSun');U.uMoon.value=clN('uMoon');U.uFl.value=fl;RAINU.uFl.value=fl;
+    CL.ca=clN('ca');CL.cy=clN('cy');WU.uDay.value=CL.w[0]+.12*CL.w[1]+.3*CL.w[2];FILL.value=CL.w[0]+.16*CL.w[1]+.42*CL.w[2]+fl*1.6;STARU.uN.value=clN('star');RAINU.uS.value=clN('rain');}
+  stars.visible=STARU.uN.value>.005;rain.visible=RAINU.uS.value>.005;
+  if(stars.visible){STARU.uT.value=RM?0:now/1000;STARU.uPx.value=renderer.getPixelRatio();}
+  if(rain.visible){RAINU.uT.value=RM?0:now/1000;RAINU.uCam.value.copy(camera.position);rain.geometry.setDrawRange(0,(qLvl>=3?RAIN_N/4:qLvl>=2?RAIN_N/2:RAIN_N)*2);}}
 
 /* ---------- fibra ---------- */
 const PTS=[[0,0,14],[0,0,-4],[0,0,-12.5],[0,0,-18.5],[0,0.25,-18.5],[0,2.5,-23.45],[0,2.5,-24],[0,2.5,-40],[0,5,-46],[0,5,-46.45],[1.7,5,-46.45],[1.9,5.25,-46.45],[5.95,8,-46.45],[8.4,8,-46.45],[8.4,8,-57.4],[12.6,8,-57.4],[12.6,8,-63.5]].map(([x,y,z])=>V3(x,y+.04,z));
@@ -1516,7 +1606,7 @@ function stepSound(now){if(!SND.ctx||!SND.on||now-SND.t<100)return;SND.t=now;
   const k=.38*(.45+.55*gust);
   SND.wind.gain.setTargetAtTime(w*k,t,.4);SND.wlp.frequency.setTargetAtTime(lp,t,.4);
   SND.wg.gain.setTargetAtTime(.15+1.1*(gust-.5),t,.5);SND.whi.frequency.setTargetAtTime(650+600*gust+60*Math.sin(T*2.3),t,.3);
-  SND.hum.gain.setTargetAtTime(h*.5,t,.6);}
+  SND.hum.gain.setTargetAtTime(h*.5,t,.6);rainSnd(inside,t);}
 
 /* ---------- puerta del datacenter ---------- */
 // con E (o tocando el aviso) se corre sobre el riel: soplido de aire, motor y un tope suave. Se cierra sola
@@ -1568,7 +1658,7 @@ renderer.setAnimationLoop(()=>{
   if(now-lastRack>500){lastRack=now;swap=!swap;M.rackA.emissiveMap=swap?tLB:tLA;M.rackB.emissiveMap=swap?tLA:tLB;}
   const d=new Date();hM.rotation.z=-(d.getMinutes()+d.getSeconds()/60)/60*PI*2;hH.rotation.z=-((d.getHours()%12)+d.getMinutes()/60)/12*PI*2;
   if(now-lastWall>1000){lastWall=now;redraw(wallMesh);}
-  stepRead(now);stepSound(now);stepDoor(now,dt);
+  stepRead(now);stepSound(now);stepDoor(now,dt);stepClima(now,dt);
   SUNIN.value=LAYER.roof.visible?0:1;
   composer.render();
   if(LABS.length)updLabels();
@@ -1597,6 +1687,7 @@ addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(moreOn){if(k==='escape'||(free&&k==='e'&&!e.repeat)){setMore(false);e.preventDefault();if(free&&!W.noLock)lockMouse();}return;}
   if(free&&k===' '){e.preventDefault();return;} // en modo libre Espacio no hace nada (no vuelve al recorrido)
   if((k==='h'||k==='?')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){setHelp(true);return;}
+  if(k==='n'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){setClima(CL.i+1);return;}
   if(k==='c'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!TOUCH){free?exitWalk():enterWalk();return;}
   if(e.target.closest&&e.target.closest('a,button')&&(k===' '||k==='enter'))return;
   if(free){if(k==='escape'){if(!W.locked&&performance.now()-W.unlockT>400)exitWalk();return;}
