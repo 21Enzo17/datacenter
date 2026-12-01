@@ -1,6 +1,12 @@
+<!doctype html>
+<html lang="es">
 <meta charset="utf-8">
 <title>Enzo Meneghini · Portfolio</title>
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
+<meta name="description" content="Enzo Meneghini: redes e infraestructura IT con liderazgo técnico. Recorrido por su trayectoria en Agua Potable de Jujuy, Accenture, Canal 4 y BEXCA, con CV y contacto.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:title" content="Enzo Meneghini · Portfolio">
+<meta property="og:description" content="Redes e infraestructura IT con liderazgo técnico: de una red de 21 sucursales a la operación 24/7 de un ISP de más de 50.000 abonados.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +125,39 @@ body.help-on .dlg{display:grid}
 .dlg .btn{margin-top:20px}
 #load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font:500 13px var(--mono);color:var(--muted);transition:opacity .6s;padding:0 var(--gr) 0 var(--gx);text-align:center;z-index:9}
 #load.off{opacity:0;pointer-events:none}
+/* la portada se lee desde el primer cuadro: el aviso de carga es una píldora y la escena aparece con un fundido */
+#load{inset:auto auto calc(var(--gb) + 8px) 50%;transform:translateX(-50%);display:block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:12px;white-space:nowrap}
+#c{transition:opacity .8s}body:not(.ready) #c{opacity:0}
+body:not(.ready) .rail,body:not(.ready) #walkBtn,body:not(.ready) #stopBtn{visibility:hidden}
+body:not(.ready) #enterBtn,body:not(.ready) #autoBtn{opacity:.45;pointer-events:none}
+.hero .cue{transition:opacity .4s .7s}body:not(.ready) .hero .cue{opacity:0;transition:none}
+.hero .stats em{display:block;margin-top:5px;font:400 10.5px/1 var(--mono);font-style:normal;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+/* versión en texto */
+#txt{display:none;color:var(--fg)}
+body.txt-on #txt{display:block;position:fixed;inset:0;z-index:8;overflow:auto;background:var(--bg);overscroll-behavior:contain}
+#txt .wrap{position:relative;max-width:720px;margin:0 auto;padding:calc(var(--gt) + 8px) var(--gr) 48px var(--gx)}
+#txtClose{position:sticky;top:0;float:right;margin:0 0 8px 12px;z-index:1}
+#txt .k{margin:0 0 6px;font:500 12px/1.3 var(--mono);color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+#txt .th h2{margin:0;font:800 condensed clamp(38px,6vw,60px)/.95 var(--display);text-transform:uppercase}
+#txt .hl{margin:10px 0 0;font:500 15px/1.45 var(--sans)}
+#txt section{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+#txt section h2{margin:0;font:700 condensed 30px/1.05 var(--display);text-transform:uppercase}
+#txt .fact{margin:10px 0 0;font:500 15px/1.5 var(--sans)}
+#txt h3{margin:18px 0 0;font:700 16px/1.3 var(--sans);color:var(--fg)}
+#txt .sub{margin:4px 0 0;font:400 12px/1.4 var(--mono);color:var(--muted)}
+#txt ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+#txt li{position:relative;padding-left:18px;font:400 15px/1.55 var(--sans);color:rgba(227,231,236,.92)}
+#txt li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:2px;background:var(--gold)}
+#txt a{color:var(--gold)}
+#txt .links{margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);font:400 14px/1.8 var(--sans)}
+#txt .nomsg{margin:22px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;background:var(--panel);font:400 14px/1.5 var(--sans)}
+#txt .nomsg .btn{margin-left:6px;padding:8px 12px;font-size:13px}
+/* sin 3D: la portada y el texto pasan a ser una página común */
+html.no3d{scroll-snap-type:none;scrollbar-width:auto}html.no3d::-webkit-scrollbar{display:revert}
+body.no3d :is(#story,#c,#fade,#chap,.hud,.rail,.labels,.walkui,#load,#helpBtn,#stopBtn,#sndBtn,#walkBtn,#txtBtn,#enterBtn,#autoBtn,.brand,#txtClose,#txt .th),body.no3d .hero .cue{display:none!important}
+body.no3d .hero{display:block;position:relative;inset:auto;transform:none;width:auto;max-width:720px;margin:0 auto;padding:calc(var(--gt) + 56px) var(--gr) 0 var(--gx)}
+body.no3d .hero::before{display:none}
+body.no3d #txt{display:block}body.no3d #txt .wrap{padding-top:0}
 .walkui{display:none}
 body.free-on .walkui{display:block}
 .walkhint{position:fixed;top:calc(var(--gt) + 46px);left:50%;transform:translateX(-50%);margin:0;max-width:calc(100vw - var(--gx) - var(--gr));box-sizing:border-box;text-align:center;font:500 12px/1.35 var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 14px;text-wrap:balance;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .8s;pointer-events:none}
@@ -165,13 +204,13 @@ body.locked .cross{display:block}
 <div id="fade"></div>
 <div id="chap" aria-hidden="true"><p>Capítulo 02</p><h2>Origen</h2><hr><small>2013 · 2020–2024</small></div>
 <div class="brand"><h1>Enzo <b>Meneghini</b></h1><p>portfolio</p></div>
-<nav class="top" aria-label="Accesos"><button type="button" id="helpBtn" aria-haspopup="dialog" title="Cómo se recorre (tecla H)"><i>?</i><span>Ayuda</span></button><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="sndBtn" class="snd" data-on="false" title="Activar sonido (tecla M)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.7a6 6 0 0 1 0 8.6"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg><span>Activar sonido</span></button><button type="button" id="walkBtn" aria-pressed="false" title="Caminar en primera persona (tecla C)">Caminar</button></nav>
+<nav class="top" aria-label="Accesos"><button type="button" id="helpBtn" aria-haspopup="dialog" title="Cómo se recorre (tecla H)"><i>?</i><span>Ayuda</span></button><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="txtBtn" aria-haspopup="dialog" title="Toda la trayectoria en texto (tecla T)">Texto</button><button type="button" id="sndBtn" class="snd" data-on="false" title="Activar sonido (tecla M)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.7a6 6 0 0 1 0 8.6"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg><span>Activar sonido</span></button><button type="button" id="walkBtn" aria-pressed="false" title="Caminar en primera persona (tecla C)">Caminar</button></nav>
 <section class="hero" id="hero" aria-label="Presentación">
 <div class="id"><img src="me.webp" alt="Foto de Enzo Meneghini" width="86" height="86"><div><p class="k">01 · Veredicto</p><h1>Enzo Meneghini</h1></div></div>
 <p class="headline">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p>
-<ul class="stats"><li><b>99%</b><span>de disponibilidad, partiendo de caídas cada 30 minutos</span></li><li><b>−90%</b><span>en la factura de conectividad entre sedes</span></li><li><b>21</b><span>sucursales en la red que supervisé</span></li><li><b>10 min</b><span>promedio en incidentes críticos</span></li></ul>
+<ul class="stats"><li><b>99%</b><span>de disponibilidad, partiendo de caídas cada 30 minutos</span><em>Agua Potable</em></li><li><b>−90%</b><span>en la factura de conectividad entre sedes</span><em>Agua Potable</em></li><li><b>21</b><span>sucursales en la red que supervisé</span><em>Agua Potable</em></li><li><b>10 min</b><span>promedio en incidentes críticos</span><em>Canal 4</em></li></ul>
 <p class="lede">Más de 6 años sosteniendo servicios críticos: de la red de 21 sucursales de un organismo público a la operación 24/7 de un ISP de más de 50.000 abonados.</p>
-<div class="cta"><button class="btn primary" type="button" id="enterBtn">Entrar al recorrido →</button><button class="btn" type="button" id="autoBtn">Ver en 1 minuto ▶</button><a class="btn" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a></div>
+<div class="cta"><button class="btn primary" type="button" id="enterBtn">Entrar al recorrido →</button><button class="btn" type="button" id="autoBtn">Ver en 1 minuto ▶</button><a class="btn" href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a><a class="btn" href="https://www.enzo-meneghini.com/cv/en.pdf" target="_blank" rel="noopener" hreflang="en" lang="en" aria-label="Resume in English (PDF)">EN</a></div>
 <p class="cue"><i>↓</i><span class="pc">Rueda del mouse o → para avanzar</span><span class="tc">Deslizá hacia arriba para avanzar</span></p>
 </section>
 <div class="labels" id="labels"></div>
@@ -181,9 +220,38 @@ body.locked .cross{display:block}
 <div id="area" aria-live="polite"></div>
 <div class="dlg" id="morebox" role="dialog" aria-modal="true" aria-labelledby="moreT"><div><p class="k" id="moreK"></p><h2 id="moreT"></h2><p class="sub" id="moreS"></p><ul id="moreL"></ul><button type="button" class="btn primary" id="moreOk">Volver al recorrido</button></div></div>
 <div class="dlg" id="helpbox" role="dialog" aria-modal="true" aria-labelledby="helpT"><div><p class="k">Cómo se recorre</p><h2 id="helpT">Ayuda</h2><dl><dt>Avanzar</dt><dd><span class="pc">Rueda del mouse, flechas o la barra de abajo. Cada paso es un capítulo.</span><span class="tc">Deslizá hacia arriba para avanzar. Los puntos del costado saltan a un capítulo.</span></dd><dt>Mirar</dt><dd>Arrastrá para mirar alrededor. Al avanzar, la cámara se recentra.</dd><dt class="pc">Caminar</dt><dd class="pc">C o el botón Caminar: WASD para moverte, mouse para mirar, Shift corre, E abre el “Leer más” de la sala (o la puerta, si estás al lado) y Esc vuelve al recorrido.</dd><dt>Solo</dt><dd>“Ver en 1 minuto” pasa los capítulos sin tocar nada. Cualquier gesto lo frena.</dd><dt>Sonido</dt><dd>M o el botón del parlante. Arranca apagado.</dd></dl><button type="button" class="btn primary" id="helpOk">Entendido</button></div></div>
-<div id="load">Armando el recorrido…</div>
+<article id="txt" aria-labelledby="txtT"><div class="wrap"><button type="button" class="btn" id="txtClose">Volver al recorrido ✕</button><header class="th"><p class="k">Versión en texto</p><h2 id="txtT">Enzo Meneghini</h2><p class="hl">Especialista en Redes e Infraestructura IT · Liderazgo técnico · Data center 24/7</p></header><p class="nomsg" id="nomsg" hidden></p><section data-k="origen"><p class="k">02 · 2013 · 2020–2024</p><h2>Origen</h2><p class="fact">Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi</p><h3>Tecnicatura y freelance</h3><p class="sub">Clientes bajo NDA: no se nombran.</p><ul><li>Tecnicatura en Hardware de PC y Redes, Universidad Nacional de Catamarca (2013).</li><li>De 2020 a 2024, como proveedor independiente: diseño, instalación y mantenimiento de redes y cableado estructurado para más de 25 clientes, incluidos trabajos como contratista de una empresa del sector eléctrico.</li><li>Armado de racks e instalación de equipamiento MikroTik, Cisco y UniFi en oficinas.</li><li>Problemas de interferencia y rendimiento causados por cableado deficiente, resueltos en el lugar.</li><li>DNS, dominios y certificados TLS para clientes; cambios de firewall con plan de vuelta atrás y verificación posterior.</li></ul></section><section data-k="base"><p class="k">03 · 2022–2024</p><h2>Base de desarrollo</h2><p class="fact">Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI</p><h3>Formación y primer puesto</h3><ul><li>Analista Programador Universitario, Universidad Nacional de Jujuy (2022–2024), promedio 8,35.</li><li>Fullstack Developer Jr. en Agua Potable de Jujuy (ago–dic 2024): migración de sistemas heredados de GeneXus a Java y Angular, con impacto directo en la facturación de más de 100.000 habitantes.</li><li>En enero de 2025, ascenso interno a Encargado de Infraestructura TI.</li><li>Lo que quedó del desarrollo en la infraestructura: despliegue automático al hacer merge a main, scripts en Bash y Python, y procedimientos documentados.</li></ul></section><section data-k="agua"><p class="k">04 · 2025 – abr 2026</p><h2>Agua Potable de Jujuy</h2><p class="fact">Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4</p><h3>Encargado de Infraestructura TI</h3><p class="sub">ene 2025 – abr 2026 · organismo público</p><ul><li>Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad, atacando las causas en la red y en el cableado.</li><li>−90% en la factura de conectividad entre sedes, reemplazando un enlace exclusivo por conexiones individuales y VPN WireGuard.</li><li>Más de 15 servidores físicos y virtuales sobre Proxmox VE y Windows Server, con soporte N3 de red y bases de datos.</li><li>Seguridad: segmentación por VLANs, cierre de puertos verificado desde afuera, equipos y sistemas actualizados y contraseñas únicas con gestor.</li><li>Gestión: equipo de 4 personas, contratistas en el recableado de dos edificios de más de 100 usuarios, compras y proveedores del área, plan de backups y de recuperación ante desastres, inventario con GLPI.</li></ul></section><section data-k="escala"><p class="k">05 · oct 2025 – abr 2026</p><h2>Escala · Accenture</h2><p class="fact">Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participé en la migración de 1.500 equipos · unas 2.000 personas</p><h3>Support Engineer, Site Lead</h3><p class="sub">oct 2025 – abr 2026, en paralelo a Agua Potable</p><ul><li>Soporte presencial en un sitio minero para Accenture, en rotaciones de 14 días.</li><li>A cargo de un equipo de 4 técnicos, con el relevo coordinado con el equipo entrante para que el servicio no se corte.</li><li>Participé en la migración de 1.500 equipos al sistema operativo homologado del cliente, dando soporte a unas 2.000 personas.</li><li>Incidentes de hardware, software y red resueltos en el momento junto al equipo de IT local.</li><li>Gestión de dispositivos con Intune, identidades en Entra ID y tickets en ServiceNow; cableado y montaje de switches en el sitio.</li></ul></section><section data-k="canal4"><p class="k">06 · abr – ago 2026</p><h2>Canal 4 · NOC</h2><p class="fact">Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio</p><h3>Especialista de Redes, NOC</h3><p class="sub">abr – ago 2026</p><ul><li>Operación 24/7 de la red FTTH de más de 50.000 abonados y de su data center.</li><li>Participé en la migración a dual stack IPv4/IPv6 con ruteo dinámico (BGP y OSPF), con una disponibilidad cercana al 99%.</li><li>Provisión y diagnóstico de abonados sobre OLTs y ONTs; monitoreo con Grafana y Prometheus.</li><li>Incidentes críticos resueltos en 10 minutos de promedio y reuniones técnicas en inglés con equipos internacionales.</li><li>Central telefónica VoIP, DNS y certificados TLS; solicitudes en Jira y procedimientos documentados.</li></ul></section><section data-k="bexca"><p class="k">07 · desde sep 2026</p><h2>Taller BEXCA</h2><p class="fact">Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests</p><h3>Mi empresa</h3><p class="sub">desde sep 2026</p><ul><li>Diseño e instalación de la red de 3 oficinas de más de 20 puestos cada una: cableado estructurado, racks, switching y Wi-Fi UniFi, con técnicos contratados por obra.</li><li>Proyectos de punta a punta, desde el relevamiento hasta la puesta en marcha.</li><li>Consultoría para Agua Potable (nov 2026): el acceso a escritorios remotos se caía por un desfase horario que rompía Kerberos; corregí la sincronización NTP del dominio y el acceso volvió.</li><li>Servidores domésticos con videovigilancia sobre Frigate.</li><li>isitmyisp: software open source que distingue si la falla es de la red interna, del router o del ISP y arma un informe con evidencia. 5 versiones publicadas y 277 tests.</li></ul></section><section data-k="mirador"><p class="k">08 · hoy</p><h2>Ventanal · Contacto</h2><p class="fact"><a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam</p><h3>Formación en curso</h3><ul><li>Beca NetDreamTeam: CCNA y CCNP, en curso.</li><li>Lightera (ex Furukawa): FCP Fibras Ópticas, y DCS Base y DCS Lab de cableado estructurado (2026).</li><li>Inglés C1: reuniones técnicas con equipos internacionales.</li><li>Jujuy, Argentina.</li></ul></section><p class="links"><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV (PDF)</a> · <a href="https://www.enzo-meneghini.com/cv/en.pdf" target="_blank" rel="noopener" hreflang="en" lang="en">Resume in English (PDF)</a> · <a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a></p></div></article>
+<div id="load" role="status">Armando el recorrido 3D…</div>
+<script>
+/* arranque sin módulo: portada visible ya, versión texto y respaldo sin 3D */
+(()=>{const B=document.body,H=document.documentElement,q=new URLSearchParams(location.search),txt=document.getElementById('txt'),msg=document.getElementById('nomsg');
+B.classList.add('hero-on');
+let open=false,back=null;
+function setTxt(on){if(B.classList.contains('no3d'))return;open=on;B.classList.toggle('txt-on',on);H.classList.toggle('lock',on);
+  if(on){back=document.activeElement;txt.scrollTop=0;dispatchEvent(new Event('txtopen'));document.getElementById('txtClose').focus({preventScroll:true});}
+  else if(back&&back.focus)back.focus({preventScroll:true});}
+window.setTxt=setTxt;window.txtOpen=()=>open;
+document.getElementById('txtBtn').onclick=()=>setTxt(true);document.getElementById('txtClose').onclick=()=>setTxt(false);
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();
+  if(open){if(k==='escape'||k==='t'){e.preventDefault();setTxt(false);}e.stopImmediatePropagation();return;}
+  if(k==='t'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!B.classList.contains('free-on')&&!/more-on|help-on|no3d/.test(B.className)){e.preventDefault();e.stopImmediatePropagation();setTxt(true);}},true);
+const TXT={nogl:'Este navegador no tiene 3D (WebGL) disponible, así que acá va todo en texto.',
+  soft:'Este equipo dibuja el 3D por software y el recorrido iría muy lento. Acá va todo en texto.',
+  cdn:'No se pudo cargar el motor 3D. Acá va todo en texto.',error:'No se pudo armar el recorrido 3D. Acá va todo en texto.'};
+window.goNo3D=r=>{if(B.classList.contains('no3d'))return;window.NO3D=r;open=false;B.classList.remove('txt-on');H.classList.remove('lock');
+  B.classList.add('no3d','hero-on');H.classList.add('no3d');msg.hidden=false;msg.textContent=TXT[r]||TXT.error;
+  if(r==='soft'){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Ver en 3D igual';
+    b.onclick=()=>{q.set('3d','1');location.search=q.toString();};msg.append(' ',b);}
+  scrollTo(0,0);};
+// ¿hay WebGL y es por hardware?
+if(q.get('3d')!=='1'){let r=null;try{const c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl');
+  if(!g)r='nogl';else{const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)||'');
+    if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n))r='soft';g.getExtension('WEBGL_lose_context')?.loseContext();}}catch(e){r='nogl';}
+  if(r)goNo3D(r);}
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
+<script type="module" onerror="goNo3D('cdn')">
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
@@ -192,9 +260,10 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 
 const $=s=>document.querySelector(s);
-main().catch(e=>{console.error(e);const l=$('#load');l.classList.remove('off');l.textContent='No se pudo armar la escena: '+(e&&e.message||e);});
+main().catch(e=>{console.error(e);goNo3D('error');});
 
 async function main(){
+if(window.NO3D)return;
 /* ---------- fuentes ---------- */
 await new Promise(r=>{const l=$('#gf');if(l.sheet)return r();l.addEventListener('load',r);l.addEventListener('error',r);setTimeout(r,2000);});
 await Promise.race([Promise.all(['800 condensed 40px "Archivo"','500 20px "Chivo Mono"','400 20px "Archivo"'].map(f=>document.fonts.load(f))).catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);
@@ -1030,14 +1099,18 @@ function drawWall(g,W,H){
 /* ---------- vistas ---------- */
 const VIEWS=[
  {key:'veredicto',n:'01',chip:'01 Veredicto',title:'Veredicto',small:'hoy',p:V3(-48,6,-45),t:V3(-14,8,-60),f:46,m:{k:1.6,y:-5.7,p:-18,f:60},fact:'Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic'},
- {key:'origen',n:'02',chip:'02 Origen',title:'Origen',small:'2013 · 2020–2024',p:V3(3.4,1.6,-9.2),t:V3(-2.6,1.2,-14.2),f:62,m:{y:6,f:74},fact:'Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi',more:{"t": "Tecnicatura y freelance", "sub": "Clientes bajo NDA: no se nombran.", "li": ["Tecnicatura en Hardware de PC y Redes, Universidad Nacional de Catamarca (2013).", "De 2020 a 2024, como proveedor independiente: diseño, instalación y mantenimiento de redes y cableado estructurado para más de 25 clientes, incluidos trabajos como contratista de una empresa del sector eléctrico.", "Armado de racks e instalación de equipamiento MikroTik, Cisco y UniFi en oficinas.", "Problemas de interferencia y rendimiento causados por cableado deficiente, resueltos en el lugar.", "DNS, dominios y certificados TLS para clientes; cambios de firewall con plan de vuelta atrás y verificación posterior."]}},
- {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(1.6,1.65,-17.25),t:V3(5.2,1.5,-22.2),f:66,m:{y:8},fact:'Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI',more:{"t": "Formación y primer puesto", "sub": "", "li": ["Analista Programador Universitario, Universidad Nacional de Jujuy (2022–2024), promedio 8,35.", "Fullstack Developer Jr. en Agua Potable de Jujuy (ago–dic 2024): migración de sistemas heredados de GeneXus a Java y Angular, con impacto directo en la facturación de más de 100.000 habitantes.", "En enero de 2025, ascenso interno a Encargado de Infraestructura TI.", "Lo que quedó del desarrollo en la infraestructura: despliegue automático al hacer merge a main, scripts en Bash y Python, y procedimientos documentados."]}},
- {key:'agua',n:'04',chip:'04 Agua Potable',title:'Agua Potable de Jujuy',small:'2025 – abr 2026',p:V3(-2.1,4.9,-32),t:V3(-6.6,3.2,-32),f:60,fact:'Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4',more:{"t": "Encargado de Infraestructura TI", "sub": "ene 2025 – abr 2026 · organismo público", "li": ["Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad, atacando las causas en la red y en el cableado.", "−90% en la factura de conectividad entre sedes, reemplazando un enlace exclusivo por conexiones individuales y VPN WireGuard.", "Más de 15 servidores físicos y virtuales sobre Proxmox VE y Windows Server, con soporte N3 de red y bases de datos.", "Seguridad: segmentación por VLANs, cierre de puertos verificado desde afuera, equipos y sistemas actualizados y contraseñas únicas con gestor.", "Gestión: equipo de 4 personas, contratistas en el recableado de dos edificios de más de 100 usuarios, compras y proveedores del área, plan de backups y de recuperación ante desastres, inventario con GLPI."]}},
- {key:'escala',n:'05',chip:'05 Escala',title:'Escala · Accenture',small:'oct 2025 – abr 2026',p:V3(2,4.4,-25.3),t:V3(9.5,3.6,-34),f:62,m:{y:5},fact:'Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participó en la migración de 1.500 equipos · unas 2.000 personas',more:{"t": "Support Engineer, Site Lead", "sub": "oct 2025 – abr 2026, en paralelo a Agua Potable", "li": ["Soporte presencial en un sitio minero para Accenture, en rotaciones de 14 días.", "A cargo de un equipo de 4 técnicos, con el relevo coordinado con el equipo entrante para que el servicio no se corte.", "Participé en la migración de 1.500 equipos al sistema operativo homologado del cliente, dando soporte a unas 2.000 personas.", "Incidentes de hardware, software y red resueltos en el momento junto al equipo de IT local.", "Gestión de dispositivos con Intune, identidades en Entra ID y tickets en ServiceNow; cableado y montaje de switches en el sitio."]}},
- {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(-9,6.9,-47.2),t:V3(3.5,6.6,-60),f:60,m:{y:20},fact:'Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio',more:{"t": "Especialista de Redes, NOC", "sub": "abr – ago 2026", "li": ["Operación 24/7 de la red FTTH de más de 50.000 abonados y de su data center.", "Participé en la migración a dual stack IPv4/IPv6 con ruteo dinámico (BGP y OSPF), con una disponibilidad cercana al 99%.", "Provisión y diagnóstico de abonados sobre OLTs y ONTs; monitoreo con Grafana y Prometheus.", "Incidentes críticos resueltos en 10 minutos de promedio y reuniones técnicas en inglés con equipos internacionales.", "Central telefónica VoIP, DNS y certificados TLS; solicitudes en Jira y procedimientos documentados."]}},
- {key:'bexca',n:'07',chip:'07 BEXCA',title:'Taller BEXCA',small:'desde sep 2026',p:V3(13.3,9.8,-46.6),t:V3(-8,7,-62),f:62,fact:'Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests',more:{"t": "Mi empresa", "sub": "desde sep 2026", "li": ["Diseño e instalación de la red de 3 oficinas de más de 20 puestos cada una: cableado estructurado, racks, switching y Wi-Fi UniFi, con técnicos contratados por obra.", "Proyectos de punta a punta, desde el relevamiento hasta la puesta en marcha.", "Consultoría para Agua Potable (nov 2026): el acceso a escritorios remotos se caía por un desfase horario que rompía Kerberos; corregí la sincronización NTP del dominio y el acceso volvió.", "Servidores domésticos con videovigilancia sobre Frigate.", "isitmyisp: software open source que distingue si la falla es de la red interna, del router o del ISP y arma un informe con evidencia. 5 versiones publicadas y 277 tests."]}},
- {key:'mirador',n:'08',chip:'08 Ventanal',sep:true,title:'Ventanal · Contacto',small:'hoy',p:V3(-3.5,6.7,-50.3),t:V3(-40,1,-57.5),f:58,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',more:{"t": "Formación en curso", "sub": "", "li": ["Beca NetDreamTeam: CCNA y CCNP, en curso.", "Lightera (ex Furukawa): FCP Fibras Ópticas, y DCS Base y DCS Lab de cableado estructurado (2026).", "Inglés C1: reuniones técnicas con equipos internacionales.", "Jujuy, Argentina."]}},
+ {key:'origen',n:'02',chip:'02 Origen',title:'Origen',small:'2013 · 2020–2024',p:V3(3.4,1.6,-9.2),t:V3(-2.6,1.2,-14.2),f:62,m:{y:6,f:74}},
+ {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(1.6,1.65,-17.25),t:V3(5.2,1.5,-22.2),f:66,m:{y:8}},
+ {key:'agua',n:'04',chip:'04 Agua Potable',title:'Agua Potable de Jujuy',small:'2025 – abr 2026',p:V3(-2.1,4.9,-32),t:V3(-6.6,3.2,-32),f:60},
+ {key:'escala',n:'05',chip:'05 Escala',title:'Escala · Accenture',small:'oct 2025 – abr 2026',p:V3(2,4.4,-25.3),t:V3(9.5,3.6,-34),f:62,m:{y:5}},
+ {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(-9,6.9,-47.2),t:V3(3.5,6.6,-60),f:60,m:{y:20}},
+ {key:'bexca',n:'07',chip:'07 BEXCA',title:'Taller BEXCA',small:'desde sep 2026',p:V3(13.3,9.8,-46.6),t:V3(-8,7,-62),f:62},
+ {key:'mirador',n:'08',chip:'08 Ventanal',sep:true,title:'Ventanal · Contacto',small:'hoy',p:V3(-3.5,6.7,-50.3),t:V3(-40,1,-57.5),f:58},
 ];
+// los textos de los capítulos 02–08 viven en <article id="txt"> (versión en texto y respaldo sin 3D)
+for(const v of VIEWS){const sc=document.querySelector(`#txt section[data-k="${v.key}"]`);if(!sc)continue;
+  v.fact=sc.querySelector('.fact').innerHTML;const sb=sc.querySelector('.sub');
+  v.more={t:sc.querySelector('h3').textContent,sub:sb?sb.textContent:'',li:[...sc.querySelectorAll('li')].map(l=>l.innerHTML)};}
 const LBL={};
 
 const capEl=$('#cap'),labelsEl=$('#labels'),trackEl=$('#track'),countEl=$('#count'),prevBtn=$('#prevBtn'),nextBtn=$('#nextBtn');
@@ -1497,8 +1570,21 @@ renderer.setAnimationLoop(()=>{
   SUNIN.value=LAYER.roof.visible?0:1;
   composer.render();
   if(LABS.length)updLabels();
-  if(++frame===2)$('#load').classList.add('off');
+  if(++frame===2){$('#load').classList.add('off');document.body.classList.add('ready');}
+  adapt(now);
 });
+/* calidad adaptable: si el equipo no llega a ~30 cuadros por segundo, baja en escalones y no vuelve a subir.
+   1) sin MSAA y resolución 1x · 2) sin sombras · 3) resolución 0,75 y sin bloom */
+let qLvl=0,qN=0,qT=0,qSkip=90;
+function setQ(l){qLvl=l;
+  if(l>=1){for(const rt of [composer.renderTarget1,composer.renderTarget2]){rt.samples=0;rt.dispose();}renderer.setPixelRatio(Math.min(devicePixelRatio,1));}
+  if(l>=2&&renderer.shadowMap.enabled){renderer.shadowMap.enabled=false;scene.traverse(o=>{const m=o.material;if(m)(Array.isArray(m)?m:[m]).forEach(x=>x.needsUpdate=true);});}
+  if(l>=3){renderer.setPixelRatio(Math.min(devicePixelRatio,.75));bloom.enabled=false;}
+  composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);qSkip=60;}
+function adapt(now){if(qLvl>=3||document.hidden)return;if(qSkip>0){qSkip--;qT=now;qN=0;return;}
+  qN++;if(qN<60)return;const ms=(now-qT)/qN;qT=now;qN=0;if(ms>34)setQ(qLvl+1);}
+window._q=()=>qLvl;
+addEventListener('txtopen',()=>{stopAuto();W.keys.clear();});
 addEventListener('resize',()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setSize(w,h);bloom.resolution.set(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
   {const g=Math.round(free?cur:TOUR.s),h0=secH;calcStops();if(secH!==h0&&!Number.isFinite(SCRUB))scrollTo({top:g*secH,behavior:'instant'});}
   if(free){camera.fov=camera.aspect<1?80:62;camera.updateProjectionMatrix();}});
