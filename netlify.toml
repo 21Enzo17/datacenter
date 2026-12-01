@@ -1,6 +1,7 @@
-# Netlify publica la carpeta deploy/ tal cual: no hace falta build.
+# Netlify publica el búnker (cuesta/) tal cual: no hace falta build.
+# El datacenter anterior sigue en deploy/ como antecedente.
 [build]
-  publish = "deploy"
+  publish = "cuesta"
   command = ""
 
 [[headers]]
