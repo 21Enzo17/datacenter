@@ -1,5 +1,6 @@
 <meta charset="utf-8">
-<title>Enzo Meneghini · Portfolio · v0.9</title>
+<title>Enzo Meneghini · Portfolio</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +65,16 @@ body.free-on .hero{display:none}
 .cap h2 small{font:400 12px/1 var(--mono);color:var(--muted);text-transform:none;letter-spacing:0}
 .cap p{margin:0;font:400 14px/1.45 var(--sans)}
 .cap a{color:var(--gold)}
-.cap .note{margin-top:6px;font:400 11.5px/1.4 var(--mono);color:var(--muted)}
+.cap .more{margin-top:10px;padding:0 0 3px;border:0;border-bottom:1px solid rgba(242,193,78,.45);background:none;color:var(--gold);font:600 13px/1 var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:7px}.cap .more .ek{display:none;margin-left:8px;font:600 10px/1 'Chivo Mono',monospace;border:1px solid currentColor;border-radius:3px;padding:2px 4px;text-decoration:none}body.free-on .cap .more .ek{display:inline-block}
+.cap .more i{font-style:normal;transition:transform .2s}
+.cap .more:hover{border-bottom-color:var(--gold)}.cap .more:hover i{transform:translateX(3px)}
+body.more-on #morebox{display:grid}
+#morebox>div{width:min(620px,100%)}
+#morebox .sub{margin:-8px 0 16px;font:400 12px/1.3 var(--mono);color:var(--muted)}
+#morebox ul{margin:0;padding:0;list-style:none;display:grid;gap:11px}
+#morebox li{position:relative;padding-left:18px;font:400 14.5px/1.5 var(--sans)}
+#morebox li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:var(--gold)}
+#morebox .ft{margin:14px 0 0;font:400 11.5px/1.4 var(--mono);color:var(--muted)}
 .keys{flex:none;margin:0 0 0 auto;padding:8px 10px;font:400 11px/1 var(--mono);color:#b4bcc8;background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .keys p{margin:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:7px 12px;max-width:300px}
 .keys span{white-space:nowrap}
@@ -139,7 +149,7 @@ body.locked .cross{display:block}
  .hero .stats{grid-template-columns:repeat(2,1fr);gap:10px 14px;margin-top:12px;padding-top:12px}.hero .stats b{font-size:30px}.hero .stats span{font-size:11.5px}
  .hero .lede{display:none}.hero .cta{margin-top:14px;gap:6px}.hero .cue{margin-top:14px;justify-content:center}.btn{font-size:13px;padding:11px 13px}
  .hud{bottom:var(--gb);right:calc(var(--gr) + 22px)}
- .cap{flex:1;padding:10px 13px}.cap h2{font-size:22px}.cap p{font-size:13px}.cap .note{display:none}
+ .cap{flex:1;padding:10px 13px}.cap h2{font-size:22px}.cap p{font-size:13px}
  body.free-on .cap p{display:none}body.free-on .cap{padding:9px 12px}
  .rail{left:auto;right:calc(var(--gr) - 12px);bottom:auto;top:50%;transform:translateY(-50%);width:auto;flex-direction:column;padding:0;background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none}
  .rail>button,.count,.node span{display:none}
@@ -154,7 +164,7 @@ body.locked .cross{display:block}
 <canvas id="c" aria-label="Recorrido 3D por la carrera de Enzo Meneghini"></canvas>
 <div id="fade"></div>
 <div id="chap" aria-hidden="true"><p>Capítulo 02</p><h2>Origen</h2><hr><small>2013 · 2020–2024</small></div>
-<div class="brand"><h1>Enzo <b>Meneghini</b></h1><p>portfolio · v0.9</p></div>
+<div class="brand"><h1>Enzo <b>Meneghini</b></h1><p>portfolio</p></div>
 <nav class="top" aria-label="Accesos"><button type="button" id="helpBtn" aria-haspopup="dialog" title="Cómo se recorre (tecla H)"><i>?</i><span>Ayuda</span></button><button type="button" id="stopBtn">Detener ■</button><a href="https://www.enzo-meneghini.com/cv/es.pdf" target="_blank" rel="noopener">CV PDF</a><a href="mailto:contacto@enzo-meneghini.com">Contacto</a><button type="button" id="sndBtn" class="snd" data-on="false" title="Activar sonido (tecla M)"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2 6h3l4-3v10l-4-3H2z"/><path class="on" d="M11 5.6a3.4 3.4 0 0 1 0 4.8M12.9 3.7a6 6 0 0 1 0 8.6"/><path class="off" d="M11 6l4 4M15 6l-4 4"/></svg><span>Activar sonido</span></button><button type="button" id="walkBtn" aria-pressed="false" title="Caminar en primera persona (tecla C)">Caminar</button></nav>
 <section class="hero" id="hero" aria-label="Presentación">
 <div class="id"><img src="me.webp" alt="Foto de Enzo Meneghini" width="86" height="86"><div><p class="k">01 · Veredicto</p><h1>Enzo Meneghini</h1></div></div>
@@ -165,11 +175,12 @@ body.locked .cross{display:block}
 <p class="cue"><i>↓</i><span class="pc">Rueda del mouse o → para avanzar</span><span class="tc">Deslizá hacia arriba para avanzar</span></p>
 </section>
 <div class="labels" id="labels"></div>
-<div class="hud"><div class="cap" id="cap"></div><div class="keys" id="keys"><p class="t"><span><kbd>←</kbd><kbd>→</kbd>capítulos</span><span><kbd>rueda</kbd>avanzar</span><span><kbd>arrastrar</kbd>mirar</span><span><kbd>C</kbd>caminar</span><span><kbd>H</kbd>ayuda</span></p><p class="w"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>moverse</span><span><kbd>Shift</kbd>correr</span><span><kbd>E</kbd>usar</span><span><kbd>Esc</kbd>volver al recorrido</span></p></div></div>
+<div class="hud"><div class="cap" id="cap"></div><div class="keys" id="keys"><p class="t"><span><kbd>←</kbd><kbd>→</kbd>capítulos</span><span><kbd>rueda</kbd>avanzar</span><span><kbd>arrastrar</kbd>mirar</span><span><kbd>C</kbd>caminar</span><span><kbd>H</kbd>ayuda</span></p><p class="w"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>moverse</span><span><kbd>Shift</kbd>correr</span><span><kbd>E</kbd>leer más</span><span><kbd>Esc</kbd>volver al recorrido</span></p></div></div>
 <nav class="rail" id="rail" aria-label="Capítulos"><button type="button" id="prevBtn" aria-label="Capítulo anterior">←</button><div class="track" id="track"><i class="fill"></i></div><button type="button" id="nextBtn" aria-label="Capítulo siguiente">→</button><span class="count" id="count"></span></nav>
 <div class="walkui" id="walkui"><p class="walkhint" id="walkhint" aria-live="polite"></p><div class="cross"></div><button type="button" class="act" id="actBtn" tabindex="-1"><kbd>E</kbd><span>Abrir puerta</span></button><div class="readout" id="readout" aria-live="polite"><b></b><span></span></div><div class="joy" id="joy" aria-label="Joystick para caminar"><div class="knob" id="knob"></div></div><button type="button" class="run" id="runBtn" aria-pressed="false">Correr</button></div>
 <div id="area" aria-live="polite"></div>
-<div class="dlg" id="helpbox" role="dialog" aria-modal="true" aria-labelledby="helpT"><div><p class="k">Cómo se recorre</p><h2 id="helpT">Ayuda</h2><dl><dt>Avanzar</dt><dd><span class="pc">Rueda del mouse, flechas o la barra de abajo. Cada paso es un capítulo.</span><span class="tc">Deslizá hacia arriba para avanzar. Los puntos del costado saltan a un capítulo.</span></dd><dt>Mirar</dt><dd>Arrastrá para mirar alrededor. Al avanzar, la cámara se recentra.</dd><dt class="pc">Caminar</dt><dd class="pc">C o el botón Caminar: WASD para moverte, mouse para mirar, Shift corre, E abre la puerta y Esc vuelve al recorrido.</dd><dt>Solo</dt><dd>“Ver en 1 minuto” pasa los capítulos sin tocar nada. Cualquier gesto lo frena.</dd><dt>Sonido</dt><dd>M o el botón del parlante. Arranca apagado.</dd></dl><button type="button" class="btn primary" id="helpOk">Entendido</button></div></div>
+<div class="dlg" id="morebox" role="dialog" aria-modal="true" aria-labelledby="moreT"><div><p class="k" id="moreK"></p><h2 id="moreT"></h2><p class="sub" id="moreS"></p><ul id="moreL"></ul><button type="button" class="btn primary" id="moreOk">Volver al recorrido</button></div></div>
+<div class="dlg" id="helpbox" role="dialog" aria-modal="true" aria-labelledby="helpT"><div><p class="k">Cómo se recorre</p><h2 id="helpT">Ayuda</h2><dl><dt>Avanzar</dt><dd><span class="pc">Rueda del mouse, flechas o la barra de abajo. Cada paso es un capítulo.</span><span class="tc">Deslizá hacia arriba para avanzar. Los puntos del costado saltan a un capítulo.</span></dd><dt>Mirar</dt><dd>Arrastrá para mirar alrededor. Al avanzar, la cámara se recentra.</dd><dt class="pc">Caminar</dt><dd class="pc">C o el botón Caminar: WASD para moverte, mouse para mirar, Shift corre, E abre el “Leer más” de la sala (o la puerta, si estás al lado) y Esc vuelve al recorrido.</dd><dt>Solo</dt><dd>“Ver en 1 minuto” pasa los capítulos sin tocar nada. Cualquier gesto lo frena.</dd><dt>Sonido</dt><dd>M o el botón del parlante. Arranca apagado.</dd></dl><button type="button" class="btn primary" id="helpOk">Entendido</button></div></div>
 <div id="load">Armando el recorrido…</div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module">
@@ -255,13 +266,13 @@ const hemi=new THREE.HemisphereLight(0x9fb0e0,0x6e4a33,HEMI0);scene.add(hemi);
 const BATCH=new Map();
 const LAYER={base:new THREE.Group(),east:new THREE.Group(),roof:new THREE.Group()};
 Object.values(LAYER).forEach(g=>scene.add(g));
-const COL=[]; // cajas sólidas para caminar: [x0,x1,y0,y1,z0,z1]
+const COL=[],ROOF=[]; // cajas sólidas para caminar: [x0,x1,y0,y1,z0,z1]; ROOF: techos, solo para la cabeza al saltar
 const DOOR={g:new THREE.Group(),o:0,to:0,t:0,far:0,near:false,col:[6.05,6.1,5.02,7.28,-49.98,-48.02]}; // puerta del datacenter
 const axisMtx=m=>{if(!m)return true;const e=m.elements;for(const k of[0,4,8]){const a=Math.abs(e[k]),b=Math.abs(e[k+1]),c=Math.abs(e[k+2]),n=Math.hypot(a,b,c);if(n<1e-9||Math.max(a,b,c)<.999*n)return false;}return true;};
 function put(geo,mat,mtx,o={}){
   const grp=o.grp||'base',cast=o.cast??!mat.transparent,recv=o.recv??true;
   const g=geo.clone();if(mtx)g.applyMatrix4(mtx);g.clearGroups();
-  if(grp!=='roof'&&geo.type==='BoxGeometry'&&axisMtx(mtx)){g.computeBoundingBox();const b=g.boundingBox;COL.push([b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z]);}
+  if(geo.type==='BoxGeometry'&&axisMtx(mtx)){g.computeBoundingBox();const b=g.boundingBox;(grp==='roof'?ROOF:COL).push([b.min.x,b.max.x,b.min.y,b.max.y,b.min.z,b.max.z]);}
   const key=[grp,mat.uuid,cast,recv,!!g.index,Object.keys(g.attributes).sort().join(',')].join('|');
   let b=BATCH.get(key);if(!b)BATCH.set(key,b={grp,mat,cast,recv,geos:[]});b.geos.push(g);
 }
@@ -474,8 +485,8 @@ function cactusGeo(seed){SEED=seed*977+5;const parts=[],h=2+rnd()*.6;
   return mergeGeometries(parts.map(p=>p.toNonIndexed()),false);}
 const CACT=[cactusGeo(1),cactusGeo(2),cactusGeo(3)];
 function cardon(x,y,z,s=1,seed=0){put(CACT[seed%3],M.plant,MX(x,y,z,rnd()*6,s));}
-function pendant(x,yTop,y,z,id,hex=0xffd9a0,I=3){bar(V3(x,yTop,z),V3(x,y+.2,z),.008,M.black);put(new THREE.CylinderGeometry(.07,.24,.2,14,1,true),M.shade,MX(x,y+.1,z));put(new THREE.SphereGeometry(.07,10,6),stripMat(id,hex,I),MX(x,y+.03,z),{cast:false});}
-function bay(x,y,z,id){put(new THREE.CylinderGeometry(.18,.42,.28,16,1,true),M.shade,MX(x,y-.14,z));put(new THREE.CylinderGeometry(.38,.38,.02,16),stripMat(id,0xfff4e0,1.5),MX(x,y-.27,z),{cast:false});bar(V3(x,y,z),V3(x,y+.35,z),.01,M.black);}
+function pendant(x,yTop,y,z,id,hex=0xffd9a0,I=3){ROOF.push([x-.24,x+.24,y,yTop,z-.24,z+.24]);bar(V3(x,yTop,z),V3(x,y+.2,z),.008,M.black);put(new THREE.CylinderGeometry(.07,.24,.2,14,1,true),M.shade,MX(x,y+.1,z));put(new THREE.SphereGeometry(.07,10,6),stripMat(id,hex,I),MX(x,y+.03,z),{cast:false});}
+function bay(x,y,z,id){ROOF.push([x-.42,x+.42,y-.29,y+.35,z-.42,z+.42]);put(new THREE.CylinderGeometry(.18,.42,.28,16,1,true),M.shade,MX(x,y-.14,z));put(new THREE.CylinderGeometry(.38,.38,.02,16),stripMat(id,0xfff4e0,1.5),MX(x,y-.27,z),{cast:false});bar(V3(x,y,z),V3(x,y+.35,z),.01,M.black);}
 function diorama(x,z,seed){SEED=seed*101+3;
   box(2.4,.82,1.8,x,8,z,M.deskTop);box(2.2,.03,1.6,x,8.82,z,M.floorLobby);
   const y=8.85,wm=M.white;
@@ -1018,14 +1029,14 @@ function drawWall(g,W,H){
 
 /* ---------- vistas ---------- */
 const VIEWS=[
- {key:'veredicto',n:'01',chip:'01 Veredicto',title:'Veredicto',small:'hoy',p:V3(-48,6,-45),t:V3(-14,8,-60),f:46,m:{k:1.6,y:-5.7,p:-18,f:60},fact:'Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic',note:'El recorrido entra por adentro de la montaña y termina en este ventanal.'},
- {key:'origen',n:'02',chip:'02 Origen',title:'Origen',small:'2013 · 2020–2024',p:V3(3.4,1.6,-9.2),t:V3(-2.6,1.2,-14.2),f:62,m:{y:6,f:74},fact:'Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi',note:'Pegboard con 25 etiquetas sin nombre: los clientes quedan bajo NDA.'},
- {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(1.6,1.65,-17.25),t:V3(5.2,1.5,-22.2),f:66,m:{y:8},fact:'Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI',note:'La escalera sube al primer andén: el desarrollo es la base, no el centro.'},
- {key:'agua',n:'04',chip:'04 Agua Potable',title:'Agua Potable de Jujuy',small:'2025 – abr 2026',p:V3(-2.1,4.9,-32),t:V3(-6.6,3.2,-32),f:60,fact:'Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4',note:'Mesa: mapa de Jujuy (contorno © OpenStreetMap) con 21 puntos de ubicación ilustrativa.'},
- {key:'escala',n:'05',chip:'05 Escala',title:'Escala · Accenture',small:'oct 2025 – abr 2026',p:V3(2,4.4,-25.3),t:V3(9.5,3.6,-34),f:62,m:{y:5},fact:'Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participó en la migración de 1.500 equipos · unas 2.000 personas',note:'Campamento minero, puertas adentro: EPP, rotación y notebooks que pasan de ámbar a verde.'},
- {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(-9,6.9,-47.2),t:V3(3.5,6.6,-60),f:60,m:{y:20},fact:'Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio',note:'El video wall muestra solo datos del CV: +50.000, cercana al 99% y 10 minutos.'},
- {key:'bexca',n:'07',chip:'07 BEXCA',title:'Taller BEXCA',small:'desde sep 2026',p:V3(13.3,9.8,-46.6),t:V3(-8,7,-62),f:62,fact:'Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests',note:'Entrepiso sobre el NOC, frente al ventanal: tres maquetas, una por oficina. En la pared, isitmyisp.'},
- {key:'mirador',n:'08',chip:'08 Ventanal',sep:true,title:'Ventanal · Contacto',small:'hoy',p:V3(-3.5,6.7,-50.3),t:V3(-40,1,-57.5),f:58,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',note:'El mismo ventanal del inicio, ahora desde adentro.'},
+ {key:'veredicto',n:'01',chip:'01 Veredicto',title:'Veredicto',small:'hoy',p:V3(-48,6,-45),t:V3(-14,8,-60),f:46,m:{k:1.6,y:-5.7,p:-18,f:60},fact:'Redes e infraestructura IT con liderazgo técnico · más de 6 años · contacto a un clic'},
+ {key:'origen',n:'02',chip:'02 Origen',title:'Origen',small:'2013 · 2020–2024',p:V3(3.4,1.6,-9.2),t:V3(-2.6,1.2,-14.2),f:62,m:{y:6,f:74},fact:'Tecnicatura en Hardware de PC y Redes (2013) · freelance para +25 clientes: cableado, racks, MikroTik, Cisco y UniFi',more:{"t": "Tecnicatura y freelance", "sub": "Clientes bajo NDA: no se nombran.", "li": ["Tecnicatura en Hardware de PC y Redes, Universidad Nacional de Catamarca (2013).", "De 2020 a 2024, como proveedor independiente: diseño, instalación y mantenimiento de redes y cableado estructurado para más de 25 clientes, incluidos trabajos como contratista de una empresa del sector eléctrico.", "Armado de racks e instalación de equipamiento MikroTik, Cisco y UniFi en oficinas.", "Problemas de interferencia y rendimiento causados por cableado deficiente, resueltos en el lugar.", "DNS, dominios y certificados TLS para clientes; cambios de firewall con plan de vuelta atrás y verificación posterior."]}},
+ {key:'base',n:'03',chip:'03 Base',title:'Base de desarrollo',small:'2022–2024',p:V3(1.6,1.65,-17.25),t:V3(5.2,1.5,-22.2),f:66,m:{y:8},fact:'Analista Programador Universitario (UNJu) · Fullstack Developer Jr. en Agua Potable y ascenso interno a Encargado de Infraestructura TI',more:{"t": "Formación y primer puesto", "sub": "", "li": ["Analista Programador Universitario, Universidad Nacional de Jujuy (2022–2024), promedio 8,35.", "Fullstack Developer Jr. en Agua Potable de Jujuy (ago–dic 2024): migración de sistemas heredados de GeneXus a Java y Angular, con impacto directo en la facturación de más de 100.000 habitantes.", "En enero de 2025, ascenso interno a Encargado de Infraestructura TI.", "Lo que quedó del desarrollo en la infraestructura: despliegue automático al hacer merge a main, scripts en Bash y Python, y procedimientos documentados."]}},
+ {key:'agua',n:'04',chip:'04 Agua Potable',title:'Agua Potable de Jujuy',small:'2025 – abr 2026',p:V3(-2.1,4.9,-32),t:V3(-6.6,3.2,-32),f:60,fact:'Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad · −90% en conectividad entre sedes · +15 servidores · equipo de 4',more:{"t": "Encargado de Infraestructura TI", "sub": "ene 2025 – abr 2026 · organismo público", "li": ["Red de 21 sucursales: de caídas cada 30 minutos a 99% de disponibilidad, atacando las causas en la red y en el cableado.", "−90% en la factura de conectividad entre sedes, reemplazando un enlace exclusivo por conexiones individuales y VPN WireGuard.", "Más de 15 servidores físicos y virtuales sobre Proxmox VE y Windows Server, con soporte N3 de red y bases de datos.", "Seguridad: segmentación por VLANs, cierre de puertos verificado desde afuera, equipos y sistemas actualizados y contraseñas únicas con gestor.", "Gestión: equipo de 4 personas, contratistas en el recableado de dos edificios de más de 100 usuarios, compras y proveedores del área, plan de backups y de recuperación ante desastres, inventario con GLPI."]}},
+ {key:'escala',n:'05',chip:'05 Escala',title:'Escala · Accenture',small:'oct 2025 – abr 2026',p:V3(2,4.4,-25.3),t:V3(9.5,3.6,-34),f:62,m:{y:5},fact:'Support Engineer, Site Lead · equipo de 4 en rotaciones de 14 días · participó en la migración de 1.500 equipos · unas 2.000 personas',more:{"t": "Support Engineer, Site Lead", "sub": "oct 2025 – abr 2026, en paralelo a Agua Potable", "li": ["Soporte presencial en un sitio minero para Accenture, en rotaciones de 14 días.", "A cargo de un equipo de 4 técnicos, con el relevo coordinado con el equipo entrante para que el servicio no se corte.", "Participé en la migración de 1.500 equipos al sistema operativo homologado del cliente, dando soporte a unas 2.000 personas.", "Incidentes de hardware, software y red resueltos en el momento junto al equipo de IT local.", "Gestión de dispositivos con Intune, identidades en Entra ID y tickets en ServiceNow; cableado y montaje de switches en el sitio."]}},
+ {key:'canal4',n:'06',chip:'06 Canal 4',title:'Canal 4 · NOC',small:'abr – ago 2026',p:V3(-9,6.9,-47.2),t:V3(3.5,6.6,-60),f:60,m:{y:20},fact:'Red FTTH de +50.000 abonados en turnos 24/7 · disponibilidad cercana al 99% · incidentes críticos resueltos en 10 minutos de promedio',more:{"t": "Especialista de Redes, NOC", "sub": "abr – ago 2026", "li": ["Operación 24/7 de la red FTTH de más de 50.000 abonados y de su data center.", "Participé en la migración a dual stack IPv4/IPv6 con ruteo dinámico (BGP y OSPF), con una disponibilidad cercana al 99%.", "Provisión y diagnóstico de abonados sobre OLTs y ONTs; monitoreo con Grafana y Prometheus.", "Incidentes críticos resueltos en 10 minutos de promedio y reuniones técnicas en inglés con equipos internacionales.", "Central telefónica VoIP, DNS y certificados TLS; solicitudes en Jira y procedimientos documentados."]}},
+ {key:'bexca',n:'07',chip:'07 BEXCA',title:'Taller BEXCA',small:'desde sep 2026',p:V3(13.3,9.8,-46.6),t:V3(-8,7,-62),f:62,fact:'Red completa de 3 oficinas de +20 puestos con técnicos contratados por obra · consultoría RDS (Kerberos y NTP) · isitmyisp: 5 versiones, 277 tests',more:{"t": "Mi empresa", "sub": "desde sep 2026", "li": ["Diseño e instalación de la red de 3 oficinas de más de 20 puestos cada una: cableado estructurado, racks, switching y Wi-Fi UniFi, con técnicos contratados por obra.", "Proyectos de punta a punta, desde el relevamiento hasta la puesta en marcha.", "Consultoría para Agua Potable (nov 2026): el acceso a escritorios remotos se caía por un desfase horario que rompía Kerberos; corregí la sincronización NTP del dominio y el acceso volvió.", "Servidores domésticos con videovigilancia sobre Frigate.", "isitmyisp: software open source que distingue si la falla es de la red interna, del router o del ISP y arma un informe con evidencia. 5 versiones publicadas y 277 tests."]}},
+ {key:'mirador',n:'08',chip:'08 Ventanal',sep:true,title:'Ventanal · Contacto',small:'hoy',p:V3(-3.5,6.7,-50.3),t:V3(-40,1,-57.5),f:58,fact:'<a href="mailto:contacto@enzo-meneghini.com">contacto@enzo-meneghini.com</a> · <a href="https://www.linkedin.com/in/enzo-meneghini" target="_blank" rel="noopener">LinkedIn</a> · en curso: CCNA y CCNP con beca NetDreamTeam',more:{"t": "Formación en curso", "sub": "", "li": ["Beca NetDreamTeam: CCNA y CCNP, en curso.", "Lightera (ex Furukawa): FCP Fibras Ópticas, y DCS Base y DCS Lab de cableado estructurado (2026).", "Inglés C1: reuniones técnicas con equipos internacionales.", "Jujuy, Argentina."]}},
 ];
 const LBL={};
 
@@ -1045,7 +1056,7 @@ let free=false,auto=null;
 let cur=-1,anim=null,LABS=[],aguaT0=-1e9,escT0=-1e9,aguaSeen=false,escSeen=false;
 const _v=new THREE.Vector3(),_m=new THREE.Matrix4(),_c=new THREE.Color();
 
-function renderCap(v){capEl.innerHTML=`<h2>${v.n?`<span class="n">${v.n}</span>`:''}${v.title}<small>${v.small}</small></h2><p>${v.fact}</p>${v.note?`<p class="note">${v.note}</p>`:''}`;}
+function renderCap(v){capEl.innerHTML=`<h2>${v.n?`<span class="n">${v.n}</span>`:''}${v.title}<small>${v.small}</small></h2><p>${v.fact}</p>${v.more?`<button type="button" class="more" id="moreBtn">Leer más <i>→</i><b class="ek">E</b></button>`:''}`;}
 function labelsFor(v){labelsEl.innerHTML='';LABS=(LBL[v.key]||[]).map(([t,p])=>{const d=document.createElement('div');d.className='lab';d.innerHTML=t;labelsEl.appendChild(d);return {d,p:V3(...p)};});}
 function updLabels(){const q=still();labelsEl.style.opacity=q?1:0;if(!q)return;for(const l of LABS){_v.copy(l.p).project(camera);const vis=_v.z<1&&Math.abs(_v.x)<1.1&&Math.abs(_v.y)<1.1;l.d.style.display=vis?'':'none';l.d.style.transform=`translate(${(_v.x*.5+.5)*innerWidth}px,${(-_v.y*.5+.5)*innerHeight}px) translate(-50%,-100%)`;}}
 // pantalla vertical: m = {k: alejar sobre la línea de mirada, y: girar a la izquierda (°), p: subir la mirada (°), f: fov}
@@ -1063,8 +1074,11 @@ const dirOf=(y,p)=>V3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p
    entre paradas la cámara va por rieles (curvas) para no atravesar paredes. */
 const storyEl=$('#story'),fadeEl=$('#fade'),chapEl=$('#chap'),QS=new URLSearchParams(location.search),SCRUB=parseFloat(QS.get('scrollat'));
 const TOUR={s:0,v:0,at:-1,near:-1,ly:0,lp:0,drag:null,jump:null,blend:null,hero:null,goal:0,goT:-1e9,dir:1,fade:-1,chap:-1,cap:-1,heroO:-1};
+const RATE=[],RN=48,VMAX=9,WMAX=2.4;// m/s y rad/s de la cámara
 const STOP=[],SEG={},L0=V3(.2,1.6,-14);let secH=1;
-const CR=pts=>new THREE.CatmullRomCurve3(pts,false,'centripetal');
+const CR=pts=>{const c0=new THREE.CatmullRomCurve3(pts,false,'centripetal');let q=c0.getSpacedPoints(48);
+  for(let it=0;it<10;it++)q=q.map((v,i)=>i===0||i===q.length-1?v:v.clone().add(q[i-1]).add(q[i+1]).multiplyScalar(1/3));
+  return new THREE.CatmullRomCurve3(q,false,'centripetal');};
 function calcStops(){
   VIEWS.forEach((v,k)=>{const q=viewParams(v),[y,pt]=ypOf(q.p,q.t);STOP[k]={p:q.p,t:q.t,y,pt,f:q.f};});
   for(const k in SEG)delete SEG[k];
@@ -1072,6 +1086,11 @@ function calcStops(){
   SEG[1]={c:CR([STOP[1].p,V3(.8,1.65,-14.6),V3(.6,1.65,-17.38),STOP[2].p]),look:'tan'};          // pasillo a la base
   SEG[4]={c:CR([STOP[4].p,V3(.4,4.1,-37.5),V3(0,5,-42.5),V3(-.3,6.5,-47.3),V3(-5,6.85,-47.9),STOP[5].p]),look:'tan'}; // rampa al NOC
   SEG[6]={c:CR([STOP[6].p,V3(6,9.6,-47.5),V3(0,7.6,-49.5),STOP[7].p]),look:'lerp'};              // de BEXCA al ventanal
+  // límite de velocidad por tramo: se muestrea cada tramo y se guarda cuántas paradas/s permite sin pasar VMAX ni WMAX
+  const o1={p:V3(0,0,0),y:0,pt:0,f:60},o2={p:V3(0,0,0),y:0,pt:0,f:60},d1=V3(0,0,0);
+  for(let k=0;k<NST-1;k++){const r=RATE[k]=new Float32Array(RN+1);poseAt(k,o1);
+    for(let i=1;i<=RN;i++){poseAt(k+i/RN,o2);const dp=o1.p.distanceTo(o2.p)*RN,da=Math.acos(clamp(d1.copy(dirOf(o1.y,o1.pt)).dot(dirOf(o2.y,o2.pt)),-1,1))*RN+Math.abs(o2.f-o1.f)*PI/180*RN*.5;
+      r[i-1]=Math.max(r[i-1],dp/VMAX,da/WMAX);r[i]=Math.max(dp/VMAX,da/WMAX);o1.p.copy(o2.p);o1.y=o2.y;o1.pt=o2.pt;o1.f=o2.f;}}
   secH=storyEl.firstElementChild.offsetHeight||innerHeight;}
 function setO(o,S){o.p.copy(S.p);o.y=S.y;o.pt=S.pt;o.f=S.f;return o;}
 const _T=V3(0,0,0),_P=V3(0,0,0),_q2=new THREE.Quaternion(),POSE={p:V3(0,0,0),y:0,pt:0,f:60};
@@ -1081,28 +1100,35 @@ function poseAt(s,o){s=clamp(s,0,NST-1);const k=Math.min(Math.floor(s),NST-2),u=
     if(u<.5){const e=(u/.5)**2,W0=VIEWS[0].t;o.p.copy(A.p).addScaledVector(_T.copy(W0).sub(A.p).normalize(),A.p.distanceTo(W0)*.378*e);[o.y,o.pt]=ypOf(o.p,_P.lerpVectors(A.t,W0,e));o.f=A.f*(1-.17*e);}
     else{const w=(u-.5)/.5;G.c.getPointAt(w,o.p);_T.lerpVectors(L0,B.t,smooth(0,1,w));[o.y,o.pt]=ypOf(o.p,_T);o.f=mix(B.f*1.06,B.f,w);}
     return o;}
-  if(G&&G.look==='tan'){G.c.getPointAt(u,o.p);const t=G.c.getTangentAt(u,_T),ty=Math.atan2(t.x,t.z),tp=Math.asin(clamp(t.y,-1,1))*.5,a=smooth(0,.35,u),b=smooth(.65,1,u);
-    let y=A.y+wrap(ty-A.y)*a;y+=wrap(B.y-y)*b;o.y=y;o.pt=mix(mix(A.pt,tp,a),B.pt,b);o.f=mix(A.f,B.f,smooth(0,1,u));return o;}
-  if(G&&G.look==='lerp'){G.c.getPointAt(u,o.p);_T.lerpVectors(A.t,B.t,smooth(0,1,u));[o.y,o.pt]=ypOf(o.p,_T);o.f=mix(A.f,B.f,smooth(0,1,u));return o;}
-  const e=smooth(0,1,u);o.p.lerpVectors(A.p,B.p,u);o.y=A.y+wrap(B.y-A.y)*e;o.pt=mix(A.pt,B.pt,e);o.f=mix(A.f,B.f,e);return o;}
+  if(G)G.c.getPointAt(u,o.p);else o.p.lerpVectors(A.p,B.p,u);
+  if(k===4){[o.y,o.pt]=ypOf(o.p,_T.lerpVectors(A.t,B.t,1-(1-u)**2));o.f=mix(A.f,B.f,u);return o;} // rampa al NOC: mira al punto de interés, no a la pared
+  o.y=A.y+wrap(B.y-A.y)*u;o.pt=mix(A.pt,B.pt,u);o.f=mix(A.f,B.f,u);return o;}
 function applyPose(o){camera.position.copy(o.p);if(Math.abs(o.f-camera.fov)>1e-3){camera.fov=o.f;camera.updateProjectionMatrix();}
   camera.lookAt(_P.copy(o.p).add(dirOf(o.y+TOUR.ly,clamp(o.pt+TOUR.lp,-1.45,1.45))));}
 // velocidad máxima (paradas por segundo): la entrada a la montaña se toma su tiempo en el negro del cartel
-function capAt(s,d){const k=Math.floor(s),u=s-k;if(k===0){if(d<0)return .8;return u<.28?1:u<.44?.5:u<.58?.14:.35;}return 1;}
+// duración de cada tramo (s): sale del recorrido muestreado; la entrada a la montaña tiene la suya
+const DUR=[];function durOf(k){if(k===0)return 4.2;const R=RATE[k];if(!R)return 1.6;let t=0;for(let i=0;i<RN;i++)t+=R[i]/RN;return clamp(1.5*t,1.3,3.2);}
+function spanDur(a,b){const lo=Math.min(a,b),hi=Math.max(a,b);let t=0;for(let k=Math.floor(lo);k<hi&&k<NST-1;k++){const x0=Math.max(lo,k),x1=Math.min(hi,k+1);if(x1>x0)t+=(x1-x0)*durOf(k);}return Math.max(t,.35);}
+// la entrada a la montaña: más tiempo en el negro del cartel
+const W0X=[0,.30,.42,.72,1],W0Y=[0,.28,.44,.58,1];
+function warp0(s){if(s<=0||s>=1)return s;let i=0;while(s>W0X[i+1])i++;return mix(W0Y[i],W0Y[i+1],(s-W0X[i])/(W0X[i+1]-W0X[i]));}
 const still=()=>free||TOUR.at>=0;
 function stepTour(now,dt){const T=TOUR,fix=Number.isFinite(SCRUB),tg=fix?clamp(SCRUB,0,NST-1):clamp(scrollY/secH,0,NST-1);
   if(fix){T.s=tg;T.v=0;}
-  else if(T.jump){const j=now-T.jump.t0;if(j>=220&&!T.jump.done){T.jump.done=true;T.s=tg;T.v=0;T.ly=T.lp=0;}if(j>=440)T.jump=null;}
+  else if(T.jump){const j=now-T.jump.t0;if(j>=220&&!T.jump.done){T.jump.done=true;T.s=tg;T.v=0;T.tw=null;T.ly=T.lp=0;}if(j>=440)T.jump=null;}
   else if(RM){T.s=tg;T.v=0;}
   else if(Math.abs(tg-T.s)>1.5)T.jump={t0:now,done:false};
-  else{const w=3.6,d=tg-T.s;T.v+=(w*w*d-2*w*T.v)*dt;if(Math.abs(T.v)>.01)T.dir=Math.sign(T.v);const c=capAt(T.s,T.dir);T.v=clamp(T.v,-c,c);T.s+=T.v*dt;
-    if(Math.abs(tg-T.s)<2e-4&&Math.abs(T.v)<2e-3){T.s=tg;T.v=0;}}
+  else{const g=Math.abs(tg-Math.round(tg))<.03||!T.tw?Math.round(tg):(tg>T.tw.b?Math.ceil(tg-.03):tg<T.tw.b?Math.floor(tg+.03):T.tw.b),gg=clamp(g,0,NST-1);
+    if(!T.tw||T.tw.b!==gg){if(Math.abs(gg-T.s)>1e-4){const D=spanDur(T.s,gg);T.tw={a:T.s,b:gg,v0:T.v*D/(gg-T.s||1),t0:now,D};T.dir=Math.sign(gg-T.s);}else{T.tw={a:gg,b:gg,v0:0,t0:now,D:.01};}}
+    const W=T.tw,x=clamp((now-W.t0)/(W.D*1000),0,1),x2=x*x,x3=x2*x,v0=clamp(W.v0,-3,3);
+    const h=(x3-2*x2+x)*v0+(-2*x3+3*x2),dh=((3*x2-4*x+1)*v0+(-6*x2+6*x))/W.D,ns=W.a+(W.b-W.a)*h;
+    T.v=(W.b-W.a)*dh;T.s=ns;if(x>=1){T.s=W.b;T.v=0;}}
   if(Math.abs(T.v)>.02&&!T.drag){const q=Math.exp(-dt/.35);T.ly*=q;T.lp*=q;}
-  poseAt(T.s,POSE);applyPose(POSE);
+  const sv=T.s>0&&T.s<1?warp0(T.s):T.s;poseAt(sv,POSE);applyPose(POSE);
   if(T.blend){const b=T.blend,q=ease(clamp((now-b.t0)/1200,0,1));_q2.copy(camera.quaternion);camera.position.lerpVectors(b.p,camera.position,q);camera.quaternion.copy(b.q).slerp(_q2,q);
     camera.fov=mix(b.f,camera.fov,q);camera.updateProjectionMatrix();if(q>=1)T.blend=null;}
   // corte a negro y cartel de capítulo al entrar a la montaña; fundido corto en los saltos largos
-  const k0=Math.floor(T.s),u0=T.s-k0;let fa=0,ch=0;
+  const k0=Math.floor(sv),u0=sv-k0;let fa=0,ch=0;
   if(T.jump){const j=now-T.jump.t0;fa=j<220?j/220:clamp(1-(j-220)/220,0,1);}
   else if(k0===0&&u0>0){fa=u0<.5?smooth(.28,.5,u0):1-smooth(.5,.72,u0);if(T.dir>0)ch=smooth(.36,.44,u0)*(1-smooth(.58,.66,u0));}
   fa=Math.round(fa*400)/400;ch=Math.round(ch*400)/400;
@@ -1125,11 +1151,11 @@ function go(i,instant,fromAuto){
   if(free)exitWalk(false);
   i=clamp(i,0,NST-1);const far=Math.abs(i-TOUR.s)>1.5;
   TOUR.goal=i;TOUR.goT=performance.now();
-  if(instant){TOUR.s=i;TOUR.v=0;TOUR.jump=null;}
+  if(instant){TOUR.s=i;TOUR.v=0;TOUR.jump=null;TOUR.tw=null;}
   scrollTo({top:i*secH,behavior:instant||far||RM?'instant':'smooth'});}
 const goalNow=()=>free?cur:performance.now()-TOUR.goT<1000?TOUR.goal:clamp(Math.round(scrollY/secH),0,NST-1);
 function tourResume(){const T=TOUR;T.blend=RM?null:{t0:performance.now(),p:camera.position.clone(),q:camera.quaternion.clone(),f:camera.fov};
-  T.hero=null;T.near=-1;T.at=-1;T.ly=T.lp=0;T.s=cur;T.v=0;T.jump=null;T.cap=T.heroO=T.fade=T.chap=-1;T.goal=cur;T.goT=performance.now();
+  T.hero=null;T.near=-1;T.at=-1;T.ly=T.lp=0;T.s=cur;T.v=0;T.jump=null;T.tw=null;T.cap=T.heroO=T.fade=T.chap=-1;T.goal=cur;T.goT=performance.now();
   scrollTo({top:cur*secH,behavior:'instant'});}
 function arrive(v){
   if(v.key==='agua'){aguaT0=performance.now();aguaSeen=true;}
@@ -1155,10 +1181,19 @@ function floorAt(x,z,feet){let f=-Infinity;const lim=feet+STEP;
   if(z>=-.2&&z<=TZ1-1&&Math.abs(x-txo(z))<TW-.6&&lim>=0&&f<0)f=0; // túnel
   if(x<-14&&z<VA.z1-.3&&z>VA.z0+.3&&x>VCX-Math.sqrt(VR*VR-(z-VCZ)**2)+.4&&lim>=4&&f<4)f=4; // nave del ventanal
   return f;}
+// techo más bajo sobre la cabeza (cajas sólidas y techos), para cortar el salto
+function ceilAt(x,z,feet){let c=Infinity;const y0=feet+1.2;
+  nearCol(x-R,x+R,z-R,z+R,b=>{if(b[0]<x+R&&b[1]>x-R&&b[4]<z+R&&b[5]>z-R&&b[2]>=y0&&b[2]<c)c=b[2];});
+  for(const b of ROOF)if(b[0]<x+R&&b[1]>x-R&&b[4]<z+R&&b[5]>z-R&&b[2]>=y0&&b[2]<c)c=b[2];
+  for(const f of CEILF){const y=f(x,z);if(y>=y0&&y<c)c=y;}
+  return c;}
+const CEILF=[(x,z)=>Math.abs(x)<1.65&&z<=-40.125&&z>=-45.875?5+2.5*(-40.125-z)/5.75:Infinity]; // techos que no son cajas: el de la rampa al NOC va inclinado
 function blocked(x,z,feet){let hit=false;const y0=feet+STEP,y1=feet+HEAD;
   nearCol(x-R,x+R,z-R,z+R,b=>{if(!hit&&b[0]<x+R&&b[1]>x-R&&b[4]<z+R&&b[5]>z-R&&b[2]<y1&&b[3]>y0)hit=true;});return hit;}
-const W={x:0,z:0,feet:0,eye:0,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,bob:0,mdx:0,mdy:0,hx:0,hy:0,skip:0,keys:new Set(),jx:0,jy:0,drag:null,run:false,locked:false,noLock:false,unlockT:0,zone:''};
-function tryMove(nx,nz){const f=floorAt(nx,nz,W.feet);if(f===-Infinity||W.feet-f>DROP||blocked(nx,nz,f))return false;W.x=nx;W.z=nz;W.feet=f;return true;}
+const W={x:0,z:0,feet:0,eye:0,yaw:0,pitch:0,ty:0,tp:0,vx:0,vz:0,vy:0,air:false,base:0,coy:0,buf:0,dip:0,dv:0,bob:0,mdx:0,mdy:0,hx:0,hy:0,skip:0,keys:new Set(),jx:0,jy:0,drag:null,run:false,locked:false,noLock:false,unlockT:0,zone:''};
+const FALL=1.5; // de mesas o cajas se baja saltando o cayendo; desniveles mayores siguen cerrados
+function tryMove(nx,nz){const f=floorAt(nx,nz,W.feet),stuck=blocked(W.x,W.z,W.feet);if(f===-Infinity||W.feet-f>FALL||(!stuck&&blocked(nx,nz,W.feet-f>DROP?W.feet:f)))return false;
+  W.x=nx;W.z=nz;if(W.feet-f>DROP){W.air=true;W.vy=0;W.coy=0;W.base=W.feet;}else W.feet=f;return true;}
 function spotAt(x,z,fg){const f=floorAt(x,z,fg+.6);return f===-Infinity||Math.abs(f-fg)>1.3||blocked(x,z,f)?null:f;}
 function findSpot(x,z,fg){for(let r=0;r<=3.01;r+=.25){const n=r?Math.max(6,Math.round(r*8)):1;for(let i=0;i<n;i++){const a=i/n*2*PI,px=x+r*Math.cos(a),pz=z+r*Math.sin(a),f=spotAt(px,pz,fg);if(f!==null)return [px,pz,f];}}return null;}
 function zoneAt(){const x=W.x,z=W.z;
@@ -1173,7 +1208,7 @@ function zoneCheck(force){const k=zoneAt()||(force?VIEWS[cur]?.key:null);if(!k||
 const areaEl=$('#area');let areaT=0;
 function toast(v){areaEl.innerHTML=`${v.n?'Capítulo '+v.n:'Vista'}<b>${v.title}</b>`;areaEl.classList.add('on');clearTimeout(areaT);areaT=setTimeout(()=>areaEl.classList.remove('on'),2600);}
 const hintEl=$('#walkhint'),joyEl=$('#joy'),knobEl=$('#knob'),runBtn=$('#runBtn');let hintT=0;
-function walkHint(){hintEl.textContent=TOUCH?'Joystick para caminar · arrastrá para mirar':W.locked?'Mouse para mirar · WASD camina · Shift corre · M sonido · Esc suelta el mouse':W.noLock?'Mové el mouse para mirar · WASD o flechas · Shift corre · M sonido · Esc vuelve al recorrido':'Mové el mouse para mirar · clic lo captura · WASD camina · M sonido · Esc vuelve al recorrido';
+function walkHint(){hintEl.textContent=TOUCH?'Joystick para caminar · arrastrá para mirar':W.locked?'Mouse para mirar · WASD camina · E leer más · Esc suelta el mouse':W.noLock?'Mové el mouse para mirar · WASD o flechas · E leer más · Esc vuelve al recorrido':'Mové el mouse para mirar · clic lo captura · WASD camina · E leer más · Esc vuelve';
   hintEl.classList.remove('off');hintT=performance.now();}
 function lockMouse(){if(TOUCH||W.noLock||document.pointerLockElement===canvas||!canvas.requestPointerLock)return;W.skip=2;
   // si el navegador o el visor no deja capturar, queda el modo "mirar moviendo"; un rechazo justo después de soltar con Esc no cuenta
@@ -1187,7 +1222,7 @@ function enterWalk(){if(free||TOUCH)return;if(!SEEN)colIndex();
   if(!sp){sp=findSpot(...MIR);yaw=Math.atan2(29,7.3);pitch=-.05;}
   if(!sp)return;
   const near=Math.hypot(camera.position.x-sp[0],camera.position.z-sp[1])<1.5;
-  free=true;Object.assign(W,{x:sp[0],z:sp[1],feet:sp[2],eye:near?camera.position.y:sp[2]+EYE,yaw,pitch,ty:yaw,tp:pitch,vx:0,vz:0,bob:0,mdx:0,mdy:0,jx:0,jy:0,drag:null,zone:''});W.keys.clear();
+  free=true;Object.assign(W,{x:sp[0],z:sp[1],feet:sp[2],eye:near?camera.position.y:sp[2]+EYE,yaw,pitch,ty:yaw,tp:pitch,vx:0,vz:0,vy:0,air:false,base:sp[2],coy:0,buf:0,dip:0,dv:0,bob:0,mdx:0,mdy:0,jx:0,jy:0,drag:null,zone:''});W.keys.clear();if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();
   walkBtn.setAttribute('aria-pressed','true');walkBtn.textContent='Volver al recorrido';
   fadeEl.style.opacity=chapEl.style.opacity=0;capEl.style.opacity=heroEl.style.opacity='';TOUR.drag=TOUR.jump=TOUR.blend=null;document.documentElement.classList.add('lock');
   document.body.classList.add('free-on');document.body.classList.remove('hero-on');
@@ -1197,22 +1232,35 @@ function exitWalk(back=true){if(!free)return;free=false;W.keys.clear();W.jx=W.jy
   if(document.pointerLockElement===canvas)document.exitPointerLock();
   walkBtn.setAttribute('aria-pressed','false');walkBtn.textContent='Caminar';document.body.classList.remove('free-on','locked');areaEl.classList.remove('on');
   document.documentElement.classList.toggle('lock',helpOn);tourResume();}
+// caída: al bajar de una mesa o un escalón alto (el salto se sacó: atravesaba ventanas)
+const G_DN=27,VFALL=-14,AIRT=.5;
+function tryMoveAir(nx,nz){const f=floorAt(nx,nz,W.feet);if(f===-Infinity||W.base-f>FALL||(blocked(nx,nz,W.feet)&&!blocked(W.x,W.z,W.feet)))return false;W.x=nx;W.z=nz;return true;}
+function stepAir(dt){
+  const g=G_DN;W.vy=Math.max(VFALL,W.vy-g*dt);
+  let ny=W.feet+W.vy*dt;if(W.vy>0){const c=ceilAt(W.x,W.z,W.feet)-HEAD-.12;if(ny>c){ny=Math.max(W.feet,c);W.vy=0;}} // cabeza contra el techo: no lo atraviesa
+  const f=floorAt(W.x,W.z,Math.max(ny,W.feet));
+  if(ny<=f){const imp=-W.vy;W.feet=f;W.vy=0;W.air=false;W.coy=0;W.base=f;
+    W.dv-=Math.min(3.4,imp*.5);if(imp>2.5&&SND.on)footstep(Math.min(8,imp*1.2),surfAt(W.x,W.z,f));}
+  else W.feet=ny;}
 function stepWalk(dt){
   const K=W.keys,f=(K.has('w')||K.has('arrowup')?1:0)-(K.has('s')||K.has('arrowdown')?1:0)-W.jy,sd=(K.has('d')?1:0)-(K.has('a')?1:0)+W.jx,turn=(K.has('arrowleft')?1:0)-(K.has('arrowright')?1:0);
   if(turn){W.ty+=turn*1.9*dt;W.yaw=W.ty;}
   const nrm=Math.max(1,Math.hypot(f,sd)),nf=Math.abs(f)>.08?f/nrm:0,ns=Math.abs(sd)>.08?sd/nrm:0,moving=nf||ns;
   const sp=K.has('shift')||W.run?5:2.6,sy=Math.sin(W.yaw),cy=Math.cos(W.yaw);
-  const wx=(-sy*nf+cy*ns)*sp,wz=(-cy*nf-sy*ns)*sp,ka=1-Math.exp(-dt/(moving?.12:.09));
+  const wx=(-sy*nf+cy*ns)*sp,wz=(-cy*nf-sy*ns)*sp,ka=1-Math.exp(-dt/(W.air?AIRT:moving?.12:.09));
   W.vx+=(wx-W.vx)*ka;W.vz+=(wz-W.vz)*ka;
-  if(Math.abs(W.vx)>1e-4&&!tryMove(W.x+W.vx*dt,W.z))W.vx=0;
-  if(Math.abs(W.vz)>1e-4&&!tryMove(W.x,W.z+W.vz*dt))W.vz=0;
-  const v=Math.hypot(W.vx,W.vz);W.bob+=v*dt*5.2;
+  const mv=W.air?tryMoveAir:tryMove;
+  if(Math.abs(W.vx)>1e-4&&!mv(W.x+W.vx*dt,W.z))W.vx=0;
+  if(Math.abs(W.vz)>1e-4&&!mv(W.x,W.z+W.vz*dt))W.vz=0;
+  if(W.air)stepAir(dt);else{const f=floorAt(W.x,W.z,W.feet);if(f<W.feet-.02){W.air=true;W.vy=0;W.coy=0;W.base=W.feet;}} // se termina el piso: cae
+  const v=W.air?0:Math.hypot(W.vx,W.vz);W.bob+=v*dt*5.2;
   const st=Math.floor((W.bob-PI*1.5)/(PI*2));if(st!==W.st){W.st=st;if(v>.6)footstep(v,surfAt(W.x,W.z,W.feet));}
   if(W.mdx||W.mdy){const k=.0021;W.yaw-=W.mdx*k;W.pitch=clamp(W.pitch-W.mdy*k,-1.35,1.35);W.ty=W.yaw;W.tp=W.pitch;W.mdx=W.mdy=0;}
   if(!W.locked&&(W.hx||W.hy)){W.ty-=W.hx*1.8*dt;W.tp=clamp(W.tp-W.hy*1.1*dt,-1.35,1.35);} // cursor contra el borde: sigue girando
   const kl=1-Math.exp(-dt/.06);W.yaw+=(W.ty-W.yaw)*kl;W.pitch+=(W.tp-W.pitch)*kl;
-  W.eye+=(W.feet+EYE-W.eye)*(1-Math.exp(-dt/.08));
-  camera.position.set(W.x,W.eye+(RM?0:Math.sin(W.bob)*.028*Math.min(1,v/2.6)),W.z);
+  if(W.air)W.eye=W.feet+EYE;else W.eye+=(W.feet+EYE-W.eye)*(1-Math.exp(-dt/.08));
+  W.dv+=(-190*W.dip-25*W.dv)*dt;W.dip=clamp(W.dip+W.dv*dt,-.16,.06); // amortigua el aterrizaje (resorte)
+  camera.position.set(W.x,W.eye+(RM?0:W.dip)+(RM?0:Math.sin(W.bob)*.028*Math.min(1,v/2.6)),W.z);
   camera.quaternion.setFromEuler(_eul.set(W.pitch,W.yaw,0,'YXZ'));
   zoneCheck(false);
   if(hintT&&performance.now()-hintT>7000){hintEl.classList.add('off');hintT=0;}}
@@ -1254,6 +1302,14 @@ walkBtn.onclick=()=>free?exitWalk():enterWalk();
 const helpEl=$('#helpbox'),helpBtn=$('#helpBtn');let helpOn=false;
 function setHelp(on){helpOn=on;document.body.classList.toggle('help-on',on);document.documentElement.classList.toggle('lock',on||free);
   if(on){stopAuto();W.keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock();$('#helpOk').focus();}else helpBtn.focus({preventScroll:true});}
+const moreEl=$('#morebox');let moreOn=false;
+function setMore(on){const v=VIEWS[cur];if(on&&!(v&&v.more))return;moreOn=on;
+  if(on){$('#moreK').textContent=`Capítulo ${v.n} · ${v.title}`;$('#moreT').textContent=v.more.t;$('#moreS').textContent=v.more.sub||'';$('#moreS').style.display=v.more.sub?'':'none';
+    $('#moreL').innerHTML=v.more.li.map(x=>`<li>${x}</li>`).join('');stopAuto();W.keys.clear();if(document.pointerLockElement===canvas)document.exitPointerLock();}
+  document.body.classList.toggle('more-on',on);document.documentElement.classList.toggle('lock',on||helpOn||free);
+  if(on)$('#moreOk').focus();else{const b=$('#moreBtn');if(b)b.focus({preventScroll:true});}}
+capEl.addEventListener('click',e=>{if(e.target.closest('.more'))setMore(true);});
+$('#moreOk').onclick=()=>setMore(false);moreEl.addEventListener('click',e=>{if(e.target===moreEl)setMore(false);});
 helpBtn.onclick=()=>setHelp(!helpOn);$('#helpOk').onclick=()=>setHelp(false);helpEl.addEventListener('click',e=>{if(e.target===helpEl)setHelp(false);});
 canvas.addEventListener('pointerdown',()=>stopAuto());
 addEventListener('wheel',()=>stopAuto(),{passive:true});
@@ -1450,11 +1506,13 @@ const MOVE=['w','a','s','d','shift','arrowup','arrowdown','arrowleft','arrowrigh
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
   if(k==='m'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){toggleSnd();return;}
   if(helpOn){if(k==='escape'||k==='h'||k==='?'){setHelp(false);e.preventDefault();}return;}
+  if(moreOn){if(k==='escape'||(free&&k==='e'&&!e.repeat)){setMore(false);e.preventDefault();if(free&&!W.noLock)lockMouse();}return;}
+  if(free&&k===' '){e.preventDefault();return;} // en modo libre Espacio no hace nada (no vuelve al recorrido)
   if((k==='h'||k==='?')&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey){setHelp(true);return;}
   if(k==='c'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!TOUCH){free?exitWalk():enterWalk();return;}
   if(e.target.closest&&e.target.closest('a,button')&&(k===' '||k==='enter'))return;
   if(free){if(k==='escape'){if(!W.locked&&performance.now()-W.unlockT>400)exitWalk();return;}
-    if(k==='e'&&!e.repeat){if(DOOR.near)toggleDoor();return;}
+    if(k==='e'&&!e.repeat){if(DOOR.near)toggleDoor();else setMore(true);return;}
     if(MOVE.includes(k)){W.keys.add(k);e.preventDefault();}return;}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if(k==='arrowright'||k==='arrowdown'||k==='pagedown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(goalNow()+1);}
